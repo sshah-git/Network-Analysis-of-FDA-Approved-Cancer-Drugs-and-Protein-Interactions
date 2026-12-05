@@ -1,0 +1,7 @@
+.DS_Store
+*.icloud
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+repo/
