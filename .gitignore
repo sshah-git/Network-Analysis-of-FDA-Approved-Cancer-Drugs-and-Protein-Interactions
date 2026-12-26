@@ -5,3 +5,6 @@
 .Rproj.user/
 *.Rproj
 repo/
+
+# Raw BioGRID dump (>1GB) - too large for GitHub; see data/README.md
+data/BIOGRID-ALL-*.txt

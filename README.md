@@ -26,11 +26,11 @@ Each `RQ*` folder is self-contained with its own `README.md`, R code (`rcode/`),
 
 Several source datasets are too large to store in the repo and are documented per-folder with download links instead:
 
-- **BioGRID** protein-protein interaction data — [thebiogrid.org/downloads.php](https://thebiogrid.org/downloads.php)
+- **BioGRID** protein-protein interaction data — [thebiogrid.org/downloads.php](https://thebiogrid.org/downloads.php). The filtered human-only edge list derived from it is committed at [`data/biogrid_human_ppi.tsv`](data/biogrid_human_ppi.tsv); the raw release (~1.2GB) is not, since it's over GitHub's file size limit.
 - **CandidateDrugs4Cancer** drug–target dataset — [Google Drive link](https://drive.google.com/file/d/1gXpGc5UhAYB9zVYnSl6E2MEaWfl5w98O/view)
 - **FDA** drug application/approval data (used in RQ2, `RQ2/data/fda/`)
 
-Small derived/summary files from these sources live in `data/`.
+Small derived/summary files from these sources live in `data/` — see [`data/README.md`](data/README.md).
 
 ## Setup
 

@@ -11,8 +11,8 @@ This folder contains all data, code, and results related to **Research Question 
 - **Oncology.xlsx**: Key oncology drug dataset used for network mapping.
 
 - **BIOGRID protein interaction dataset**:  
-  - Original file (`BIOGRID-ALL-5.0.251.tab3.txt`) is **not included in the repo** due to size (>1GB).  
-  - You can download it from [BioGRID](https://thebiogrid.org/downloads.php).
+  - Raw file is **not included in the repo** due to size (>1GB). You can download it from [BioGRID](https://thebiogrid.org/downloads.php).
+  - The filtered human-only PPI edge list used by this analysis is committed at [`data/biogrid_human_ppi.tsv`](../data/biogrid_human_ppi.tsv).
 
 ---
 
