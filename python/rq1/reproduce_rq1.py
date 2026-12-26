@@ -1,13 +1,9 @@
-"""Reproduce RQ1 (hub centrality) and RQ4 (co-targeted proteins) in Python.
+"""RQ1 (hub centrality) and RQ4 (co-targeted proteins).
 
 RQ1: Which proteins act as central hubs in the drug-target interaction network?
 RQ4: Which proteins are co-targeted by multiple drugs?
 
-See rq1/README.md for the audit of the original R analysis this corrects:
-the original code filtered BioGRID gene symbols against ChEMBL's full
-descriptive target names directly, which matched zero PPI edges. This script
-maps targets to gene symbols first (python/cancer_network/data.py), which is
-the fix.
+See rq1/README.md for how this builds the graph and maps identifiers.
 
 Usage (from the python/ directory):
 
@@ -74,7 +70,15 @@ def co_targeted(drug_target_edges: pd.DataFrame) -> pd.DataFrame:
     return counts[counts["Num_Drugs"] > 1].sort_values("Num_Drugs", ascending=False).reset_index(drop=True)
 
 
-def run(input_csv: Path, mapping_csv: Path, ppi_path: Path, output_dir: Path) -> dict:
+def load_graph(
+    input_csv: Path, mapping_csv: Path, ppi_path: Path
+) -> tuple[ig.Graph, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load the data and build the combined drug-target + PPI graph.
+
+    Returns (graph, drug_target_edges, ppi_edges, merged_compound_target) so
+    callers (the CLI below, and rq1.visualize) can reuse the same build
+    without re-deriving it.
+    """
     compound_target = load_compound_target(input_csv)
     mapping = load_target_mapping(mapping_csv)
     merged = map_to_gene_symbols(compound_target, mapping)
@@ -90,6 +94,11 @@ def run(input_csv: Path, mapping_csv: Path, ppi_path: Path, output_dir: Path) ->
     ppi_edges = restrict_to_targets(ppi, target_proteins)
 
     g = build_graph(drug_target_edges, ppi_edges)
+    return g, drug_target_edges, ppi_edges, merged
+
+
+def run(input_csv: Path, mapping_csv: Path, ppi_path: Path, output_dir: Path) -> dict:
+    g, drug_target_edges, ppi_edges, merged = load_graph(input_csv, mapping_csv, ppi_path)
     hubs = top_hubs(g)
     co_targeted_df = co_targeted(drug_target_edges)
 

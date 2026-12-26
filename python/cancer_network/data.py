@@ -31,10 +31,11 @@ def load_target_mapping(csv_path: Path) -> pd.DataFrame:
 def map_to_gene_symbols(compound_target: pd.DataFrame, mapping: pd.DataFrame) -> pd.DataFrame:
     """Join compound-target rows to gene symbols.
 
-    The original RQ1/RQ4 R analysis filtered BioGRID gene symbols against ChEMBL's
-    full descriptive target names directly, which produced zero matching PPI edges
-    (see python/docs/source_and_methodology_audit.md). Mapping Target_ID to a gene
-    symbol first - via the same curated mapping RQ3 already uses - is the fix.
+    BioGRID identifies proteins by gene symbol (e.g. "EGFR"), while
+    CandidateDrug4Cancer's Target_ID is a ChEMBL target ID with a full descriptive
+    name (e.g. "Epidermal growth factor receptor erbB1"). Mapping to a gene symbol
+    first - via the same curated mapping RQ3 already uses - is what lets the
+    compound-target and PPI layers join on a common identifier.
     """
     out = compound_target.copy()
     out["Target_ID"] = out["Target_ID"].str.upper()

@@ -15,17 +15,17 @@ A network-analysis project studying how FDA-approved cancer drugs connect to the
 .
 ├── docs/           Project proposal, progress report, and final report
 ├── data/           Small reference/summary data used across research questions
-├── RQ1-RQ4/        Hub centrality (RQ1) and co-targeted proteins (RQ4) — original R analysis
-├── RQ2/            Drug community detection in the PPI network — original R analysis
-├── RQ3/            Bridge-protein analysis between drug communities — original R analysis
-└── python/         Ongoing audit + Python reproduction of each RQ (see python/README.md)
+├── RQ1-RQ4/        Hub centrality (RQ1) and co-targeted proteins (RQ4) — R analysis
+├── RQ2/            Drug community detection in the PPI network — R analysis
+├── RQ3/            Bridge-protein analysis between drug communities — R analysis
+└── python/         Python implementation of each RQ (see python/README.md)
 ```
 
 Each `RQ*` folder is self-contained with its own `README.md`, R code (`rcode/`), inputs (`data/`), and generated outputs (`results/`).
 
-## Python audit and reproduction
+## Python implementation
 
-[`python/`](python/) is an in-progress effort to audit and reproduce the original R analysis in Python, one research question at a time. It already surfaced a few real issues with the original methodology (an identifier-matching bug in RQ1/RQ4, a no-op filter in RQ2, imprecise terminology in RQ3) — see [`python/README.md`](python/README.md) and [`python/docs/source_and_methodology_audit.md`](python/docs/source_and_methodology_audit.md) for details. RQ1/RQ4 has a working, tested implementation; RQ2 and RQ3 are not started yet.
+[`python/`](python/) is an in-progress port of the analysis to Python, research question by research question — faster to run on the full dataset, with a few extra features and cleaner visualizations than the original plots. See [`python/README.md`](python/README.md). RQ1/RQ4 is done; RQ2 and RQ3 are next.
 
 ## Data sources
 
