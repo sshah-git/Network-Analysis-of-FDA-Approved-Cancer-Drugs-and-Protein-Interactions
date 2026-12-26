@@ -7,7 +7,7 @@ See rq1/README.md for how this builds the graph and maps identifiers.
 
 Usage (from the python/ directory):
 
-    .venv/bin/python -m rq1.reproduce_rq1
+    .venv/bin/python -m rq1.analysis
 """
 from __future__ import annotations
 

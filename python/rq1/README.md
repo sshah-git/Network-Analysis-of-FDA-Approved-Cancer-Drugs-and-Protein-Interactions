@@ -26,7 +26,7 @@ One identifier detail worth knowing: CHEMBL262 and CHEMBL267 both map to the gen
 
 ```bash
 cd python
-.venv/bin/python -m rq1.reproduce_rq1
+.venv/bin/python -m rq1.analysis
 .venv/bin/python -m rq1.visualize
 ```
 

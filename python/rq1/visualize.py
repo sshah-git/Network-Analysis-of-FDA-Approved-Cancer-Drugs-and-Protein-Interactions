@@ -17,7 +17,7 @@ import matplotlib.lines as mlines
 
 from cancer_network.paths import DEFAULT_COMPOUND_TARGET_PATH, DEFAULT_MAPPING_PATH
 from cancer_network.ppi import DEFAULT_PPI_PATH
-from rq1.reproduce_rq1 import load_graph, top_hubs
+from rq1.analysis import load_graph, top_hubs
 
 TOP_N_HUBS = 10
 
