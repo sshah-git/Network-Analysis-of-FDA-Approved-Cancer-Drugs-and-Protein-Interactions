@@ -27,8 +27,8 @@ One identifier detail worth knowing: CHEMBL262 and CHEMBL267 both map to the gen
 `rq1/network_metrics.py` separates this out into one table per target protein, so compound coverage and biological centrality can't get silently conflated:
 
 - **`N_Compounds`** — distinct drugs tested against this target (a property of the dataset's assay coverage, not the protein's biology).
-- **`PPI_Degree_All`** / **`PPI_Betweenness_All`** — centrality in the full human PPI network (~21,000 proteins, not just the 28 drug targets, every BioGRID interaction type) - independent of the drug data entirely.
-- **`PPI_Degree_Physical`** / **`PPI_Betweenness_Physical`** — the same, on a physical-interactions-only PPI network (see "Interaction type robustness" below).
+- **`PPI_Degree_All`** / **`PPI_Betweenness_All`** — centrality in the full human **all-interaction BioGRID network** (~21,000 proteins, not just the 28 drug targets, every experimental system type) - independent of the drug data entirely. Not itself a conventional physical PPI network - see `PPI_Degree_Physical` below.
+- **`PPI_Degree_Physical`** / **`PPI_Betweenness_Physical`** — the same, on a physical-interactions-only BioGRID network, the closer match to a conventional PPI network (see "Interaction type robustness" below).
 - **`PPI_Node_Present_All`** / **`PPI_Node_Present_Physical`** — whether the protein appears in that PPI graph at all. A missing protein (`False`) is not the same as one present with zero recorded partners (`True`, degree 0) - see `python/docs/data_notes.md`.
 - **`Combined_Degree`** — degree in the combined drug+PPI graph (what `rq1.analysis` reports as "Degree"), included for comparison.
 
@@ -40,9 +40,13 @@ BioGRID separates **physical** interactions (direct protein binding) from **gene
 
 ## Investigating the hub rankings
 
-`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins are undersampled by this drug dataset relative to how central they are in the PPI network? Spearman rank correlation (no scipy dependency) measures the first question; a rank-divergence score (compound-count rank minus PPI-degree rank) answers the third. These questions are asked against `PPI_Degree_All`/`PPI_Betweenness_All` (every interaction type) - see "Interaction type robustness" above for whether that choice matters.
+`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins show the largest compound-coverage-versus-network-centrality rank divergence (a descriptive measure - see the function's docstring - not a statistical test or a claim about therapeutic value)? Correlations use Spearman rank correlation with significance (rho, n, p-value, approximate 95% CI via `cancer_network.stats.spearman_with_ci`) rather than a bare point estimate, since a small rho at n=28 doesn't by itself mean "no relationship." These questions are asked against `PPI_Degree_All`/`PPI_Betweenness_All` (every interaction type) - see "Interaction type robustness" above for whether that choice matters.
 
 Full write-up with the actual numbers: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md).
+
+## Does research attention explain the findings?
+
+BioGRID degree partly reflects how intensively a protein has been studied, not just its biology (TP53 is the extreme case - see `python/docs/data_notes.md`). `rq1/research_attention.py` checks this against `data/biogrid_gene_publication_counts.tsv`: fits `log(1+PPI_Degree_All)` against `log(1+N_Publications)` (OLS), then re-correlates `N_Compounds` against the residuals (the part of PPI degree publication count doesn't explain) to see whether the compound-vs-centrality finding above survives controlling for research attention. Short version: PPI degree is strongly explained by publication count (R² = 0.79), but the compound-vs-centrality correlation is essentially unchanged after adjusting for it (0.083 raw vs. -0.037 adjusted, neither significant) - see [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) for the full numbers.
 
 ## Run it
 
@@ -53,6 +57,7 @@ cd python
 .venv/bin/python -m rq1.network_metrics
 .venv/bin/python -m rq1.investigate_hub_rankings
 .venv/bin/python -m rq1.compare_interaction_types
+.venv/bin/python -m rq1.research_attention
 ```
 
-Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, `network_metrics.csv`, `top_ppi_degree.csv`, `top_ppi_betweenness.csv`, `undersampled_hubs.csv`, `hub_rankings_summary.json`, `rank_divergence.png`, `interaction_type_comparison_summary.json`, and `interaction_type_comparison.png` to `rq1/results/`.
+Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, `network_metrics.csv`, `top_ppi_degree.csv`, `top_ppi_betweenness.csv`, `undersampled_hubs.csv`, `hub_rankings_summary.json`, `rank_divergence.png`, `interaction_type_comparison_summary.json`, `interaction_type_comparison.png`, `research_attention.csv`, `research_attention_summary.json`, and `research_attention.png` to `rq1/results/`.

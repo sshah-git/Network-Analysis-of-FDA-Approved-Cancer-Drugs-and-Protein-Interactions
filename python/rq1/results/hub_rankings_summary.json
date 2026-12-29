@@ -25,8 +25,20 @@
     "AR"
   ],
   "spearman_correlations": {
-    "n_compounds_vs_ppi_degree": 0.08349302256446967,
-    "n_compounds_vs_ppi_betweenness": 0.12315270935960591
+    "n_compounds_vs_ppi_degree": {
+      "rho": 0.08349302256446968,
+      "n": 28,
+      "p_value": 0.6727333400667264,
+      "ci_low": -0.29951571336049476,
+      "ci_high": 0.4433263023031574
+    },
+    "n_compounds_vs_ppi_betweenness": {
+      "rho": 0.1231527093596059,
+      "n": 28,
+      "p_value": 0.5324069487120499,
+      "ci_low": -0.2633412412440202,
+      "ci_high": 0.47558043851540865
+    }
   },
   "undersampled_hubs": [
     "HDAC2",

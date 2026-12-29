@@ -17,23 +17,32 @@
 BioGRID's "Experimental System Type" column separates **physical** interactions
 (direct protein binding - two-hybrid, co-affinity purification, etc.) from
 **genetic** ones (a functional relationship, e.g. synthetic lethality, that
-doesn't imply two proteins ever touch). `data/biogrid_human_ppi.tsv` includes
-both (~68% physical, ~32% genetic of ~3.06M human-only records);
-`data/biogrid_human_ppi_physical.tsv` is physical-only, kept as a separate file
-rather than a replacement so `rq1/network_metrics.py` can compute centrality
-against both and `rq1/compare_interaction_types.py` can check whether hub
-rankings are robust to this choice, rather than assuming "PPI network" means
+doesn't imply two proteins ever touch). `data/biogrid_human_ppi.tsv` - the
+**all-interaction BioGRID network** - includes both; `data/biogrid_human_ppi_physical.tsv`
+is physical-only, the closer match to a conventional physical PPI network, kept as
+a separate file rather than a replacement so `rq1/network_metrics.py` can compute
+centrality against both and `rq1/compare_interaction_types.py` can check whether
+hub rankings are robust to this choice, rather than assuming "PPI network" means
 one specific thing.
+
+Of 1,424,104 raw human-only interaction *records*, 92.3% are physical and 7.7%
+genetic - but after deduplicating to unique gene-symbol-pair *edges*, dropping
+the genetic-only records only shrinks the edge count by 9.0% (1,159,345 to
+1,054,536), since most genetic-flagged pairs are also independently supported
+by a physical-type record. Record-level and edge-level proportions are
+different quantities - see `data/README.md` for the full breakdown.
 
 Degree in BioGRID is also partly a function of how much a protein has been
 studied, not purely its biological connectivity — a heavily-researched protein
 like TP53 accumulates recorded interactions faster than an understudied one
 with similar true connectivity. `data/biogrid_gene_publication_counts.tsv`
-(distinct PubMed IDs per gene symbol, from the same raw BioGRID release) is a
-first step toward checking whether centrality patterns persist after
-accounting for this research-attention effect — not yet wired into any
-analysis, since the adjustment methodology (e.g. regressing degree against
-publication count) hasn't been decided yet.
+(distinct PubMed IDs per gene symbol, matched by exact string against the same
+raw-BioGRID gene-symbol column the PPI edges use - no separate ID-mapping step)
+is checked against this directly in `python/rq1/research_attention.py`: PPI
+degree turns out to be strongly explained by publication count (R² = 0.79 on a
+log-log fit), but the RQ1 finding that compound coverage and PPI centrality are
+uncorrelated holds up essentially unchanged after controlling for it - see
+`python/rq1/README.md` and `python/rq1/results/hub_rankings_findings.md`.
 
 A protein absent from a PPI graph entirely (no BioGRID record at all) is a
 different situation from one present with zero recorded partners - the

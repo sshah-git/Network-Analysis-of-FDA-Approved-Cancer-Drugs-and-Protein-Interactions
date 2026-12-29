@@ -9,17 +9,18 @@ table with all four quantities kept apart, for every target protein:
 
 - N_Compounds: distinct drugs tested against this target. A property of the
   dataset's assay coverage, not the protein's biology.
-- PPI_Degree_All / PPI_Betweenness_All: centrality in the full human PPI
-  network (~21,000 proteins, every BioGRID experimental system type) -
-  independent of the drug data entirely.
+- PPI_Degree_All / PPI_Betweenness_All: centrality in the full human
+  all-interaction BioGRID network (~21,000 proteins, every experimental
+  system type BioGRID records - physical and genetic) - independent of the
+  drug data entirely. This is *not* a conventional physical PPI network by
+  itself; see PPI_Degree_Physical below.
 - PPI_Degree_Physical / PPI_Betweenness_Physical: the same, computed on a
-  physical-interactions-only PPI network. BioGRID also records "genetic"
-  interactions (e.g. synthetic lethality) - a functional relationship, not
-  necessarily direct protein binding - so a protein's standing in a
-  conventional PPI network shouldn't be read off the combined graph alone.
-  Kept alongside (not instead of) the "All" numbers so hub rankings can be
-  checked for robustness to this choice - see
-  rq1/compare_interaction_types.py.
+  physical-interactions-only BioGRID network - the closer match to what
+  "PPI network" conventionally means, since BioGRID's "genetic" interactions
+  (e.g. synthetic lethality) describe a functional relationship, not
+  necessarily direct protein binding. Kept alongside (not instead of) the
+  "All" numbers so hub rankings can be checked for robustness to this
+  choice - see rq1/compare_interaction_types.py.
 - PPI_Node_Present_All / PPI_Node_Present_Physical: whether the protein
   appears as a node in that PPI graph at all. A missing node (False) is a
   different situation from a node with zero recorded interactions (True,

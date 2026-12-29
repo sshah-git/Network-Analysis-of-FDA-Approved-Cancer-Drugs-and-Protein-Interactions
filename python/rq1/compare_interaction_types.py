@@ -3,11 +3,14 @@
 BioGRID records two experimental system types: "physical" (direct protein
 binding) and "genetic" (functional relationships, like synthetic lethality,
 that don't necessarily mean two proteins touch). rq1.network_metrics computes
-PPI_Degree/PPI_Betweenness twice per protein - once on the full PPI network
-(every interaction type, "_All") and once on a physical-interactions-only
-PPI network ("_Physical") - so this script can check whether a protein's hub
+PPI_Degree/PPI_Betweenness twice per protein - once on the all-interaction
+BioGRID network (every interaction type, "_All") and once on a
+physical-interactions-only BioGRID network ("_Physical") - so this script
+can check whether a protein's hub
 status depends on which one you use, rather than assuming the two are
-interchangeable.
+interchangeable. Correlations report rho, n, a p-value, and an approximate
+95% confidence interval (cancer_network.stats.spearman_with_ci) rather than
+a bare point estimate.
 
 Usage (from the python/ directory):
 
@@ -22,6 +25,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from cancer_network.stats import spearman_with_ci
+
 TOP_N = 10
 COLOR_POINT = "#257de0"
 COLOR_DIAGONAL = "#9c9c9c"
@@ -31,12 +36,11 @@ COLOR_GRID = "#e7e7e7"
 
 
 def degree_correlation(metrics: pd.DataFrame) -> dict:
-    corr = metrics[["PPI_Degree_All", "PPI_Degree_Physical", "PPI_Betweenness_All", "PPI_Betweenness_Physical"]].corr(
-        method="spearman"
-    )
     return {
-        "degree_all_vs_physical": corr.loc["PPI_Degree_All", "PPI_Degree_Physical"],
-        "betweenness_all_vs_physical": corr.loc["PPI_Betweenness_All", "PPI_Betweenness_Physical"],
+        "degree_all_vs_physical": spearman_with_ci(metrics["PPI_Degree_All"], metrics["PPI_Degree_Physical"]),
+        "betweenness_all_vs_physical": spearman_with_ci(
+            metrics["PPI_Betweenness_All"], metrics["PPI_Betweenness_Physical"]
+        ),
     }
 
 

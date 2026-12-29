@@ -10,13 +10,20 @@ whether these rankings hold up on the physical-interactions-only network):
 - Do the most frequently targeted proteins (by N_Compounds) also rank highly
   on PPI centrality, or are those two largely independent?
 - Are there proteins with relatively few compound associations but
-  unusually high PPI centrality - i.e. undersampled by this drug dataset
-  despite being biologically important hubs?
+  unusually high PPI centrality? This is answered with a descriptive
+  compound-coverage-versus-network-centrality rank-divergence measure (see
+  undersampled_hubs() below), not a statistical test - it says a protein's
+  compound-count rank and PPI-degree rank are far apart, not that it is a
+  validated "therapeutic opportunity".
 
-Correlation is Spearman rank correlation (pandas' .corr(method="spearman"),
-no scipy dependency) since we care about rank agreement, not a linear
-relationship between wildly different scales (compound counts in the
-hundreds vs. betweenness in the millions).
+Correlation is Spearman rank correlation (scipy.stats.spearmanr, via
+cancer_network.stats.spearman_with_ci) since we care about rank agreement,
+not a linear relationship between wildly different scales (compound counts
+in the hundreds vs. betweenness in the millions). With only 28 target
+proteins, a point estimate alone isn't enough to say whether a small rho
+(e.g. 0.08) means "no relationship" or just "underpowered to detect one" -
+each correlation reports its p-value and an approximate 95% confidence
+interval alongside rho.
 
 Usage (from the python/ directory):
 
@@ -31,6 +38,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from cancer_network.stats import spearman_with_ci
+
 TOP_N = 10
 COLOR_OTHER = "#257de0"
 COLOR_UNDERSAMPLED = "#ec4647"
@@ -44,21 +53,21 @@ def top_by(metrics: pd.DataFrame, column: str, top_n: int = TOP_N) -> pd.DataFra
 
 
 def rank_correlations(metrics: pd.DataFrame) -> dict:
-    corr = metrics[["N_Compounds", "PPI_Degree_All", "PPI_Betweenness_All"]].corr(method="spearman")
     return {
-        "n_compounds_vs_ppi_degree": corr.loc["N_Compounds", "PPI_Degree_All"],
-        "n_compounds_vs_ppi_betweenness": corr.loc["N_Compounds", "PPI_Betweenness_All"],
+        "n_compounds_vs_ppi_degree": spearman_with_ci(metrics["N_Compounds"], metrics["PPI_Degree_All"]),
+        "n_compounds_vs_ppi_betweenness": spearman_with_ci(metrics["N_Compounds"], metrics["PPI_Betweenness_All"]),
     }
 
 
 def undersampled_hubs(metrics: pd.DataFrame, top_n: int = TOP_N) -> pd.DataFrame:
-    """Proteins ranked low on compound count but high on PPI centrality.
+    """Compound-coverage-versus-network-centrality rank divergence.
 
     N_Compounds_Rank 1 = most compounds; PPI_Degree_Rank 1 = highest degree.
-    A protein far down the compound ranking but near the top of the degree
-    ranking is tested by relatively few of this dataset's drugs despite being
-    a real hub in the broader PPI network - "Divergence" is how many rank
-    positions that gap spans.
+    "Divergence" is how many rank positions apart a protein's compound-count
+    rank and PPI-degree rank are. This is a descriptive measure, not a
+    significance test or a claim about therapeutic value - a large
+    divergence means this dataset tests the protein with relatively few
+    compounds relative to how central it is in the PPI network, nothing more.
     """
     ranked = metrics.copy()
     ranked["N_Compounds_Rank"] = ranked["N_Compounds"].rank(ascending=False, method="min").astype(int)

@@ -1,7 +1,19 @@
 {
   "spearman_correlations": {
-    "degree_all_vs_physical": 0.9715263609168181,
-    "betweenness_all_vs_physical": 0.8872468527640941
+    "degree_all_vs_physical": {
+      "rho": 0.9715263609168182,
+      "n": 28,
+      "p_value": 8.751816967335007e-18,
+      "ci_low": 0.92792054758552,
+      "ci_high": 0.988903852594647
+    },
+    "betweenness_all_vs_physical": {
+      "rho": 0.8872468527640941,
+      "n": 28,
+      "p_value": 3.1737797259148215e-10,
+      "ci_low": 0.7380056807055884,
+      "ci_high": 0.9537378790284691
+    }
   },
   "top_ppi_degree_overlap": {
     "top_all": [
