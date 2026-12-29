@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import igraph as ig
 import pandas as pd
 
 from cancer_network.paths import REPO_ROOT
@@ -26,3 +27,20 @@ def restrict_to_targets(ppi: pd.DataFrame, targets: set[str]) -> pd.DataFrame:
     filter(from %in% proteins & to %in% proteins)` step.
     """
     return ppi[ppi["from"].isin(targets) & ppi["to"].isin(targets)]
+
+
+def build_full_ppi_graph(ppi: pd.DataFrame) -> ig.Graph:
+    """The complete human PPI network (~21,000 proteins), not restricted to drug targets.
+
+    Degree/betweenness computed on this graph reflect a protein's standing in
+    the real interactome - restricting to just the ~28 drug-target proteins
+    first (as rq1.analysis's combined graph does) leaves almost no edges to
+    measure centrality from, since most of a protein's real interaction
+    partners aren't themselves drug targets.
+    """
+    nodes = sorted(set(ppi["from"]) | set(ppi["to"]))
+    g = ig.Graph()
+    g.add_vertices(nodes)
+    g.add_edges(list(zip(ppi["from"], ppi["to"])))
+    g.simplify(multiple=True, loops=True)
+    return g
