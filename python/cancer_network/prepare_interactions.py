@@ -3,7 +3,7 @@
 Writes a compound-target table with gene symbols, a per-target summary, and a
 mapping audit report. Usage (from the python/ directory):
 
-    .venv/bin/python -m cancer_network.prepare_interactions --output rq1/results
+    .venv/bin/python -m cancer_network.prepare_interactions
 """
 from __future__ import annotations
 
@@ -34,6 +34,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--input", type=Path, default=DEFAULT_COMPOUND_TARGET_PATH)
     p.add_argument("--mapping", type=Path, default=DEFAULT_MAPPING_PATH)
-    p.add_argument("--output", type=Path, default=Path("results/prepared"))
+    p.add_argument("--output", type=Path, default=Path("data/prepared"))
     a = p.parse_args()
     print(prepare(a.input, a.mapping, a.output))

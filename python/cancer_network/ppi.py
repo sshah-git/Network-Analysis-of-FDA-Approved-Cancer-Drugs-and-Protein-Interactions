@@ -1,4 +1,4 @@
-"""Load the human protein-protein interaction edge list used across RQ1-RQ4."""
+"""Load the human protein-protein interaction edge list (used by RQ1; RQ4 doesn't need it)."""
 from __future__ import annotations
 
 from pathlib import Path

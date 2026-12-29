@@ -46,6 +46,20 @@ def map_to_gene_symbols(compound_target: pd.DataFrame, mapping: pd.DataFrame) ->
     return merged
 
 
+def build_drug_target_edges(merged: pd.DataFrame) -> pd.DataFrame:
+    """Deduplicated drug -> gene-symbol edges ("from"/"to") from a mapped compound-target table.
+
+    Drops rows where the target didn't map to a gene symbol. Shared by RQ1
+    (combined with PPI edges into one graph) and RQ4 (used directly - RQ4
+    doesn't need PPI data at all, just how many distinct drugs hit each target).
+    """
+    return (
+        merged.dropna(subset=["gene_symbol"])[["ChEMBL_ID", "gene_symbol"]]
+        .drop_duplicates()
+        .rename(columns={"ChEMBL_ID": "from", "gene_symbol": "to"})
+    )
+
+
 def target_summary(merged: pd.DataFrame) -> pd.DataFrame:
     """Per-target compound counts and bioactivity summary, matching the starter kit's output."""
     return (

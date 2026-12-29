@@ -1,17 +1,15 @@
-# RQ1 + RQ4 — Python
+# RQ1 — Python
 
-- **RQ1**: Which proteins act as central hubs in the drug-target interaction network?
-- **RQ4**: Which proteins are co-targeted by multiple drugs?
+**RQ1**: Which proteins act as central hubs in the drug-target interaction network?
 
-R version: [`../../RQ1-RQ4/`](../../RQ1-RQ4/).
+R version: [`../../RQ1-RQ4/`](../../RQ1-RQ4/) (combined with RQ4 there; split apart here - see [`../rq4/README.md`](../rq4/README.md)).
 
 ## What the script does
 
 1. Load `cancer_all.csv`, map `Target_ID` to a gene symbol (`cancer_network/data.py:map_to_gene_symbols`, using `python/data/target_mapping.csv`), drop unmapped rows. The gene-symbol mapping is what lets the compound-target data join against BioGRID's protein identifiers.
 2. Build a graph: drug nodes (ChEMBL_ID) + protein nodes (gene symbol), with drug-target edges plus protein-protein edges from the human BioGRID PPI list, restricted to the drug-target proteins.
-3. Compute degree and betweenness centrality (`igraph`) on the combined graph; report the top 10 proteins by degree (RQ1).
-4. Count unique drugs per target, for targets hit by more than one drug (RQ4).
-5. Render the top hubs and the target protein-protein subnetwork as figures (see Visuals below).
+3. Compute degree and betweenness centrality (`igraph`) on the combined graph; report the top 10 proteins by degree.
+4. Render the top hubs and the target protein-protein subnetwork as figures (see Visuals below).
 
 One identifier detail worth knowing: CHEMBL262 and CHEMBL267 both map to the gene symbol `GSK3B` (two ChEMBL target records, same underlying gene) - see `python/docs/data_notes.md`. A drug tested against both still ends up as one edge to `GSK3B` in this gene-level graph, not two.
 
@@ -30,4 +28,4 @@ cd python
 .venv/bin/python -m rq1.visualize
 ```
 
-Writes `top_hubs.csv`, `co_targeted.csv`, `run_summary.json`, `top_hubs.png`, and `target_ppi_network.png` to `rq1/results/`.
+Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, and `target_ppi_network.png` to `rq1/results/`.

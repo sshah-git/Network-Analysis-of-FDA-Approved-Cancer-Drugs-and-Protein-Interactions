@@ -25,7 +25,7 @@ Each `RQ*` folder is self-contained with its own `README.md`, R code (`rcode/`),
 
 ## Python implementation
 
-[`python/`](python/) is an in-progress port of the analysis to Python, research question by research question — faster to run on the full dataset, with a few extra features and cleaner visualizations than the original plots. See [`python/README.md`](python/README.md). RQ1/RQ4 is done; RQ2 and RQ3 are next.
+[`python/`](python/) is an in-progress port of the analysis to Python, research question by research question — faster to run on the full dataset, with a few extra features and cleaner visualizations than the original plots. See [`python/README.md`](python/README.md). RQ1 and RQ4 are done (split into their own folders there, since RQ4 doesn't need the PPI network RQ1 does); RQ2 and RQ3 are next.
 
 ## Data sources
 

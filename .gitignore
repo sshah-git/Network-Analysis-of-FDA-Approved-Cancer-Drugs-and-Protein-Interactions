@@ -10,14 +10,14 @@ repo/
 data/BIOGRID-ALL-*.txt
 
 # Raw CandidateDrug4Cancer compound-target tables - license not verified, kept local-only
-# (small enough for GitHub by size alone, but see python/docs/source_and_methodology_audit.md)
+# (small enough for GitHub by size alone, but see python/docs/data_notes.md)
 data/CandidateDrug4Cancer/cancer_all.csv
 data/CandidateDrug4Cancer/cancer_0.2.csv
 
-# Python virtualenv
-python/.venv/
+# Python virtualenv (symlinked to ~/.venvs/ outside iCloud Drive - see python/README.md)
+python/.venv
 python/__pycache__/
 python/**/__pycache__/
 
 # Large derived table duplicating the raw input; regenerate via cancer_network.prepare_interactions
-python/rq1/results/compound_target_with_gene_symbols.csv
+python/data/prepared/compound_target_with_gene_symbols.csv
