@@ -1,0 +1,43 @@
+{
+  "n_proteins": 28,
+  "top_ppi_degree": [
+    "EGFR",
+    "GSK3B",
+    "HDAC2",
+    "HDAC1",
+    "AR",
+    "AKT1",
+    "HDAC6",
+    "ERBB2",
+    "CDK2",
+    "AURKA"
+  ],
+  "top_ppi_betweenness": [
+    "EGFR",
+    "GSK3B",
+    "HDAC2",
+    "FLT3",
+    "AKT1",
+    "HDAC1",
+    "ERBB2",
+    "HDAC6",
+    "AURKA",
+    "AR"
+  ],
+  "spearman_correlations": {
+    "n_compounds_vs_ppi_degree": 0.08349302256446967,
+    "n_compounds_vs_ppi_betweenness": 0.12315270935960591
+  },
+  "undersampled_hubs": [
+    "HDAC2",
+    "AR",
+    "CDK1",
+    "CDK2",
+    "AURKB",
+    "RET",
+    "ERBB2",
+    "PDGFRB",
+    "HDAC6",
+    "AKT1"
+  ]
+}

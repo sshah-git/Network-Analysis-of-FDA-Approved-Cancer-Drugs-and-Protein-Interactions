@@ -105,9 +105,15 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
         zorder=3,
     )
 
-    # AR/CDK2/AURKB sit almost on top of each other (N_Compounds 286-298) -
-    # default offsets collide there, so those three get manual nudges.
-    label_offsets = {"AR": (6, 10), "CDK2": (-32, -14), "AURKB": (6, -16)}
+    # Several undersampled hubs sit close enough together that default
+    # offsets collide; these get manual nudges.
+    label_offsets = {
+        "AR": (6, 10),
+        "CDK2": (-32, -14),
+        "AURKB": (6, -16),
+        "HDAC6": (-42, 8),
+        "AKT1": (6, 10),
+    }
     for _, row in metrics[is_undersampled].iterrows():
         ax.annotate(
             row["Protein"],

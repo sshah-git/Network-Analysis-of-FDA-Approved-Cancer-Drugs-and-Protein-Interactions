@@ -1,0 +1,96 @@
+{
+  "spearman_correlations": {
+    "degree_all_vs_physical": 0.9715263609168181,
+    "betweenness_all_vs_physical": 0.8872468527640941
+  },
+  "top_ppi_degree_overlap": {
+    "top_all": [
+      "AKT1",
+      "AR",
+      "AURKA",
+      "CDK2",
+      "EGFR",
+      "ERBB2",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "top_physical": [
+      "AR",
+      "AURKA",
+      "AURKB",
+      "CDK2",
+      "EGFR",
+      "ERBB2",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "in_both": [
+      "AR",
+      "AURKA",
+      "CDK2",
+      "EGFR",
+      "ERBB2",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "only_all": [
+      "AKT1"
+    ],
+    "only_physical": [
+      "AURKB"
+    ]
+  },
+  "top_ppi_betweenness_overlap": {
+    "top_all": [
+      "AKT1",
+      "AR",
+      "AURKA",
+      "EGFR",
+      "ERBB2",
+      "FLT3",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "top_physical": [
+      "AKT1",
+      "AR",
+      "AURKA",
+      "CDK2",
+      "EGFR",
+      "ERBB2",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "in_both": [
+      "AKT1",
+      "AR",
+      "AURKA",
+      "EGFR",
+      "ERBB2",
+      "GSK3B",
+      "HDAC1",
+      "HDAC2",
+      "HDAC6"
+    ],
+    "only_all": [
+      "FLT3"
+    ],
+    "only_physical": [
+      "CDK2"
+    ]
+  },
+  "missing_nodes": {
+    "missing_from_all": [],
+    "missing_from_physical": []
+  }
+}

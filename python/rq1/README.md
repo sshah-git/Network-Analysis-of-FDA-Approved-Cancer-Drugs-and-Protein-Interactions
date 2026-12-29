@@ -36,7 +36,7 @@ Computing betweenness across the full ~21,000-node human interactome twice (once
 
 ## Interaction type robustness
 
-BioGRID separates **physical** interactions (direct protein binding) from **genetic** ones (functional relationships, like synthetic lethality, that don't imply physical contact) - see `python/docs/data_notes.md`. `rq1/compare_interaction_types.py` checks whether the hub rankings above depend on which one "PPI network" means: Spearman correlation between `PPI_Degree_All` and `PPI_Degree_Physical`, and how much the top-10 lists overlap between the two. Full write-up: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) once re-run against both; see `results/interaction_type_comparison_summary.json` for the raw numbers.
+BioGRID separates **physical** interactions (direct protein binding) from **genetic** ones (functional relationships, like synthetic lethality, that don't imply physical contact) - see `python/docs/data_notes.md`. `rq1/compare_interaction_types.py` checks whether the hub rankings above depend on which one "PPI network" means: Spearman correlation between `PPI_Degree_All` and `PPI_Degree_Physical`, and how much the top-10 lists overlap between the two. Short version: they're robust - Spearman ~0.97 (degree) / ~0.89 (betweenness), 9-of-10 top-hub overlap either way. Full write-up: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md); raw numbers in `results/interaction_type_comparison_summary.json`.
 
 ## Investigating the hub rankings
 
