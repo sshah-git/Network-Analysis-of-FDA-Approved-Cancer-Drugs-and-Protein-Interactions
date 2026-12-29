@@ -32,6 +32,14 @@ One identifier detail worth knowing: CHEMBL262 and CHEMBL267 both map to the gen
 
 Computing betweenness across the full ~21,000-node, ~1.16M-edge human interactome (rather than just the tiny 28-node drug-target subgraph) is the expensive part - expect several minutes.
 
+**Note:** `rq1/results/network_metrics.csv` currently reflects `cancer_0.2.csv` (a subset), not the full `cancer_all.csv` - marked provisional until the full dataset is re-run.
+
+## Investigating the hub rankings
+
+`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins are undersampled by this drug dataset relative to how central they are in the PPI network? Spearman rank correlation (no scipy dependency) measures the first question; a rank-divergence score (compound-count rank minus PPI-degree rank) answers the third.
+
+Full write-up with the actual numbers: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md). Short version: compound count and PPI centrality barely correlate (Spearman ~0.08-0.12), and a handful of proteins - HDAC2 most clearly - are far more central in the PPI network than their compound count would suggest.
+
 ## Run it
 
 ```bash
@@ -39,6 +47,7 @@ cd python
 .venv/bin/python -m rq1.analysis
 .venv/bin/python -m rq1.visualize
 .venv/bin/python -m rq1.network_metrics
+.venv/bin/python -m rq1.investigate_hub_rankings
 ```
 
-Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, and `network_metrics.csv` to `rq1/results/`.
+Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, `network_metrics.csv`, `top_ppi_degree.csv`, `top_ppi_betweenness.csv`, `undersampled_hubs.csv`, `hub_rankings_summary.json`, and `rank_divergence.png` to `rq1/results/`.
