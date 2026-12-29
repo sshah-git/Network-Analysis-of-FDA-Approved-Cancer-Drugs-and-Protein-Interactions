@@ -1,8 +1,10 @@
 """RQ1 - investigating the hub rankings in rq1/results/network_metrics.csv.
 
 rq1.network_metrics keeps compound coverage (N_Compounds) separate from real
-PPI centrality (PPI_Degree, PPI_Betweenness). This script asks the follow-up
-questions that separation makes possible:
+PPI centrality (PPI_Degree_All, PPI_Betweenness_All). This script asks the
+follow-up questions that separation makes possible, using the "All
+interaction types" PPI network (see rq1/compare_interaction_types.py for
+whether these rankings hold up on the physical-interactions-only network):
 
 - Which proteins have the highest PPI degree? Highest PPI betweenness?
 - Do the most frequently targeted proteins (by N_Compounds) also rank highly
@@ -42,10 +44,10 @@ def top_by(metrics: pd.DataFrame, column: str, top_n: int = TOP_N) -> pd.DataFra
 
 
 def rank_correlations(metrics: pd.DataFrame) -> dict:
-    corr = metrics[["N_Compounds", "PPI_Degree", "PPI_Betweenness"]].corr(method="spearman")
+    corr = metrics[["N_Compounds", "PPI_Degree_All", "PPI_Betweenness_All"]].corr(method="spearman")
     return {
-        "n_compounds_vs_ppi_degree": corr.loc["N_Compounds", "PPI_Degree"],
-        "n_compounds_vs_ppi_betweenness": corr.loc["N_Compounds", "PPI_Betweenness"],
+        "n_compounds_vs_ppi_degree": corr.loc["N_Compounds", "PPI_Degree_All"],
+        "n_compounds_vs_ppi_betweenness": corr.loc["N_Compounds", "PPI_Betweenness_All"],
     }
 
 
@@ -60,11 +62,13 @@ def undersampled_hubs(metrics: pd.DataFrame, top_n: int = TOP_N) -> pd.DataFrame
     """
     ranked = metrics.copy()
     ranked["N_Compounds_Rank"] = ranked["N_Compounds"].rank(ascending=False, method="min").astype(int)
-    ranked["PPI_Degree_Rank"] = ranked["PPI_Degree"].rank(ascending=False, method="min").astype(int)
+    ranked["PPI_Degree_Rank"] = ranked["PPI_Degree_All"].rank(ascending=False, method="min").astype(int)
     ranked["Divergence"] = ranked["N_Compounds_Rank"] - ranked["PPI_Degree_Rank"]
     return (
         ranked.sort_values("Divergence", ascending=False)
-        .head(top_n)[["Protein", "N_Compounds", "N_Compounds_Rank", "PPI_Degree", "PPI_Degree_Rank", "Divergence"]]
+        .head(top_n)[
+            ["Protein", "N_Compounds", "N_Compounds_Rank", "PPI_Degree_All", "PPI_Degree_Rank", "Divergence"]
+        ]
         .reset_index(drop=True)
     )
 
@@ -82,7 +86,7 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
 
     ax.scatter(
         metrics.loc[~is_undersampled, "N_Compounds"],
-        metrics.loc[~is_undersampled, "PPI_Degree"],
+        metrics.loc[~is_undersampled, "PPI_Degree_All"],
         s=70,
         color=COLOR_OTHER,
         edgecolors="white",
@@ -92,7 +96,7 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
     )
     ax.scatter(
         metrics.loc[is_undersampled, "N_Compounds"],
-        metrics.loc[is_undersampled, "PPI_Degree"],
+        metrics.loc[is_undersampled, "PPI_Degree_All"],
         s=90,
         color=COLOR_UNDERSAMPLED,
         edgecolors="white",
@@ -107,7 +111,7 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
     for _, row in metrics[is_undersampled].iterrows():
         ax.annotate(
             row["Protein"],
-            (row["N_Compounds"], row["PPI_Degree"]),
+            (row["N_Compounds"], row["PPI_Degree_All"]),
             textcoords="offset points",
             xytext=label_offsets.get(row["Protein"], (6, 4)),
             fontsize=9,
@@ -117,7 +121,7 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("N_Compounds (log scale)", color=COLOR_SECONDARY_INK)
-    ax.set_ylabel("PPI_Degree, full human PPI network (log scale)", color=COLOR_SECONDARY_INK)
+    ax.set_ylabel("PPI_Degree_All, full human PPI network (log scale)", color=COLOR_SECONDARY_INK)
     ax.set_title("Compound coverage vs. real PPI centrality, per target protein", color=COLOR_INK, pad=14)
     ax.grid(True, which="both", color=COLOR_GRID, linewidth=0.6, zorder=0)
     ax.spines["top"].set_visible(False)
@@ -133,8 +137,8 @@ def plot_rank_divergence(metrics: pd.DataFrame, undersampled: pd.DataFrame, outp
 def run(metrics_csv: Path, output_dir: Path) -> dict:
     metrics = pd.read_csv(metrics_csv)
 
-    top_degree = top_by(metrics, "PPI_Degree")
-    top_betweenness = top_by(metrics, "PPI_Betweenness")
+    top_degree = top_by(metrics, "PPI_Degree_All")
+    top_betweenness = top_by(metrics, "PPI_Betweenness_All")
     correlations = rank_correlations(metrics)
     undersampled = undersampled_hubs(metrics)
 

@@ -12,6 +12,35 @@
 
 `python/data/target_mapping.csv` maps each ChEMBL target ID to a gene symbol (sourced from `RQ3/data/target_name_clean.csv`). It's a useful, already-curated starting point; for anything beyond this project's scope, re-verify specific records against ChEMBL/UniProt/HGNC, since some targets may be complexes or have multiple components.
 
+## BioGRID interaction types and research attention
+
+BioGRID's "Experimental System Type" column separates **physical** interactions
+(direct protein binding - two-hybrid, co-affinity purification, etc.) from
+**genetic** ones (a functional relationship, e.g. synthetic lethality, that
+doesn't imply two proteins ever touch). `data/biogrid_human_ppi.tsv` includes
+both (~68% physical, ~32% genetic of ~3.06M human-only records);
+`data/biogrid_human_ppi_physical.tsv` is physical-only, kept as a separate file
+rather than a replacement so `rq1/network_metrics.py` can compute centrality
+against both and `rq1/compare_interaction_types.py` can check whether hub
+rankings are robust to this choice, rather than assuming "PPI network" means
+one specific thing.
+
+Degree in BioGRID is also partly a function of how much a protein has been
+studied, not purely its biological connectivity — a heavily-researched protein
+like TP53 accumulates recorded interactions faster than an understudied one
+with similar true connectivity. `data/biogrid_gene_publication_counts.tsv`
+(distinct PubMed IDs per gene symbol, from the same raw BioGRID release) is a
+first step toward checking whether centrality patterns persist after
+accounting for this research-attention effect — not yet wired into any
+analysis, since the adjustment methodology (e.g. regressing degree against
+publication count) hasn't been decided yet.
+
+A protein absent from a PPI graph entirely (no BioGRID record at all) is a
+different situation from one present with zero recorded partners - the
+`PPI_Node_Present_All` / `PPI_Node_Present_Physical` columns in
+`rq1/results/network_metrics.csv` keep these distinguishable; `PPI_Degree`
+alone reports 0 for both.
+
 ## Things worth being precise about across RQ1-4
 
 - Node namespaces differ by layer: ChEMBL IDs, gene symbols, and UniProt accessions aren't interchangeable without an explicit conversion step.

@@ -1,4 +1,12 @@
-"""Load the human protein-protein interaction edge list (used by RQ1; RQ4 doesn't need it)."""
+"""Load the human protein-protein interaction edge list (used by RQ1; RQ4 doesn't need it).
+
+Two variants: the full edge list (`DEFAULT_PPI_PATH`, every BioGRID experimental
+system type - physical and genetic) and a physical-interactions-only edge list
+(`DEFAULT_PHYSICAL_PPI_PATH`). Genetic interactions (e.g. synthetic lethality)
+describe a functional relationship, not necessarily direct protein binding, so
+they're a different thing to be centralized in. Both are loaded with the same
+`load_human_ppi` - pass whichever path is relevant.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +17,7 @@ import pandas as pd
 from cancer_network.paths import REPO_ROOT
 
 DEFAULT_PPI_PATH = REPO_ROOT / "data" / "biogrid_human_ppi.tsv"
+DEFAULT_PHYSICAL_PPI_PATH = REPO_ROOT / "data" / "biogrid_human_ppi_physical.tsv"
 
 
 def load_human_ppi(path: Path = DEFAULT_PPI_PATH) -> pd.DataFrame:

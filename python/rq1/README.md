@@ -24,21 +24,25 @@ One identifier detail worth knowing: CHEMBL262 and CHEMBL267 both map to the gen
 
 `rq1.analysis`'s "Degree" is the degree in the *combined* drug+PPI graph - but as the figures above show, some of the biggest "hubs" (KDR, CYP3A4) have **zero** PPI edges to any other drug target. Their huge combined degree is entirely from compound count, not PPI biology. That's a real risk: a protein tested against by thousands of compounds looks like a central "hub" even with no genuine network centrality at all.
 
-`rq1/network_metrics.py` separates this out into one table per target protein with four distinct quantities, so compound coverage and biological centrality can't get silently conflated:
+`rq1/network_metrics.py` separates this out into one table per target protein, so compound coverage and biological centrality can't get silently conflated:
 
 - **`N_Compounds`** — distinct drugs tested against this target (a property of the dataset's assay coverage, not the protein's biology).
-- **`PPI_Degree`** / **`PPI_Betweenness`** — centrality in the full human PPI network (~21,000 proteins, not just the 28 drug targets) - independent of the drug data entirely.
+- **`PPI_Degree_All`** / **`PPI_Betweenness_All`** — centrality in the full human PPI network (~21,000 proteins, not just the 28 drug targets, every BioGRID interaction type) - independent of the drug data entirely.
+- **`PPI_Degree_Physical`** / **`PPI_Betweenness_Physical`** — the same, on a physical-interactions-only PPI network (see "Interaction type robustness" below).
+- **`PPI_Node_Present_All`** / **`PPI_Node_Present_Physical`** — whether the protein appears in that PPI graph at all. A missing protein (`False`) is not the same as one present with zero recorded partners (`True`, degree 0) - see `python/docs/data_notes.md`.
 - **`Combined_Degree`** — degree in the combined drug+PPI graph (what `rq1.analysis` reports as "Degree"), included for comparison.
 
-Computing betweenness across the full ~21,000-node, ~1.16M-edge human interactome (rather than just the tiny 28-node drug-target subgraph) is the expensive part - expect several minutes.
+Computing betweenness across the full ~21,000-node human interactome twice (once per interaction-type graph) is the expensive part - expect several minutes.
 
-**Note:** `rq1/results/network_metrics.csv` currently reflects `cancer_0.2.csv` (a subset), not the full `cancer_all.csv` - marked provisional until the full dataset is re-run.
+## Interaction type robustness
+
+BioGRID separates **physical** interactions (direct protein binding) from **genetic** ones (functional relationships, like synthetic lethality, that don't imply physical contact) - see `python/docs/data_notes.md`. `rq1/compare_interaction_types.py` checks whether the hub rankings above depend on which one "PPI network" means: Spearman correlation between `PPI_Degree_All` and `PPI_Degree_Physical`, and how much the top-10 lists overlap between the two. Full write-up: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) once re-run against both; see `results/interaction_type_comparison_summary.json` for the raw numbers.
 
 ## Investigating the hub rankings
 
-`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins are undersampled by this drug dataset relative to how central they are in the PPI network? Spearman rank correlation (no scipy dependency) measures the first question; a rank-divergence score (compound-count rank minus PPI-degree rank) answers the third.
+`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins are undersampled by this drug dataset relative to how central they are in the PPI network? Spearman rank correlation (no scipy dependency) measures the first question; a rank-divergence score (compound-count rank minus PPI-degree rank) answers the third. These questions are asked against `PPI_Degree_All`/`PPI_Betweenness_All` (every interaction type) - see "Interaction type robustness" above for whether that choice matters.
 
-Full write-up with the actual numbers: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md). Short version: compound count and PPI centrality barely correlate (Spearman ~0.08-0.12), and a handful of proteins - HDAC2 most clearly - are far more central in the PPI network than their compound count would suggest.
+Full write-up with the actual numbers: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md).
 
 ## Run it
 
@@ -48,6 +52,7 @@ cd python
 .venv/bin/python -m rq1.visualize
 .venv/bin/python -m rq1.network_metrics
 .venv/bin/python -m rq1.investigate_hub_rankings
+.venv/bin/python -m rq1.compare_interaction_types
 ```
 
-Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, `network_metrics.csv`, `top_ppi_degree.csv`, `top_ppi_betweenness.csv`, `undersampled_hubs.csv`, `hub_rankings_summary.json`, and `rank_divergence.png` to `rq1/results/`.
+Writes `top_hubs.csv`, `run_summary.json`, `top_hubs.png`, `target_ppi_network.png`, `network_metrics.csv`, `top_ppi_degree.csv`, `top_ppi_betweenness.csv`, `undersampled_hubs.csv`, `hub_rankings_summary.json`, `rank_divergence.png`, `interaction_type_comparison_summary.json`, and `interaction_type_comparison.png` to `rq1/results/`.
