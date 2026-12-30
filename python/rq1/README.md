@@ -78,9 +78,17 @@ A consolidated summary of the choices and caveats behind these results:
   (`cancer_network.stats.permutation_pvalue_partial_spearman`) rather than naively permuting
   `N_Compounds`: that variable is itself correlated with `N_EuropePMC_Title_Hits` (rho~0.25),
   and a naive permutation would destroy that relationship too, mis-calibrating the null
-  distribution. `tests/test_stats.py` validates this against simulated data (confirming the
-  naive scheme is anti-conservative under exactly this kind of confounding, while Freedman-Lane
-  isn't, and that Freedman-Lane still has power to detect a real injected effect).
+  distribution - a real theoretical problem (Anderson & Legendre 1999; Legendre 2000)
+  independent of its size in any one simulation. `tests/test_stats.py` and the more thorough
+  `tests/validate_freedman_lane_calibration.py` (a 12-condition grid across sample sizes and
+  x-z correlation strengths, plus repeated 1000-trial paired comparisons) confirm Freedman-
+  Lane is itself well-calibrated and has power to detect a real effect (~97%) - but, honestly,
+  did *not* find a reliable, reproducible difference from the naive scheme it replaced in this
+  particular simulation design (repeated large paired comparisons gave inconsistent results).
+  Freedman-Lane is used regardless because its validity is a guarantee from theory, not
+  something that needs this simulation to prove it empirically - see
+  `cancer_network/stats.py`'s docstring and `results/hub_rankings_findings.md` for the full,
+  honest account of this investigation.
 - **Degree vs. centrality.** The dataset's raw "Degree" (drug-target edges + PPI edges in one
   combined graph) conflates assay coverage with network biology - see "Network metrics, kept
   separate" above. All of the correlation/divergence analysis here uses `PPI_Degree_All`/

@@ -177,12 +177,28 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
     the x-y one, so when x and z are themselves correlated (as N_Compounds
     and N_EuropePMC_Title_Hits are here, rho~0.25) it builds a null
     distribution that doesn't actually correspond to "x has no partial
-    association with y given z" - it can be anti-conservative. See
-    tests/test_stats.py for a calibration simulation confirming this
-    (the naive scheme's false-positive rate runs above its nominal alpha
-    when x and z are correlated; Freedman-Lane's doesn't) and a power check
-    that this implementation correctly detects a real injected partial
-    effect.
+    association with y given z" - a real problem documented in the
+    partial-correlation/partial-Mantel permutation literature (Anderson &
+    Legendre 1999; Legendre 2000) independent of its magnitude in any one
+    simulation. Freedman-Lane's validity doesn't depend on simulation luck -
+    it's guaranteed by residual exchangeability under the null, for any x-z
+    relationship strength or shape - which is the actual reason it's used
+    here, not a specific empirically-measured gap between the two methods.
+    (An earlier, less careful 150-trial check reported the naive scheme at
+    ~8.7% vs. a nominal 5% in a strongly-confounded linear-Gaussian
+    simulation; repeating that comparison with more trials, more x-z
+    strengths and sample sizes, and a paired design found that number was
+    mostly Monte Carlo noise - see tests/validate_freedman_lane_calibration.py
+    and tests/test_stats.py's TestPermutationCalibration docstrings for the
+    full, honest account.) See tests/test_stats.py for a fast calibration/
+    power regression check, and tests/validate_freedman_lane_calibration.py
+    for a slower, more thorough study across multiple x-z correlation
+    strengths and sample sizes with Monte Carlo uncertainty reported
+    alongside each rejection rate (run via `.venv/bin/python -m tests.
+    validate_freedman_lane_calibration`; results in rq1/results/
+    permutation_calibration_validation.csv) - that grid robustly confirms
+    Freedman-Lane's own calibration (12 conditions, all consistent with
+    alpha=0.05).
 
     Procedure, worked in rank space since Spearman correlation is the
     Pearson correlation of ranks:
@@ -200,6 +216,27 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
       4. Recompute the partial Spearman correlation of x and y* controlling
          z (re-ranking y* each time, since it's a continuous surrogate, not
          itself a rank), and compare |that| to the observed |partial rho|.
+
+    On re-ranking y* in step 4 (rather than feeding the raw fitted+residual
+    surrogate straight into the correlation): the quantity being tested is a
+    *Spearman* partial correlation, which is defined as the Pearson
+    correlation of ranks - that's true of the observed statistic (computed
+    by partial_spearman, which ranks x, y, and z before correlating) and it
+    has to stay true of every permutation's statistic too, or the null
+    distribution isn't built from the same estimator as the one applied to
+    the real data. y* = fitted_y + permuted_residual is a continuous value,
+    not itself a rank (not a permutation of 1..n), so using it directly
+    would silently swap in a Pearson-flavored statistic for y specifically
+    while x and z stay rank-based - a hybrid that no longer estimates
+    Spearman's rho and would be inconsistent with the observed statistic's
+    definition. Re-ranking keeps every permutation's statistic the same
+    rank-correlation-of-ranks construction as the real one. Checked
+    empirically too, not just by this argument: across 300 simulated trials
+    each for a null (x-z confounded, no real x-y effect) and an
+    alternative (real injected partial effect) case, re-ranking versus not
+    gave p-values correlated at rho>0.997 and nearly identical rejection
+    rates at alpha=0.05 (re-ranking is the only one with a defensible
+    justification, but in practice it is not a result-changing choice here).
 
     y is treated as the modeled "response" and x as the predictor of
     interest - a directional choice Freedman-Lane requires even though

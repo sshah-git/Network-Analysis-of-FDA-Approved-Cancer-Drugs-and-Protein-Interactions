@@ -164,15 +164,26 @@ excluding all three, below, doesn't change the conclusion.)
   correlation's permutation test specifically uses a Freedman-Lane procedure rather than
   naively permuting `N_Compounds`: `N_Compounds` and `N_EuropePMC_Title_Hits` are themselves
   correlated (rho~0.25), and naively permuting `N_Compounds` would destroy that relationship
-  too, rather than just the one being tested, which can mis-calibrate (typically
-  anti-conservatively) the resulting null distribution. `tests/test_stats.py` validates this
-  on simulated data: under a simulated null with the same kind of confounding, the naive
-  scheme's rejection rate at alpha=0.05 ran to ~8.7% (anti-conservative) across 150 trials,
-  while Freedman-Lane's ran to ~5.3% (correctly calibrated); Freedman-Lane still correctly
-  detects a real injected partial effect in ~97% of trials (adequate power). In this
-  particular dataset the two methods happen to land on almost the same p-value (0.761 either
-  way) - the finding itself was already robust to this choice - but the Freedman-Lane number
-  is the one trustworthy by construction, not by coincidence.
+  too, rather than just the one being tested - a real theoretical problem for a conditional
+  permutation test (Anderson & Legendre 1999; Legendre 2000), independent of its size in any
+  one simulation. Empirically, a thorough validation (`tests/validate_freedman_lane_
+  calibration.py`: a 12-condition grid across 3 sample sizes and 4 x-z correlation strengths,
+  plus two independent 1000-trial paired comparisons) confirmed Freedman-Lane is itself
+  well-calibrated throughout (every grid cell's 95% Wilson CI is consistent with the nominal
+  5% alpha) and retains ~97-98% power to detect a real injected partial effect - but did
+  *not* find a reliable, reproducible difference between it and the naive scheme in this
+  particular linear-Gaussian simulation design (the two 1000-trial paired comparisons gave
+  inconsistent results: 13-vs-5 discordant rejections favoring the naive scheme in one run,
+  p~0.10; 8-vs-9 in a second independent run, p=1.0 - consistent with no detectable practical
+  gap here, not with a confirmed one). An earlier, less careful 150-trial check that reported
+  the naive scheme at ~8.7% vs. Freedman-Lane's ~5.3% was mostly Monte Carlo noise, not a
+  reliable estimate, and has been corrected. Freedman-Lane remains the method used here
+  because its validity is a guarantee from the underlying theory (residual exchangeability
+  under the null, for any x-z relationship), not because of a decisively demonstrated
+  empirical gap in this specific scenario - the real RQ1 data or a different confounding
+  structure could easily behave differently than this toy simulation does. In this particular
+  dataset the two methods happen to land on almost the same p-value regardless (0.761 either
+  way) - the finding itself was already robust to this choice.
 
 A further limitation of the Europe PMC measure itself, beyond the three flagged ambiguous
 symbols: a title match only proves the gene symbol appears in the title, not that the article

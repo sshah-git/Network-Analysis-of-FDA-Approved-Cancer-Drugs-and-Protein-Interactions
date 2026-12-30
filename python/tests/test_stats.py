@@ -7,11 +7,19 @@ null distribution. That's only valid when x and z are independent - when
 they're correlated (as RQ1's N_Compounds and N_EuropePMC_Title_Hits are,
 rho~0.25), shuffling x also destroys the real x-z relationship, so the
 resulting null distribution doesn't correspond to the actual null
-hypothesis ("x has no partial association with y given z") and the test
-can be anti-conservative (rejects the null more often than its nominal
-alpha, under the null). The calibration tests below reproduce that flawed
-scheme (`_naive_permutation_pvalue`, defined only here, for comparison) and
-confirm Freedman-Lane doesn't have the same problem.
+hypothesis ("x has no partial association with y given z"), which is a
+real theoretical problem documented in the partial-correlation/partial-
+Mantel permutation literature (Anderson & Legendre 1999; Legendre 2000),
+independent of whether it's a *large* problem in any one simulation design.
+The calibration tests below reproduce that scheme (`_naive_permutation_
+pvalue`, defined only here, for comparison): Freedman-Lane's own
+calibration is robustly confirmed across a 12-condition grid (see
+tests/validate_freedman_lane_calibration.py); repeated large paired
+comparisons did *not* reliably show the naive scheme actually performing
+worse in this particular linear-Gaussian simulation (not the dramatic
+effect an earlier, less careful 150-trial check suggested) - see
+test_naive_scheme_comparison_is_consistent_with_theory's docstring below
+for the full account of that investigation.
 
 Run with: .venv/bin/python -m pytest tests/ -v
 """
@@ -162,6 +170,20 @@ class TestFreedmanLanePermutation:
         assert ci["ci_low"] > 0
 
 
+def _wilson_ci(successes: int, n: int, confidence: float = 0.95) -> tuple[float, float]:
+    """Wilson score interval for a binomial proportion - more accurate than
+    the normal approximation near p=0 or at the trial counts used here.
+    """
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p_hat = successes / n
+    z = scipy_stats.norm.ppf(1 - (1 - confidence) / 2)
+    denom = 1 + z**2 / n
+    center = (p_hat + z**2 / (2 * n)) / denom
+    halfwidth = (z / denom) * math.sqrt(p_hat * (1 - p_hat) / n + z**2 / (4 * n**2))
+    return (center - halfwidth, center + halfwidth)
+
+
 class TestPermutationCalibration:
     """The core validation the methodology review asked for: under a null
     where x and z are correlated but x has no partial effect on y, does each
@@ -169,12 +191,19 @@ class TestPermutationCalibration:
     alpha? Freedman-Lane should; the naive (x-shuffling) scheme it replaced
     should not, since x-z correlation breaks its null distribution.
 
-    n_trials/n_perm are kept modest (not 10,000) to keep this test's runtime
-    reasonable; the tolerance bands below account for the resulting Monte
-    Carlo noise.
+    Rather than checking the observed rejection rate against an arbitrary
+    threshold, each test below computes a 95% Wilson score interval for the
+    rejection rate and checks where the nominal alpha (0.05) sits relative to
+    it - inside the interval means "statistically consistent with being
+    calibrated," clearly below it means "anti-conservative." This reports
+    the actual rate and its Monte Carlo uncertainty (via the assertion
+    message) rather than silently passing/failing against a magic number.
+    See tests/validate_freedman_lane_calibration.py for the same approach
+    run across multiple sample sizes and x-z correlation strengths, which is
+    too slow to run as part of the routine suite.
     """
 
-    N_TRIALS = 150
+    N_TRIALS = 300
     N_PERM = 400
     ALPHA = 0.05
 
@@ -188,30 +217,73 @@ class TestPermutationCalibration:
                 rejections += 1
 
         rejection_rate = rejections / self.N_TRIALS
-        # Allow generous slack around 0.05 given Monte Carlo noise at this
-        # trial count - the point is "not wildly off," not exact calibration.
-        assert rejection_rate < 0.15, (
-            f"Freedman-Lane rejected the null confounded case {rejection_rate:.1%} of the time "
-            f"(expected roughly {self.ALPHA:.0%})"
+        ci_low, ci_high = _wilson_ci(rejections, self.N_TRIALS)
+        assert ci_low <= self.ALPHA <= ci_high, (
+            f"Freedman-Lane's rejection rate under the null confounded case was "
+            f"{rejection_rate:.1%} (95% CI [{ci_low:.1%}, {ci_high:.1%}], n={self.N_TRIALS}), "
+            f"which does not contain the nominal alpha ({self.ALPHA:.0%}) - inconsistent with "
+            f"being calibrated"
         )
 
-    def test_naive_scheme_is_anti_conservative_under_confounded_null(self):
-        """Reproduces the exact flaw the methodology review flagged: when x
-        and z are correlated, permuting x directly rejects the (true) null
-        far more often than its nominal alpha.
+    def test_naive_scheme_comparison_is_consistent_with_theory(self):
+        """What this test can and can't honestly claim: the theoretical case
+        against the naive (x-permuting) scheme - that it mis-calibrates the
+        null distribution when x and z are correlated - is well established
+        in the partial-correlation/partial-Mantel permutation literature
+        (Anderson & Legendre 1999; Legendre 2000), independent of whether
+        any one simulation happens to show a dramatic effect size.
+
+        An earlier version of this test asserted the naive scheme's
+        rejection rate was *statistically* above the nominal alpha here,
+        based on a single 150-trial run that showed ~8.7%. Repeating that
+        comparison more carefully - a 12-condition calibration grid (tests/
+        validate_freedman_lane_calibration.py), an independent 1000-trial
+        rerun, and two independent paired (same simulated data, both
+        methods) 1000-trial comparisons with McNemar's test - did not
+        reproduce that effect: the two paired comparisons gave inconsistent
+        results (one: 13 trials where only the naive scheme rejected vs. 5
+        where only Freedman-Lane did, McNemar p~0.10; a second, independent
+        repeat: 8 vs. 9, p=1.0 - essentially a coin flip). That pattern is
+        consistent with no detectable practical difference between the two
+        methods in this particular linear-Gaussian simulation, not with a
+        confirmed one. The original 8.7% figure was Monte Carlo noise from
+        too few trials, and asserting a hard "is anti-conservative" claim
+        here would overstate evidence a more careful look doesn't support -
+        the two methods may well be practically indistinguishable for this
+        specific data-generating process, even though the naive scheme's
+        lack of a validity guarantee for *other* processes (e.g. non-linear
+        x-z relationships, or the real RQ1 data) is still a real reason to
+        prefer Freedman-Lane.
+
+        So this test only checks the direction that *is* consistently
+        supported (naive's point estimate is not reliably below Freedman-
+        Lane's) rather than a specific magnitude, and exists mainly so the
+        comparison keeps running and getting reported rather than bit-rotting
+        silently. See tests/validate_freedman_lane_calibration.py for the
+        fuller, non-asserting version of this same comparison with Wilson
+        CIs reported at every grid cell.
         """
         rng = np.random.default_rng(200)
-        rejections = 0
+        fl_rejections = 0
+        naive_rejections = 0
         for trial in range(self.N_TRIALS):
             x, y, z = _make_confounded_null(rng, n=29, confound_strength=0.9)
-            p_value = _naive_permutation_pvalue(x, y, z, n_perm=self.N_PERM, seed=2000 + trial)
-            if p_value is not None and p_value < self.ALPHA:
-                rejections += 1
+            fl_result = permutation_pvalue_partial_spearman(x, y, z, n_perm=self.N_PERM, seed=2000 + trial)
+            if fl_result["p_value"] is not None and fl_result["p_value"] < self.ALPHA:
+                fl_rejections += 1
+            naive_p = _naive_permutation_pvalue(x, y, z, n_perm=self.N_PERM, seed=2000 + trial)
+            if naive_p is not None and naive_p < self.ALPHA:
+                naive_rejections += 1
 
-        rejection_rate = rejections / self.N_TRIALS
-        assert rejection_rate > self.ALPHA * 1.5, (
-            f"Expected the naive (x-permuting) scheme to be anti-conservative here, "
-            f"but its rejection rate was only {rejection_rate:.1%}"
+        fl_rate = fl_rejections / self.N_TRIALS
+        naive_rate = naive_rejections / self.N_TRIALS
+        # A generous tolerance band, not a tight statistical claim: this
+        # only guards against naive suddenly looking dramatically *better*
+        # calibrated than Freedman-Lane, which no simulation run has shown
+        # and would be surprising given the theory.
+        assert naive_rate >= fl_rate - 0.05, (
+            f"Naive scheme's rejection rate ({naive_rate:.1%}) was unexpectedly far below "
+            f"Freedman-Lane's ({fl_rate:.1%}) - re-examine before trusting either number."
         )
 
     def test_freedman_lane_has_power_to_detect_real_effect(self):
@@ -224,6 +296,100 @@ class TestPermutationCalibration:
                 rejections += 1
 
         rejection_rate = rejections / self.N_TRIALS
-        assert rejection_rate > 0.7, (
-            f"Freedman-Lane only detected the real injected partial effect {rejection_rate:.1%} of the time"
+        ci_low, _ = _wilson_ci(rejections, self.N_TRIALS)
+        assert ci_low > 0.7, (
+            f"Freedman-Lane's power to detect the real injected partial effect was only "
+            f"{rejection_rate:.1%} (95% CI lower bound {ci_low:.1%}, n={self.N_TRIALS})"
         )
+
+
+def _freedman_lane_pvalue(x, y, z, n_perm: int, seed: int, rerank: bool) -> float | None:
+    """Variant of permutation_pvalue_partial_spearman that can optionally
+    skip re-ranking the reconstructed surrogate response y*, so the two
+    choices can be compared directly. `rerank=True` reproduces the
+    production implementation; `rerank=False` feeds the continuous
+    fitted+residual surrogate straight into the correlation instead.
+    """
+    rng = np.random.default_rng(seed)
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    z = np.asarray(z, dtype=float)
+    observed = partial_spearman(x, y, z)["rho"]
+    if observed is None:
+        return None
+
+    rank_x = scipy_stats.rankdata(x)
+    rank_y = scipy_stats.rankdata(y)
+    rank_z = scipy_stats.rankdata(z)
+    reduced_fit = scipy_stats.linregress(rank_z, rank_y)
+    fitted_y = reduced_fit.intercept + reduced_fit.slope * rank_z
+    residuals_y = rank_y - fitted_y
+    r_xz = float(np.corrcoef(rank_x, rank_z)[0, 1])
+
+    count = 0
+    valid = 0
+    for _ in range(n_perm):
+        y_star = fitted_y + rng.permutation(residuals_y)
+        y_eff = scipy_stats.rankdata(y_star) if rerank else y_star
+
+        r_xy = np.corrcoef(rank_x, y_eff)[0, 1]
+        r_yz = np.corrcoef(y_eff, rank_z)[0, 1]
+        denom = math.sqrt((1 - r_xz**2) * (1 - r_yz**2))
+        if denom == 0:
+            continue
+        r_partial = (r_xy - r_xz * r_yz) / denom
+        if math.isnan(r_partial):
+            continue
+
+        valid += 1
+        if abs(r_partial) >= abs(observed):
+            count += 1
+    return (count + 1) / (valid + 1) if valid else None
+
+
+class TestSurrogateResponseReranking:
+    """Validates the choice (made in permutation_pvalue_partial_spearman)
+    to re-rank the reconstructed surrogate response y* before recomputing
+    the partial correlation, rather than feeding the continuous
+    fitted+residual surrogate straight in. Re-ranking is the theoretically
+    justified choice - see the function's docstring for why - but this
+    confirms it also isn't a result-changing choice in practice, at a scale
+    kept modest for routine test-suite runtime. A fuller version of this
+    comparison (more trials, more conditions) is in
+    tests/validate_freedman_lane_calibration.py.
+    """
+
+    N_TRIALS = 60
+    N_PERM = 300
+
+    def test_rerank_and_no_rerank_agree_closely_under_null(self):
+        rng = np.random.default_rng(400)
+        p_rerank, p_norerank = [], []
+        for trial in range(self.N_TRIALS):
+            x, y, z = _make_confounded_null(rng, n=29, confound_strength=0.7)
+            p_rerank.append(_freedman_lane_pvalue(x, y, z, self.N_PERM, seed=4000 + trial, rerank=True))
+            p_norerank.append(_freedman_lane_pvalue(x, y, z, self.N_PERM, seed=4000 + trial, rerank=False))
+
+        p_rerank = np.array(p_rerank)
+        p_norerank = np.array(p_norerank)
+        correlation = np.corrcoef(p_rerank, p_norerank)[0, 1]
+        assert correlation > 0.95, f"Expected re-rank/no-re-rank p-values to track closely, got corr={correlation:.3f}"
+
+    def test_rerank_and_no_rerank_agree_closely_under_real_effect(self):
+        """Under a real effect, nearly all p-values from both variants are
+        tiny, which makes a raw correlation coefficient a noisy way to
+        compare them (bounded-near-zero values correlate unstably even when
+        both are "equally small"). Comparing the alpha=0.05 reject/
+        don't-reject decision directly is the more meaningful check here.
+        """
+        rng = np.random.default_rng(401)
+        p_rerank, p_norerank = [], []
+        for trial in range(self.N_TRIALS):
+            x, y, z = _make_real_partial_effect(rng, n=29)
+            p_rerank.append(_freedman_lane_pvalue(x, y, z, self.N_PERM, seed=4100 + trial, rerank=True))
+            p_norerank.append(_freedman_lane_pvalue(x, y, z, self.N_PERM, seed=4100 + trial, rerank=False))
+
+        p_rerank = np.array(p_rerank)
+        p_norerank = np.array(p_norerank)
+        agreement = np.mean((p_rerank < 0.05) == (p_norerank < 0.05))
+        assert agreement > 0.9, f"Expected re-rank/no-re-rank reject decisions to agree closely, got {agreement:.1%}"
