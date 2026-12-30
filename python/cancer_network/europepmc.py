@@ -20,6 +20,20 @@ traded off against undercounting papers that discuss the gene without naming
 it in the title. This precision/recall trade-off, and the fact that counts
 only reflect MEDLINE's state as of the fetch date, are real limitations -
 see the RQ1 methodology notes.
+
+A further limitation beyond the three flagged ambiguous symbols (AR, KIT,
+MET - see rq1/fetch_independent_publication_counts.py): a title match proves
+the gene symbol appears in the title, not that the article actually studied
+that gene. A gene symbol can also be a protein-family abbreviation, an assay
+or technique acronym, or a term that is unambiguous as English but still
+gets used for something other than this specific gene in a given title.
+This proxy is kept as the first independent publication-count measure here -
+it is a meaningful improvement over the BioGRID-internal count precisely
+because it doesn't share BioGRID's curation circularity - but a more
+rigorous version would query by NCBI Gene ID with gene-specific search
+strategies (e.g. PubTator3 or NCBI's gene2pubmed) incorporating known
+synonyms/aliases, rather than a bare symbol-in-title match. That is future
+work, not something this module currently does.
 """
 from __future__ import annotations
 

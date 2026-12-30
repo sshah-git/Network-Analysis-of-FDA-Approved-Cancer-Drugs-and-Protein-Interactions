@@ -5,7 +5,18 @@
     "n": 29,
     "p_value": 0.9757154221304817,
     "ci_low": -0.36137893916887526,
-    "ci_high": 0.3716160483840414
+    "ci_high": 0.3716160483840414,
+    "bootstrap_ci": {
+      "ci_low": -0.3559255626270114,
+      "ci_high": 0.3732613964595765,
+      "n_boot": 10000,
+      "n_boot_valid": 10000
+    },
+    "permutation": {
+      "observed_rho": 0.005912786580033282,
+      "p_value": 0.9768023197680232,
+      "n_perm": 10000
+    }
   },
   "n_compounds_vs_ppi_degree_partial_controlling_for_europepmc": {
     "rho": -0.05975174396259841,
@@ -18,6 +29,18 @@
       "xy": 0.005912786580033282,
       "xz": 0.2492610837438423,
       "yz": 0.24858340246889926
+    },
+    "bootstrap_ci": {
+      "ci_low": -0.4567518493053785,
+      "ci_high": 0.31593234957358735,
+      "n_boot": 10000,
+      "n_boot_valid": 10000
+    },
+    "permutation": {
+      "observed_rho": -0.05975174396259841,
+      "p_value": 0.7606239376062394,
+      "n_perm": 10000,
+      "n_perm_valid": 10000
     }
   },
   "n_compounds_vs_ppi_degree_partial_controlling_for_biogrid_counts": {

@@ -38,7 +38,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from cancer_network.stats import spearman_with_ci
+from cancer_network.stats import bootstrap_spearman_ci, permutation_pvalue_spearman, spearman_with_ci
 
 TOP_N = 10
 COLOR_OTHER = "#257de0"
@@ -53,10 +53,25 @@ def top_by(metrics: pd.DataFrame, column: str, top_n: int = TOP_N) -> pd.DataFra
 
 
 def rank_correlations(metrics: pd.DataFrame) -> dict:
-    return {
-        "n_compounds_vs_ppi_degree": spearman_with_ci(metrics["N_Compounds"], metrics["PPI_Degree_All"]),
-        "n_compounds_vs_ppi_betweenness": spearman_with_ci(metrics["N_Compounds"], metrics["PPI_Betweenness_All"]),
+    """Each correlation reports three independent ways of judging significance
+    at this sample size (n=29): the asymptotic Fisher-z/t-test approximation
+    (spearman_with_ci), a percentile bootstrap CI that resamples pairs
+    instead of assuming the large-sample approximation holds, and a
+    permutation-test p-value that makes no distributional assumption at all.
+    All three should roughly agree; where they don't, the asymptotic one is
+    the least trustworthy at this n.
+    """
+    pairs = {
+        "n_compounds_vs_ppi_degree": (metrics["N_Compounds"], metrics["PPI_Degree_All"]),
+        "n_compounds_vs_ppi_betweenness": (metrics["N_Compounds"], metrics["PPI_Betweenness_All"]),
     }
+    results = {}
+    for name, (x, y) in pairs.items():
+        result = spearman_with_ci(x, y)
+        result["bootstrap_ci"] = bootstrap_spearman_ci(x, y)
+        result["permutation"] = permutation_pvalue_spearman(x, y)
+        results[name] = result
+    return results
 
 
 def undersampled_hubs(metrics: pd.DataFrame, top_n: int = TOP_N) -> pd.DataFrame:

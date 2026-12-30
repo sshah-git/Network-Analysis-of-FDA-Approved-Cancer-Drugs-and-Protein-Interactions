@@ -46,6 +46,14 @@ The same test is also run controlling for the non-independent BioGRID count
 instead, for comparison, and with the three symbol-ambiguity-flagged
 proteins (AR, KIT, MET) excluded, as a sensitivity check.
 
+At n=29, the t-test's p-value and the Fisher-z CI are large-sample
+approximations - the raw correlation and the primary (EuropePMC-controlled)
+partial correlation both also report a percentile-bootstrap CI and a
+permutation-test p-value (cancer_network.stats.bootstrap_spearman_ci /
+permutation_pvalue_spearman and their partial-correlation counterparts),
+which make no distributional assumption, as a cross-check on the asymptotic
+numbers.
+
 Usage (from the python/ directory):
 
     .venv/bin/python -m rq1.research_attention
@@ -62,7 +70,14 @@ import pandas as pd
 from scipy import stats
 
 from cancer_network.paths import REPO_ROOT
-from cancer_network.stats import partial_spearman, spearman_with_ci
+from cancer_network.stats import (
+    bootstrap_partial_spearman_ci,
+    bootstrap_spearman_ci,
+    partial_spearman,
+    permutation_pvalue_partial_spearman,
+    permutation_pvalue_spearman,
+    spearman_with_ci,
+)
 
 DEFAULT_BIOGRID_PUBLICATION_COUNTS_PATH = REPO_ROOT / "data" / "biogrid_gene_publication_counts.tsv"
 DEFAULT_EUROPEPMC_PUBLICATION_COUNTS_PATH = REPO_ROOT / "data" / "europepmc_gene_publication_counts.tsv"
@@ -177,7 +192,17 @@ def run(metrics_csv: Path, biogrid_counts_path: Path, europepmc_counts_path: Pat
     log_biogrid = np.log1p(merged["N_BioGRID_Curated_Publications"])
 
     raw_correlation = spearman_with_ci(merged["N_Compounds"], merged["PPI_Degree_All"])
+    raw_correlation["bootstrap_ci"] = bootstrap_spearman_ci(merged["N_Compounds"], merged["PPI_Degree_All"])
+    raw_correlation["permutation"] = permutation_pvalue_spearman(merged["N_Compounds"], merged["PPI_Degree_All"])
+
     partial_vs_europepmc = partial_spearman(merged["N_Compounds"], merged["PPI_Degree_All"], log_europepmc)
+    partial_vs_europepmc["bootstrap_ci"] = bootstrap_partial_spearman_ci(
+        merged["N_Compounds"], merged["PPI_Degree_All"], log_europepmc
+    )
+    partial_vs_europepmc["permutation"] = permutation_pvalue_partial_spearman(
+        merged["N_Compounds"], merged["PPI_Degree_All"], log_europepmc
+    )
+
     partial_vs_biogrid = partial_spearman(merged["N_Compounds"], merged["PPI_Degree_All"], log_biogrid)
 
     not_ambiguous = ~merged["EuropePMC_Symbol_Ambiguous"]

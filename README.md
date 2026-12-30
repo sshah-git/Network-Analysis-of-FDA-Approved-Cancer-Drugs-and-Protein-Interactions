@@ -1,10 +1,10 @@
-# Network Analysis of FDA-Approved Cancer Drugs and Protein Interactions
+# Network Analysis of Cancer Drug-Target and Protein Interactions
 
-A network-analysis project studying how FDA-approved cancer drugs connect to their protein targets and the broader human protein-protein interaction (PPI) network, using R and `igraph`. Originally built as a team project for COSC 421 (Network Science); this repo continues and extends that work.
+A network-analysis project studying how cancer-associated drug candidates connect to their protein targets and the broader human protein-protein interaction (PPI) network, using R and `igraph`. The drug-target dataset (CandidateDrug4Cancer, Ye et al., arXiv:2203.00836) spans preclinical, clinical, and FDA-approved compounds — a broad drug-discovery benchmark, not an FDA-approved-only cohort; see [`python/docs/data_notes.md`](python/docs/data_notes.md) for the distinction. Originally built as a team project for COSC 421 (Network Science); this repo continues and extends that work.
 
 ## Research questions
 
-- **RQ1** — Which human proteins act as central hubs in the drug–target interaction network, and what does their centrality suggest about sensitivity or resistance? ([RQ1-RQ4](RQ1-RQ4))
+- **RQ1** — To what extent does the number of cancer-associated compounds tested against a protein correspond to its network centrality within the human protein-protein interaction network? ([RQ1-RQ4](RQ1-RQ4))
 - **RQ2** — Do drugs cluster into communities that target similar regions of the PPI network, suggesting shared mechanisms of action or cross-reactivity? ([RQ2](RQ2))
 - **RQ3** — Which protein targets act as "bridges," hit by drugs from multiple distinct communities? ([RQ3](RQ3))
 - **RQ4** — Which proteins are co-targeted by multiple drugs, and what does that imply about synergistic or unintended effects? ([RQ1-RQ4](RQ1-RQ4))
@@ -25,7 +25,7 @@ Each `RQ*` folder is self-contained with its own `README.md`, R code (`rcode/`),
 
 ## Python implementation
 
-[`python/`](python/) is an in-progress port of the analysis to Python, research question by research question — faster to run on the full dataset, with a few extra features and cleaner visualizations than the original plots. See [`python/README.md`](python/README.md). RQ1 and RQ4 are done (split into their own folders there, since RQ4 doesn't need the PPI network RQ1 does); RQ2 and RQ3 are next.
+[`python/`](python/) is an in-progress port of the analysis to Python, research question by research question — faster to run on the full dataset, with a few extra features and cleaner visualizations than the original plots. See [`python/README.md`](python/README.md). RQ1 and RQ4 have a working analysis (split into their own folders there, since RQ4 doesn't need the PPI network RQ1 does) - RQ1 in particular has also been through a methodology review (target-mapping validation, an independent research-attention check, significance testing - see [`python/rq1/README.md`](python/rq1/README.md)); RQ2 and RQ3 are next.
 
 ## Data sources
 

@@ -2,7 +2,7 @@
 
 A Python port of the analysis (`RQ1-RQ4/`, `RQ2/`, `RQ3/`), research question by research question. The goal is a faster, more feature-complete version of each analysis with cleaner visualizations than the original R plots — same underlying `igraph` library, so results stay consistent, but easier to extend (more centrality measures, better figures, reusable data-loading code shared across research questions). Each research question gets its own folder here, even where the R version combined two (RQ1 and RQ4 share one R folder but don't need the same graph, so they're split).
 
-Progress: **RQ1 done** ([`rq1/README.md`](rq1/README.md)), **RQ4 done** ([`rq4/README.md`](rq4/README.md)). RQ2 and RQ3 are next.
+Progress: **RQ1** has a working analysis plus a methodology review (target-mapping validation, an independent research-attention check, significance testing) - see [`rq1/README.md`](rq1/README.md) for what's done and what's still open. **RQ4** has a working analysis ([`rq4/README.md`](rq4/README.md)). RQ2 and RQ3 are next.
 
 ## Layout
 

@@ -1,4 +1,5 @@
 pandas
+numpy
 python-igraph
 matplotlib
 scipy

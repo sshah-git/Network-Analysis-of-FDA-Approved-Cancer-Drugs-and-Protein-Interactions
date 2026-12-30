@@ -58,6 +58,13 @@ for one either. KDR and CYP3A4 are the clearest counterexamples: both are in the
 compound count (7482 and 4054 respectively), but KDR's PPI degree (135) and CYP3A4's (17)
 rank 22nd and last of the 29 proteins.
 
+Both correlations' p-value and CI above use a large-sample (Fisher-z/t-test) approximation
+that's only indicative at n=29. As a cross-check that doesn't rely on that approximation:
+a 10,000-resample percentile bootstrap gives CI [-0.356, 0.373] for the degree correlation
+and [-0.296, 0.415] for betweenness; a 10,000-shuffle permutation test gives p = 0.977 and
+p = 0.734 respectively - both agree closely with the asymptotic numbers (`cancer_network.
+stats.bootstrap_spearman_ci` / `permutation_pvalue_spearman`).
+
 ## Compound-coverage vs. network-centrality rank divergence
 
 This is a descriptive ranking measure, not a statistical test or a claim about therapeutic
@@ -147,6 +154,22 @@ excluding all three, below, doesn't change the conclusion.)
   (p = 0.835) - also unchanged.
 - Sensitivity check excluding the three flagged ambiguous symbols (AR, KIT, MET; n=26): rho =
   -0.116 (p = 0.582) - still null, confirming the result isn't driven by their noise.
+- Both the raw correlation and the primary (EuropePMC-controlled) partial correlation above
+  are cross-checked with a 10,000-resample bootstrap CI and a 10,000-shuffle permutation test,
+  since the asymptotic p-value/CI is only an approximation at n=29: bootstrap CI [-0.356, 0.373]
+  / permutation p=0.977 for the raw correlation, and bootstrap CI [-0.457, 0.316] / permutation
+  p=0.761 for the partial correlation - both agree closely with the asymptotic numbers above
+  (`cancer_network.stats.bootstrap_spearman_ci`/`bootstrap_partial_spearman_ci`,
+  `permutation_pvalue_spearman`/`permutation_pvalue_partial_spearman`).
+
+A further limitation of the Europe PMC measure itself, beyond the three flagged ambiguous
+symbols: a title match only proves the gene symbol appears in the title, not that the article
+is actually about that gene - the symbol could be a protein-family abbreviation, an assay or
+technique acronym, or otherwise repurposed. This proxy is kept as the first independent
+publication-count measure (it meaningfully avoids BioGRID's curation circularity), but a more
+rigorous version would query by NCBI Gene ID with gene-specific search strategies incorporating
+known synonyms/aliases (e.g. via PubTator3 or gene2pubmed) rather than a bare symbol-in-title
+match - noted as future work, not attempted here. See `cancer_network/europepmc.py`.
 
 So: the earlier characterization of this relationship (BioGRID-internal publication count vs.
 PPI degree, R² = 0.79) measured curation intensity against itself, not research attention

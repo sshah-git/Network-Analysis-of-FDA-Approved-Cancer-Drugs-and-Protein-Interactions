@@ -1,6 +1,6 @@
 # RQ1 — Python
 
-**RQ1**: Which proteins act as central hubs in the drug-target interaction network?
+**RQ1**: To what extent does the number of cancer-associated compounds tested against a protein correspond to its network centrality within the human protein-protein interaction network? (The original framing - "which proteins act as central hubs in the drug-target interaction network" - undersold this: as "Network metrics, kept separate" below explains, a protein's position in that combined drug-target+PPI graph is driven mostly by how many compounds this dataset happens to test against it, not by real network biology. This refined question is what the analysis below, starting with "Network metrics, kept separate," actually answers.)
 
 R version: [`../../RQ1-RQ4/`](../../RQ1-RQ4/) (combined with RQ4 there; split apart here - see [`../rq4/README.md`](../rq4/README.md)).
 
@@ -40,7 +40,7 @@ BioGRID separates **physical** interactions (direct protein binding) from **gene
 
 ## Investigating the hub rankings
 
-`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins show the largest compound-coverage-versus-network-centrality rank divergence (a descriptive measure - see the function's docstring - not a statistical test or a claim about therapeutic value)? Correlations use Spearman rank correlation with significance (rho, n, p-value, approximate 95% CI via `cancer_network.stats.spearman_with_ci`) rather than a bare point estimate, since a small rho at n=29 doesn't by itself mean "no relationship." These questions are asked against `PPI_Degree_All`/`PPI_Betweenness_All` (every interaction type) - see "Interaction type robustness" above for whether that choice matters.
+`rq1/investigate_hub_rankings.py` takes `network_metrics.csv` and asks: which proteins actually rank highest on real PPI centrality, do those line up with the proteins most tested against, and which proteins show the largest compound-coverage-versus-network-centrality rank divergence (a descriptive measure - see the function's docstring - not a statistical test or a claim about therapeutic value)? Correlations use Spearman rank correlation with significance (rho, n, p-value, approximate 95% CI via `cancer_network.stats.spearman_with_ci`) rather than a bare point estimate, since a small rho at n=29 doesn't by itself mean "no relationship." At only 29 proteins, that confidence interval is itself a large-sample approximation, so each correlation also reports a percentile-bootstrap CI and a permutation-test p-value (`cancer_network.stats.bootstrap_spearman_ci` / `permutation_pvalue_spearman`, which resample/shuffle the data directly rather than relying on the asymptotic formula) - all three methods agree closely here. These questions are asked against `PPI_Degree_All`/`PPI_Betweenness_All` (every interaction type) - see "Interaction type robustness" above for whether that choice matters.
 
 Full write-up with the actual numbers: [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md).
 
@@ -54,7 +54,9 @@ This caught one real error, inherited from the upstream CandidateDrug4Cancer ben
 
 BioGRID degree partly reflects how intensively a protein has been studied, not just its biology (TP53 is the extreme case - see `python/docs/data_notes.md`). But checking this against `data/biogrid_gene_publication_counts.tsv` (distinct PubMed IDs cited by a gene's own BioGRID interaction records) is close to circular - that count comes from the same curation process that produces PPI degree, so a strong correlation between them mostly restates "more recorded interactions cites more papers," not "attention explains centrality." `rq1/research_attention.py` instead fetches a genuinely independent measure via the Europe PMC REST API (`cancer_network/europepmc.py`): the count of MEDLINE-indexed articles with a gene's symbol in the title, written to `data/europepmc_gene_publication_counts.tsv`.
 
-Against that independent measure, PPI degree is **not** well explained by research attention: fitting `log(1+PPI_Degree_All)` against `log(1+N_EuropePMC_Title_Hits)` gives R² = 0.09 (rho = 0.25, p = 0.19, not significant) - a world away from the R² = 0.79 the BioGRID-internal count gives, confirming that the BioGRID-internal figure was mostly measuring curation intensity against itself. The compound-vs-centrality finding above holds up controlling for either measure: a partial Spearman correlation (`cancer_network.stats.partial_spearman`, the same approach R's `ppcor::pcor.test`/Python's `pingouin.partial_corr` use) of `N_Compounds` vs. `PPI_Degree_All` controlling for `N_EuropePMC_Title_Hits` gives rho = -0.06 (p = 0.76), essentially unchanged from the raw 0.006 - see [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) for the full numbers, including a sensitivity check excluding three gene symbols (AR, KIT, MET) that collide with ordinary English words in Europe PMC's title search.
+Against that independent measure, PPI degree is **not** well explained by research attention: fitting `log(1+PPI_Degree_All)` against `log(1+N_EuropePMC_Title_Hits)` gives R² = 0.09 (rho = 0.25, p = 0.19, not significant) - a world away from the R² = 0.79 the BioGRID-internal count gives, confirming that the BioGRID-internal figure was mostly measuring curation intensity against itself. The compound-vs-centrality finding above holds up controlling for either measure: a partial Spearman correlation (`cancer_network.stats.partial_spearman`, the same approach R's `ppcor::pcor.test`/Python's `pingouin.partial_corr` use) of `N_Compounds` vs. `PPI_Degree_All` controlling for `N_EuropePMC_Title_Hits` gives rho = -0.06 (p = 0.76, confirmed by a bootstrap CI and permutation test - see `rq1/research_attention.py`), essentially unchanged from the raw 0.006 - see [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) for the full numbers, including a sensitivity check excluding three gene symbols (AR, KIT, MET) that collide with ordinary English words in Europe PMC's title search.
+
+The Europe PMC title-hit count is itself an imperfect proxy beyond those three flagged symbols: a title match only proves the gene symbol appears in the title, not that the article is actually about that gene - a symbol can double as a protein-family abbreviation, assay/technique acronym, or other term. It's kept as a meaningful first independent measure (it doesn't share BioGRID's curation circularity), but a more rigorous version would query by NCBI Gene ID with gene-specific search strategies incorporating known synonyms/aliases (e.g. via PubTator3 or NCBI's gene2pubmed) rather than a bare symbol-in-title match - see `cancer_network/europepmc.py` for the full discussion. That's future work, not something done here.
 
 ## Methodology & limitations
 
@@ -66,7 +68,12 @@ A consolidated summary of the choices and caveats behind these results:
   cannot be distinguished from "truly no relationship" without one. A non-significant result
   here means "this data gives no evidence of a relationship," not "there is definitely no
   relationship" - the confidence intervals are wide enough that a moderate true effect
-  wouldn't necessarily show up as significant.
+  wouldn't necessarily show up as significant. Because that CI and p-value are themselves a
+  large-sample approximation that's only indicative at n=29, the two headline correlations
+  (`N_Compounds` vs. `PPI_Degree_All`, and the partial correlation controlling for
+  `N_EuropePMC_Title_Hits`) are cross-checked with a percentile bootstrap and a permutation
+  test (`cancer_network.stats.bootstrap_spearman_ci`/`permutation_pvalue_spearman` and their
+  partial-correlation counterparts) - both agree closely with the asymptotic numbers here.
 - **Degree vs. centrality.** The dataset's raw "Degree" (drug-target edges + PPI edges in one
   combined graph) conflates assay coverage with network biology - see "Network metrics, kept
   separate" above. All of the correlation/divergence analysis here uses `PPI_Degree_All`/
@@ -79,7 +86,11 @@ A consolidated summary of the choices and caveats behind these results:
   per-gene publication count - is close to circular, since it's generated by the same curation
   process as PPI degree. An independent measure (Europe PMC title-hit counts) is used instead,
   with three known-ambiguous gene symbols (AR, KIT, MET) flagged and a sensitivity check
-  excluding them - see "Does research attention explain the findings?" above.
+  excluding them - see "Does research attention explain the findings?" above. That measure is
+  itself an approximation: a title match proves the symbol appears in the title, not that the
+  article is about that specific gene (the three flagged symbols are the clearest cases, but
+  not the only possible ones). A more rigorous version - NCBI Gene ID-based search with
+  synonyms/aliases - is noted as future work rather than attempted here.
 - **Target mapping.** All 29 ChEMBL-target-ID → gene-symbol pairs are validated against
   ChEMBL's own target records (`rq1.validate_target_mapping`), which caught and corrected one
   real mismapping inherited from the upstream dataset (`CHEMBL267`: `GSK3B` → `SRC`) - see
