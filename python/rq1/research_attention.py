@@ -48,11 +48,17 @@ proteins (AR, KIT, MET) excluded, as a sensitivity check.
 
 At n=29, the t-test's p-value and the Fisher-z CI are large-sample
 approximations - the raw correlation and the primary (EuropePMC-controlled)
-partial correlation both also report a percentile-bootstrap CI and a
-permutation-test p-value (cancer_network.stats.bootstrap_spearman_ci /
-permutation_pvalue_spearman and their partial-correlation counterparts),
-which make no distributional assumption, as a cross-check on the asymptotic
-numbers.
+partial correlation both also report a percentile-bootstrap CI (cancer_
+network.stats.bootstrap_spearman_ci/bootstrap_partial_spearman_ci, which
+make no distributional assumption) as a cross-check on the asymptotic
+numbers. The partial correlation's permutation-test p-value uses a
+Freedman-Lane procedure (cancer_network.stats.permutation_pvalue_partial_
+spearman) rather than naively permuting N_Compounds: N_Compounds and
+N_EuropePMC_Title_Hits are themselves correlated (rho~0.25), and a naive
+permutation of N_Compounds would destroy that relationship along with the
+one being tested, giving a mis-calibrated null distribution. See
+cancer_network/stats.py and tests/test_stats.py for the method and its
+validation against simulated data.
 
 Usage (from the python/ directory):
 

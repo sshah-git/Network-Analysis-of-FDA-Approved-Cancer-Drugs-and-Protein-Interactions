@@ -166,34 +166,101 @@ def bootstrap_partial_spearman_ci(x, y, z, confidence: float = 0.95, n_boot: int
 
 
 def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int = 0) -> dict:
-    """Permutation-test p-value for the partial Spearman correlation: shuffle
-    x n_perm times (keeping y and z paired), recompute the partial
-    correlation, and report the fraction of shuffles at least as extreme as
-    the observed value.
+    """Freedman-Lane permutation test for the partial Spearman correlation
+    between x and y, controlling for z (Freedman & Lane, 1983; see Winkler
+    et al. 2014, "Permutation inference for the general linear model", for
+    the general-linear-model framing this follows).
 
-    Note on the permutation scheme: this permutes the raw x values rather
-    than residualizing x on z first (the more exact "Freedman-Lane"
-    permutation scheme for conditional association tests). Full residual
-    permutation is more correct when x and z are themselves correlated, but
-    this simpler scheme is a standard, widely-used approximation for partial
-    correlation significance testing (see e.g. Anderson & Legendre 1999) and
-    is adequate here given x and z's weak pairwise correlation.
+    This replaces an earlier implementation that permuted x directly while
+    keeping (y, z) paired. That naive scheme is only valid when x and z are
+    independent: shuffling x destroys the real x-z relationship along with
+    the x-y one, so when x and z are themselves correlated (as N_Compounds
+    and N_EuropePMC_Title_Hits are here, rho~0.25) it builds a null
+    distribution that doesn't actually correspond to "x has no partial
+    association with y given z" - it can be anti-conservative. See
+    tests/test_stats.py for a calibration simulation confirming this
+    (the naive scheme's false-positive rate runs above its nominal alpha
+    when x and z are correlated; Freedman-Lane's doesn't) and a power check
+    that this implementation correctly detects a real injected partial
+    effect.
+
+    Procedure, worked in rank space since Spearman correlation is the
+    Pearson correlation of ranks:
+      1. Rank-transform y and z (x's ranks are also needed for the
+         correlation but never get shuffled, so they're computed fresh each
+         call via partial_spearman and don't need to be cached here).
+      2. Fit the reduced model rank(y) ~ rank(z) by OLS; keep its residuals
+         and fitted values. This captures exactly the y-z relationship the
+         real data has.
+      3. For each of n_perm permutations: shuffle the reduced-model
+         residuals and add them back onto the fitted values, producing a
+         synthetic y* that preserves the real y-z relationship but
+         randomizes whatever part of y that relationship doesn't explain -
+         exactly the part a genuine x effect would show up in.
+      4. Recompute the partial Spearman correlation of x and y* controlling
+         z (re-ranking y* each time, since it's a continuous surrogate, not
+         itself a rank), and compare |that| to the observed |partial rho|.
+
+    y is treated as the modeled "response" and x as the predictor of
+    interest - a directional choice Freedman-Lane requires even though
+    partial correlation itself is symmetric. Swapping x and y asks a
+    related but distinct question (whatever part of x isn't explained by z,
+    does it line up with y) and need not give an identical p-value. Here
+    y=PPI_Degree_All is the natural choice for RQ1's call site: research_
+    attention.py already frames this as explaining PPI degree by
+    publication attention, so keeping degree as the modeled response
+    matches that framing.
+
+    Assumes the reduced model is reasonably linear in ranks and that its
+    residuals are exchangeable under the null that x has no partial
+    association with y given z - the standard Freedman-Lane assumption, and
+    the reason this remains valid when x and z are correlated (unlike the
+    naive scheme it replaces).
     """
     rng = np.random.default_rng(seed)
-    x = np.asarray(x)
-    y = np.asarray(y)
-    z = np.asarray(z)
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    z = np.asarray(z, dtype=float)
+
     observed = partial_spearman(x, y, z)["rho"]
+    if observed is None:
+        return {"observed_rho": None, "p_value": None, "n_perm": n_perm, "n_perm_valid": 0, "method": "freedman_lane"}
+
+    rank_x = stats.rankdata(x)
+    rank_y = stats.rankdata(y)
+    rank_z = stats.rankdata(z)
+
+    # Reduced model rank(y) ~ rank(z); r_xz is fixed across permutations
+    # since x and z are never touched, so it's computed once up front.
+    reduced_fit = stats.linregress(rank_z, rank_y)
+    fitted_y = reduced_fit.intercept + reduced_fit.slope * rank_z
+    residuals_y = rank_y - fitted_y
+    r_xz = float(np.corrcoef(rank_x, rank_z)[0, 1])
 
     count = 0
     valid = 0
     for _ in range(n_perm):
-        x_perm = rng.permutation(x)
-        r = partial_spearman(x_perm, y, z)["rho"]
-        if r is None or math.isnan(r):
+        y_star = fitted_y + rng.permutation(residuals_y)
+        rank_y_star = stats.rankdata(y_star)
+
+        r_xy = np.corrcoef(rank_x, rank_y_star)[0, 1]
+        r_yz = np.corrcoef(rank_y_star, rank_z)[0, 1]
+        denom = math.sqrt((1 - r_xz**2) * (1 - r_yz**2))
+        if denom == 0:
             continue
+        r_partial = (r_xy - r_xz * r_yz) / denom
+        if math.isnan(r_partial):
+            continue
+
         valid += 1
-        if abs(r) >= abs(observed):
+        if abs(r_partial) >= abs(observed):
             count += 1
+
     p_value = (count + 1) / (valid + 1) if valid else None
-    return {"observed_rho": observed, "p_value": p_value, "n_perm": n_perm, "n_perm_valid": valid}
+    return {
+        "observed_rho": observed,
+        "p_value": p_value,
+        "n_perm": n_perm,
+        "n_perm_valid": valid,
+        "method": "freedman_lane",
+    }

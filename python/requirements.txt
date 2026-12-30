@@ -3,3 +3,4 @@ numpy
 python-igraph
 matplotlib
 scipy
+pytest

@@ -54,7 +54,7 @@ This caught one real error, inherited from the upstream CandidateDrug4Cancer ben
 
 BioGRID degree partly reflects how intensively a protein has been studied, not just its biology (TP53 is the extreme case - see `python/docs/data_notes.md`). But checking this against `data/biogrid_gene_publication_counts.tsv` (distinct PubMed IDs cited by a gene's own BioGRID interaction records) is close to circular - that count comes from the same curation process that produces PPI degree, so a strong correlation between them mostly restates "more recorded interactions cites more papers," not "attention explains centrality." `rq1/research_attention.py` instead fetches a genuinely independent measure via the Europe PMC REST API (`cancer_network/europepmc.py`): the count of MEDLINE-indexed articles with a gene's symbol in the title, written to `data/europepmc_gene_publication_counts.tsv`.
 
-Against that independent measure, PPI degree is **not** well explained by research attention: fitting `log(1+PPI_Degree_All)` against `log(1+N_EuropePMC_Title_Hits)` gives R² = 0.09 (rho = 0.25, p = 0.19, not significant) - a world away from the R² = 0.79 the BioGRID-internal count gives, confirming that the BioGRID-internal figure was mostly measuring curation intensity against itself. The compound-vs-centrality finding above holds up controlling for either measure: a partial Spearman correlation (`cancer_network.stats.partial_spearman`, the same approach R's `ppcor::pcor.test`/Python's `pingouin.partial_corr` use) of `N_Compounds` vs. `PPI_Degree_All` controlling for `N_EuropePMC_Title_Hits` gives rho = -0.06 (p = 0.76, confirmed by a bootstrap CI and permutation test - see `rq1/research_attention.py`), essentially unchanged from the raw 0.006 - see [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) for the full numbers, including a sensitivity check excluding three gene symbols (AR, KIT, MET) that collide with ordinary English words in Europe PMC's title search.
+Against that independent measure, PPI degree is **not** well explained by research attention: fitting `log(1+PPI_Degree_All)` against `log(1+N_EuropePMC_Title_Hits)` gives R² = 0.09 (rho = 0.25, p = 0.19, not significant) - a world away from the R² = 0.79 the BioGRID-internal count gives, confirming that the BioGRID-internal figure was mostly measuring curation intensity against itself. The compound-vs-centrality finding above holds up controlling for either measure: a partial Spearman correlation (`cancer_network.stats.partial_spearman`, the same approach R's `ppcor::pcor.test`/Python's `pingouin.partial_corr` use) of `N_Compounds` vs. `PPI_Degree_All` controlling for `N_EuropePMC_Title_Hits` gives rho = -0.06 (p = 0.76, confirmed by a bootstrap CI and a Freedman-Lane permutation test - see "Methodology & limitations" below and `rq1/research_attention.py`), essentially unchanged from the raw 0.006 - see [`results/hub_rankings_findings.md`](results/hub_rankings_findings.md) for the full numbers, including a sensitivity check excluding three gene symbols (AR, KIT, MET) that collide with ordinary English words in Europe PMC's title search.
 
 The Europe PMC title-hit count is itself an imperfect proxy beyond those three flagged symbols: a title match only proves the gene symbol appears in the title, not that the article is actually about that gene - a symbol can double as a protein-family abbreviation, assay/technique acronym, or other term. It's kept as a meaningful first independent measure (it doesn't share BioGRID's curation circularity), but a more rigorous version would query by NCBI Gene ID with gene-specific search strategies incorporating known synonyms/aliases (e.g. via PubTator3 or NCBI's gene2pubmed) rather than a bare symbol-in-title match - see `cancer_network/europepmc.py` for the full discussion. That's future work, not something done here.
 
@@ -71,9 +71,16 @@ A consolidated summary of the choices and caveats behind these results:
   wouldn't necessarily show up as significant. Because that CI and p-value are themselves a
   large-sample approximation that's only indicative at n=29, the two headline correlations
   (`N_Compounds` vs. `PPI_Degree_All`, and the partial correlation controlling for
-  `N_EuropePMC_Title_Hits`) are cross-checked with a percentile bootstrap and a permutation
-  test (`cancer_network.stats.bootstrap_spearman_ci`/`permutation_pvalue_spearman` and their
-  partial-correlation counterparts) - both agree closely with the asymptotic numbers here.
+  `N_EuropePMC_Title_Hits`) are cross-checked with a percentile bootstrap
+  (`cancer_network.stats.bootstrap_spearman_ci`/`bootstrap_partial_spearman_ci`) and a
+  permutation test - both agree closely with the asymptotic numbers here. For the partial
+  correlation specifically, the permutation test uses a Freedman-Lane procedure
+  (`cancer_network.stats.permutation_pvalue_partial_spearman`) rather than naively permuting
+  `N_Compounds`: that variable is itself correlated with `N_EuropePMC_Title_Hits` (rho~0.25),
+  and a naive permutation would destroy that relationship too, mis-calibrating the null
+  distribution. `tests/test_stats.py` validates this against simulated data (confirming the
+  naive scheme is anti-conservative under exactly this kind of confounding, while Freedman-Lane
+  isn't, and that Freedman-Lane still has power to detect a real injected effect).
 - **Degree vs. centrality.** The dataset's raw "Degree" (drug-target edges + PPI edges in one
   combined graph) conflates assay coverage with network biology - see "Network metrics, kept
   separate" above. All of the correlation/divergence analysis here uses `PPI_Degree_All`/

@@ -155,12 +155,24 @@ excluding all three, below, doesn't change the conclusion.)
 - Sensitivity check excluding the three flagged ambiguous symbols (AR, KIT, MET; n=26): rho =
   -0.116 (p = 0.582) - still null, confirming the result isn't driven by their noise.
 - Both the raw correlation and the primary (EuropePMC-controlled) partial correlation above
-  are cross-checked with a 10,000-resample bootstrap CI and a 10,000-shuffle permutation test,
-  since the asymptotic p-value/CI is only an approximation at n=29: bootstrap CI [-0.356, 0.373]
-  / permutation p=0.977 for the raw correlation, and bootstrap CI [-0.457, 0.316] / permutation
+  are cross-checked with a 10,000-resample bootstrap CI and a 10,000-permutation test, since
+  the asymptotic p-value/CI is only an approximation at n=29: bootstrap CI [-0.356, 0.373] /
+  permutation p=0.977 for the raw correlation, and bootstrap CI [-0.457, 0.316] / permutation
   p=0.761 for the partial correlation - both agree closely with the asymptotic numbers above
   (`cancer_network.stats.bootstrap_spearman_ci`/`bootstrap_partial_spearman_ci`,
-  `permutation_pvalue_spearman`/`permutation_pvalue_partial_spearman`).
+  `permutation_pvalue_spearman`/`permutation_pvalue_partial_spearman`). The partial
+  correlation's permutation test specifically uses a Freedman-Lane procedure rather than
+  naively permuting `N_Compounds`: `N_Compounds` and `N_EuropePMC_Title_Hits` are themselves
+  correlated (rho~0.25), and naively permuting `N_Compounds` would destroy that relationship
+  too, rather than just the one being tested, which can mis-calibrate (typically
+  anti-conservatively) the resulting null distribution. `tests/test_stats.py` validates this
+  on simulated data: under a simulated null with the same kind of confounding, the naive
+  scheme's rejection rate at alpha=0.05 ran to ~8.7% (anti-conservative) across 150 trials,
+  while Freedman-Lane's ran to ~5.3% (correctly calibrated); Freedman-Lane still correctly
+  detects a real injected partial effect in ~97% of trials (adequate power). In this
+  particular dataset the two methods happen to land on almost the same p-value (0.761 either
+  way) - the finding itself was already robust to this choice - but the Freedman-Lane number
+  is the one trustworthy by construction, not by coincidence.
 
 A further limitation of the Europe PMC measure itself, beyond the three flagged ambiguous
 symbols: a title match only proves the gene symbol appears in the title, not that the article
