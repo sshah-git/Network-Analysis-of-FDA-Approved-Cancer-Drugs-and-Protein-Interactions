@@ -1,0 +1,30 @@
+gene_symbol	n_europepmc_title_hits	is_known_ambiguous	ambiguity_note	query_template	fetched_date
+AKT1	1604	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+AR	9383	True	Collides with 'Ar' (argon, chemistry titles), 'AR' (augmented reality), and device/model names. Of 10 sampled title hits, ~4-5 were unrelated to the androgen receptor gene.	"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+AURKA	417	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+AURKB	134	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+CDK1	1275	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+CDK2	1579	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+CHEK1	81	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+CYP3A4	2418	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+EGFR	25481	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+ERBB2	2567	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+FLT3	3591	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+GSK3B	117	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+HDAC1	965	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+HDAC2	610	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+HDAC6	1247	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+JAK2	5666	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+KDR	942	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+KIT	11633	True	Collides with the ordinary English word 'kit' (test kit, tool kit, assay kit). Of 8 sampled title hits, ~3-4 were unrelated to the KIT proto-oncogene.	"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+MET	20437	True	Collides with the English word 'met' and the three-letter amino acid code for methionine. Of 15 sampled title hits, ~2 were unrelated to the MET proto-oncogene - present but smaller than the AR/KIT effect.	"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+MMP1	316	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+MMP2	820	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+MTOR	19709	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+PDGFRB	322	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+PIK3CA	2035	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+PIK3CB	46	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+PIK3CD	85	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+PIK3CG	28	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+RET	3750	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29
+SRC	9972	False		"TITLE:""<SYMBOL>"" AND SRC:MED"	2026-12-29

@@ -1,0 +1,30 @@
+chembl_target_id,expected_gene_symbol,chembl_pref_name,chembl_target_type,chembl_organism,n_target_components,chembl_official_gene_symbols,match_status,is_single_protein
+CHEMBL203,EGFR,Epidermal growth factor receptor,SINGLE PROTEIN,Homo sapiens,1,['EGFR'],matches_official_symbol,True
+CHEMBL267,SRC,Proto-oncogene tyrosine-protein kinase Src,SINGLE PROTEIN,Homo sapiens,1,['SRC'],matches_official_symbol,True
+CHEMBL279,KDR,Vascular endothelial growth factor receptor 2,SINGLE PROTEIN,Homo sapiens,1,['KDR'],matches_official_symbol,True
+CHEMBL301,CDK2,Cyclin-dependent kinase 2,SINGLE PROTEIN,Homo sapiens,1,['CDK2'],matches_official_symbol,True
+CHEMBL308,CDK1,Cyclin-dependent kinase 1,SINGLE PROTEIN,Homo sapiens,1,['CDK1'],matches_official_symbol,True
+CHEMBL325,HDAC1,Histone deacetylase 1,SINGLE PROTEIN,Homo sapiens,1,['HDAC1'],matches_official_symbol,True
+CHEMBL332,MMP1,Interstitial collagenase,SINGLE PROTEIN,Homo sapiens,1,['MMP1'],matches_official_symbol,True
+CHEMBL333,MMP2,72 kDa type IV collagenase,SINGLE PROTEIN,Homo sapiens,1,['MMP2'],matches_official_symbol,True
+CHEMBL340,CYP3A4,Cytochrome P450 3A4,SINGLE PROTEIN,Homo sapiens,1,['CYP3A4'],matches_official_symbol,True
+CHEMBL1824,ERBB2,Receptor tyrosine-protein kinase erbB-2,SINGLE PROTEIN,Homo sapiens,1,['ERBB2'],matches_official_symbol,True
+CHEMBL1865,HDAC6,Protein deacetylase HDAC6,SINGLE PROTEIN,Homo sapiens,1,['HDAC6'],matches_official_symbol,True
+CHEMBL1871,AR,Androgen receptor,SINGLE PROTEIN,Homo sapiens,1,['AR'],matches_official_symbol,True
+CHEMBL1913,PDGFRB,Platelet-derived growth factor receptor beta,SINGLE PROTEIN,Homo sapiens,1,['PDGFRB'],matches_official_symbol,True
+CHEMBL1936,KIT,Mast/stem cell growth factor receptor Kit,SINGLE PROTEIN,Homo sapiens,1,['KIT'],matches_official_symbol,True
+CHEMBL1937,HDAC2,Histone deacetylase 2,SINGLE PROTEIN,Homo sapiens,1,['HDAC2'],matches_official_symbol,True
+CHEMBL1974,FLT3,Receptor-type tyrosine-protein kinase FLT3,SINGLE PROTEIN,Homo sapiens,1,['FLT3'],matches_official_symbol,True
+CHEMBL2041,RET,Proto-oncogene tyrosine-protein kinase receptor Ret,SINGLE PROTEIN,Homo sapiens,1,['RET'],matches_official_symbol,True
+CHEMBL2185,AURKB,Aurora kinase B,SINGLE PROTEIN,Homo sapiens,1,['AURKB'],matches_official_symbol,True
+CHEMBL2842,MTOR,Serine/threonine-protein kinase mTOR,SINGLE PROTEIN,Homo sapiens,1,['MTOR'],matches_official_symbol,True
+CHEMBL2971,JAK2,Tyrosine-protein kinase JAK2,SINGLE PROTEIN,Homo sapiens,1,['JAK2'],matches_official_symbol,True
+CHEMBL3130,PIK3CD,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit delta isoform",SINGLE PROTEIN,Homo sapiens,1,['PIK3CD'],matches_official_symbol,True
+CHEMBL3145,PIK3CB,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit beta isoform",SINGLE PROTEIN,Homo sapiens,1,['PIK3CB'],matches_official_symbol,True
+CHEMBL3267,PIK3CG,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform",SINGLE PROTEIN,Homo sapiens,1,['PIK3CG'],matches_official_symbol,True
+CHEMBL3717,MET,Hepatocyte growth factor receptor,SINGLE PROTEIN,Homo sapiens,1,['MET'],matches_official_symbol,True
+CHEMBL4005,PIK3CA,"Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform",SINGLE PROTEIN,Homo sapiens,1,['PIK3CA'],matches_official_symbol,True
+CHEMBL4282,AKT1,RAC-alpha serine/threonine-protein kinase,SINGLE PROTEIN,Homo sapiens,1,['AKT1'],matches_official_symbol,True
+CHEMBL4630,CHEK1,Serine/threonine-protein kinase Chk1,SINGLE PROTEIN,Homo sapiens,1,['CHEK1'],matches_official_symbol,True
+CHEMBL4722,AURKA,Aurora kinase A,SINGLE PROTEIN,Homo sapiens,1,['AURKA'],matches_official_symbol,True
+CHEMBL262,GSK3B,Glycogen synthase kinase-3 beta,SINGLE PROTEIN,Homo sapiens,1,['GSK3B'],matches_official_symbol,True

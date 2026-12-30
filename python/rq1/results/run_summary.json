@@ -1,7 +1,7 @@
 {
   "n_drug_nodes": 54869,
-  "n_protein_nodes": 28,
-  "n_drug_target_edges": 73749,
-  "n_ppi_edges_among_targets": 97,
+  "n_protein_nodes": 29,
+  "n_drug_target_edges": 73770,
+  "n_ppi_edges_among_targets": 118,
   "n_unmapped_targets_dropped": 0
 }

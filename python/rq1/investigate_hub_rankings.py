@@ -19,7 +19,7 @@ whether these rankings hold up on the physical-interactions-only network):
 Correlation is Spearman rank correlation (scipy.stats.spearmanr, via
 cancer_network.stats.spearman_with_ci) since we care about rank agreement,
 not a linear relationship between wildly different scales (compound counts
-in the hundreds vs. betweenness in the millions). With only 28 target
+in the hundreds vs. betweenness in the millions). With only 29 target
 proteins, a point estimate alone isn't enough to say whether a small rho
 (e.g. 0.08) means "no relationship" or just "underpowered to detect one" -
 each correlation reports its p-value and an approximate 95% confidence

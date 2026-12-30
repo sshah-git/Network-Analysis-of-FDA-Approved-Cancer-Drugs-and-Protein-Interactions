@@ -92,8 +92,11 @@ def mapping_audit(compound_target: pd.DataFrame, merged: pd.DataFrame, mapping: 
             "status; verify the exact threshold from the source paper before interpretation."
         ),
         "mapping_warning": (
-            "Gene symbols are inherited from the original project's manually curated "
-            "target_name_clean.csv and require independent verification against current "
-            "ChEMBL/UniProt/HGNC records before publication."
+            "Gene symbols were originally inherited from the original project's manually "
+            "curated target_name_clean.csv; all 29 have since been validated against current "
+            "ChEMBL target records (rq1/validate_target_mapping.py - see "
+            "rq1/results/target_mapping_validation.csv), which caught and corrected one real "
+            "error (CHEMBL267 was mapped to GSK3B, duplicating CHEMBL262; ChEMBL's own record "
+            "for CHEMBL267 is SRC)."
         ),
     }

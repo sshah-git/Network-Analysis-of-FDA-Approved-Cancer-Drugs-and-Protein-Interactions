@@ -42,7 +42,7 @@ def build_full_ppi_graph(ppi: pd.DataFrame) -> ig.Graph:
     """The complete human PPI network (~21,000 proteins), not restricted to drug targets.
 
     Degree/betweenness computed on this graph reflect a protein's standing in
-    the real interactome - restricting to just the ~28 drug-target proteins
+    the real interactome - restricting to just the ~29 drug-target proteins
     first (as rq1.analysis's combined graph does) leaves almost no edges to
     measure centrality from, since most of a protein's real interaction
     partners aren't themselves drug targets.

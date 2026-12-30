@@ -1,18 +1,18 @@
 {
   "spearman_correlations": {
     "degree_all_vs_physical": {
-      "rho": 0.9715263609168182,
-      "n": 28,
-      "p_value": 8.751816967335007e-18,
-      "ci_low": 0.92792054758552,
-      "ci_high": 0.988903852594647
+      "rho": 0.9743747763977607,
+      "n": 29,
+      "p_value": 4.989190677624968e-19,
+      "ci_low": 0.936084853333109,
+      "ci_high": 0.9898464874605694
     },
     "betweenness_all_vs_physical": {
-      "rho": 0.8872468527640941,
-      "n": 28,
-      "p_value": 3.1737797259148215e-10,
-      "ci_low": 0.7380056807055884,
-      "ci_high": 0.9537378790284691
+      "rho": 0.8807881773399013,
+      "n": 29,
+      "p_value": 2.9311165987309916e-10,
+      "ci_low": 0.728928658719696,
+      "ci_high": 0.9500317617637184
     }
   },
   "top_ppi_degree_overlap": {
@@ -61,7 +61,6 @@
   "top_ppi_betweenness_overlap": {
     "top_all": [
       "AKT1",
-      "AR",
       "AURKA",
       "EGFR",
       "ERBB2",
@@ -69,36 +68,37 @@
       "GSK3B",
       "HDAC1",
       "HDAC2",
-      "HDAC6"
+      "HDAC6",
+      "SRC"
     ],
     "top_physical": [
       "AKT1",
       "AR",
       "AURKA",
-      "CDK2",
       "EGFR",
       "ERBB2",
       "GSK3B",
       "HDAC1",
       "HDAC2",
-      "HDAC6"
+      "HDAC6",
+      "SRC"
     ],
     "in_both": [
       "AKT1",
-      "AR",
       "AURKA",
       "EGFR",
       "ERBB2",
       "GSK3B",
       "HDAC1",
       "HDAC2",
-      "HDAC6"
+      "HDAC6",
+      "SRC"
     ],
     "only_all": [
       "FLT3"
     ],
     "only_physical": [
-      "CDK2"
+      "AR"
     ]
   },
   "missing_nodes": {

@@ -1,5 +1,5 @@
 {
-  "n_proteins": 28,
+  "n_proteins": 29,
   "top_ppi_degree": [
     "EGFR",
     "GSK3B",
@@ -20,24 +20,24 @@
     "AKT1",
     "HDAC1",
     "ERBB2",
+    "SRC",
     "HDAC6",
-    "AURKA",
-    "AR"
+    "AURKA"
   ],
   "spearman_correlations": {
     "n_compounds_vs_ppi_degree": {
-      "rho": 0.08349302256446968,
-      "n": 28,
-      "p_value": 0.6727333400667264,
-      "ci_low": -0.29951571336049476,
-      "ci_high": 0.4433263023031574
+      "rho": 0.005912786580033282,
+      "n": 29,
+      "p_value": 0.9757154221304817,
+      "ci_low": -0.36137893916887526,
+      "ci_high": 0.3716160483840414
     },
     "n_compounds_vs_ppi_betweenness": {
-      "rho": 0.1231527093596059,
-      "n": 28,
-      "p_value": 0.5324069487120499,
-      "ci_low": -0.2633412412440202,
-      "ci_high": 0.47558043851540865
+      "rho": 0.06551724137931034,
+      "n": 29,
+      "p_value": 0.73561596526099,
+      "ci_low": -0.3087667337689477,
+      "ci_high": 0.4222310846504926
     }
   },
   "undersampled_hubs": [
@@ -45,11 +45,11 @@
     "AR",
     "CDK1",
     "CDK2",
+    "GSK3B",
     "AURKB",
     "RET",
     "ERBB2",
     "PDGFRB",
-    "HDAC6",
-    "AKT1"
+    "HDAC6"
   ]
 }

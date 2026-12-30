@@ -1,30 +1,30 @@
 Target_ID,target_name,gene_symbol,mapping_status,n_compounds,n_pairs,median_pchembl,positive_label_fraction
-CHEMBL1824,Receptor protein-tyrosine kinase erbB-2,ERBB2,manual_curated,1831,1831,6.75,0.4243582741671218
-CHEMBL1865,Histone deacetylase 6,HDAC6,manual_curated,2486,2486,6.932499999999999,0.48390989541432017
-CHEMBL1871,Androgen Receptor,AR,manual_curated,1488,1488,6.58,0.34610215053763443
-CHEMBL1913,Platelet-derived growth factor receptor beta,PDGFRB,manual_curated,1135,1135,6.75,0.44052863436123346
-CHEMBL1936,Stem cell growth factor receptor,KIT,manual_curated,1125,1125,7.08,0.5333333333333333
-CHEMBL1937,Histone deacetylase 2,HDAC2,manual_curated,1187,1187,6.31,0.2333614153327717
-CHEMBL1974,Tyrosine-protein kinase receptor FLT3,FLT3,manual_curated,1646,1646,7.04,0.5157958687727825
-CHEMBL203,Epidermal growth factor receptor erbB1,EGFR,manual_curated,5909,5909,6.68,0.42951430022000336
-CHEMBL2041,Tyrosine-protein kinase receptor RET,RET,manual_curated,527,527,6.6,0.38519924098671726
-CHEMBL2185,Serine/threonine-protein kinase Aurora-B,AURKB,manual_curated,1475,1475,7.1,0.5383050847457627
-CHEMBL262,Glycogen synthase kinase-3 beta,GSK3B,manual_curated,2096,2096,6.48,0.3554389312977099
-CHEMBL267,Glycogen synthase kinase-3 beta,GSK3B,manual_curated,2698,2698,6.5,0.37694588584136396
-CHEMBL279,Vascular endothelial growth factor receptor 2,KDR,manual_curated,7482,7482,6.8475,0.4582999198075381
-CHEMBL2842,Serine/threonine-protein kinase mTOR,MTOR,manual_curated,3605,3605,7.38,0.6302357836338419
-CHEMBL2971,Tyrosine-protein kinase JAK2,JAK2,manual_curated,4562,4562,7.28,0.6100394563787812
-CHEMBL301,Cyclin-dependent kinase 2,CDK2,manual_curated,1431,1431,6.57,0.39832285115303984
-CHEMBL308,Cyclin-dependent kinase 1,CDK1,manual_curated,929,929,6.48,0.33584499461786865
-CHEMBL3130,PI3-kinase p110-delta subunit,PIK3CD,manual_curated,2099,2099,7.21,0.5659838018103859
-CHEMBL3145,PI3-kinase p110-beta subunit,PIK3CB,manual_curated,1600,1600,6.44,0.38125
-CHEMBL325,Histone deacetylase 1,HDAC1,manual_curated,4074,4074,6.615,0.3696612665684831
-CHEMBL3267,PI3-kinase p110-gamma subunit,PIK3CG,manual_curated,1888,1888,6.4,0.2976694915254237
-CHEMBL332,Matrix metalloproteinase-1,MMP1,manual_curated,1913,1913,6.205,0.25875588081547307
-CHEMBL333,Matrix metalloproteinase-2,MMP2,manual_curated,2606,2606,6.76,0.46316193399846506
-CHEMBL340,Cytochrome P450 3A4,CYP3A4,manual_curated,4054,4054,5.3,0.06364084854464726
-CHEMBL3717,Hepatocyte growth factor receptor,MET,manual_curated,2871,2871,7.37,0.6168582375478927
-CHEMBL4005,PI3-kinase p110-alpha subunit,PIK3CA,manual_curated,4135,4135,6.72,0.40773881499395404
-CHEMBL4282,Serine/threonine-protein kinase AKT,AKT1,manual_curated,2781,2781,6.96,0.49154980222941386
-CHEMBL4630,Serine/threonine-protein kinase Chk1,CHEK1,manual_curated,1707,1707,7.47,0.6233157586408905
-CHEMBL4722,Serine/threonine-protein kinase Aurora-A,AURKA,manual_curated,2430,2430,6.93,0.4823045267489712
+CHEMBL1824,Receptor protein-tyrosine kinase erbB-2,ERBB2,chembl_api_validated,1831,1831,6.75,0.4243582741671218
+CHEMBL1865,Histone deacetylase 6,HDAC6,chembl_api_validated,2486,2486,6.932499999999999,0.48390989541432017
+CHEMBL1871,Androgen Receptor,AR,chembl_api_validated,1488,1488,6.58,0.34610215053763443
+CHEMBL1913,Platelet-derived growth factor receptor beta,PDGFRB,chembl_api_validated,1135,1135,6.75,0.44052863436123346
+CHEMBL1936,Stem cell growth factor receptor,KIT,chembl_api_validated,1125,1125,7.08,0.5333333333333333
+CHEMBL1937,Histone deacetylase 2,HDAC2,chembl_api_validated,1187,1187,6.31,0.2333614153327717
+CHEMBL1974,Tyrosine-protein kinase receptor FLT3,FLT3,chembl_api_validated,1646,1646,7.04,0.5157958687727825
+CHEMBL203,Epidermal growth factor receptor erbB1,EGFR,chembl_api_validated,5909,5909,6.68,0.42951430022000336
+CHEMBL2041,Tyrosine-protein kinase receptor RET,RET,chembl_api_validated,527,527,6.6,0.38519924098671726
+CHEMBL2185,Serine/threonine-protein kinase Aurora-B,AURKB,chembl_api_validated,1475,1475,7.1,0.5383050847457627
+CHEMBL262,Glycogen synthase kinase-3 beta,GSK3B,chembl_api_validated,2096,2096,6.48,0.3554389312977099
+CHEMBL267,Proto-oncogene tyrosine-protein kinase Src,SRC,chembl_api_validated,2698,2698,6.5,0.37694588584136396
+CHEMBL279,Vascular endothelial growth factor receptor 2,KDR,chembl_api_validated,7482,7482,6.8475,0.4582999198075381
+CHEMBL2842,Serine/threonine-protein kinase mTOR,MTOR,chembl_api_validated,3605,3605,7.38,0.6302357836338419
+CHEMBL2971,Tyrosine-protein kinase JAK2,JAK2,chembl_api_validated,4562,4562,7.28,0.6100394563787812
+CHEMBL301,Cyclin-dependent kinase 2,CDK2,chembl_api_validated,1431,1431,6.57,0.39832285115303984
+CHEMBL308,Cyclin-dependent kinase 1,CDK1,chembl_api_validated,929,929,6.48,0.33584499461786865
+CHEMBL3130,PI3-kinase p110-delta subunit,PIK3CD,chembl_api_validated,2099,2099,7.21,0.5659838018103859
+CHEMBL3145,PI3-kinase p110-beta subunit,PIK3CB,chembl_api_validated,1600,1600,6.44,0.38125
+CHEMBL325,Histone deacetylase 1,HDAC1,chembl_api_validated,4074,4074,6.615,0.3696612665684831
+CHEMBL3267,PI3-kinase p110-gamma subunit,PIK3CG,chembl_api_validated,1888,1888,6.4,0.2976694915254237
+CHEMBL332,Matrix metalloproteinase-1,MMP1,chembl_api_validated,1913,1913,6.205,0.25875588081547307
+CHEMBL333,Matrix metalloproteinase-2,MMP2,chembl_api_validated,2606,2606,6.76,0.46316193399846506
+CHEMBL340,Cytochrome P450 3A4,CYP3A4,chembl_api_validated,4054,4054,5.3,0.06364084854464726
+CHEMBL3717,Hepatocyte growth factor receptor,MET,chembl_api_validated,2871,2871,7.37,0.6168582375478927
+CHEMBL4005,PI3-kinase p110-alpha subunit,PIK3CA,chembl_api_validated,4135,4135,6.72,0.40773881499395404
+CHEMBL4282,Serine/threonine-protein kinase AKT,AKT1,chembl_api_validated,2781,2781,6.96,0.49154980222941386
+CHEMBL4630,Serine/threonine-protein kinase Chk1,CHEK1,chembl_api_validated,1707,1707,7.47,0.6233157586408905
+CHEMBL4722,Serine/threonine-protein kinase Aurora-A,AURKA,chembl_api_validated,2430,2430,6.93,0.4823045267489712
