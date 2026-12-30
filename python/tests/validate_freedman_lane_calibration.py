@@ -11,15 +11,19 @@ tests that do run as part of `pytest tests/`). Run it directly:
     .venv/bin/python -m tests.validate_freedman_lane_calibration
 
 Why this exists: tests/test_stats.py's calibration tests use a single
-confound strength and a single sample size (plus a Wilson-interval check
-rather than a magic threshold, after this script's own findings showed the
-threshold-based version wasn't strong enough evidence - see git history).
-That's not strong evidence the method is *well* calibrated across the range
-of X-Z correlation strengths and sample sizes RQ1's data could plausibly
-have had. This script runs a full grid instead, with enough trials per cell
-to report a meaningful Monte Carlo standard error (Wilson score interval)
-alongside each observed rejection rate, so the calibration claim is backed
-by a number with an uncertainty attached, not just "it passed."
+confound strength and a single sample size, 300 trials, as a fast
+regression guard that runs with the rest of the suite (plus a
+Wilson-interval check rather than a magic threshold, after this script's
+own findings showed the threshold-based version wasn't strong enough
+evidence - see git history). That's a useful tripwire, but it is not a
+substitute for calibration evidence across the range of X-Z correlation
+strengths and sample sizes RQ1's data could plausibly have had, and 300
+trials alone isn't enough to be confident about a rejection rate near a 5%
+nominal alpha. This script is the more meaningful calibration evidence: a
+full grid, with enough trials per cell (2000) to report a meaningful Monte
+Carlo standard error (Wilson score interval) alongside each observed
+rejection rate, so the calibration claim is backed by a number with an
+uncertainty attached, not just "it passed."
 
 Reproducibility: every simulated dataset here is seeded deterministically
 via np.random.SeedSequence over explicit integer tags (_rng_for), not via
@@ -40,13 +44,25 @@ rather than Monte Carlo noise - it was noise: at 2000 trials that same
 cell reads 4.6%, CI [3.8%, 5.7%], comfortably containing 0.05). At 2000
 trials/cell, 11 of the 12 conditions have Wilson CIs that comfortably
 contain the nominal alpha=0.05. The twelfth, n=50/confound=0.9, reads
-6.1% (CI [5.1%, 7.2%]) - technically excluding 0.05, but only barely, and
-with 12 independent 95% intervals tested, ~0.6 false exclusions are
-expected by chance alone even if every cell were perfectly calibrated
-(12 x 0.05 = 0.6), so a single borderline miss like this is not compelling
-evidence of a real problem at that cell specifically. Overall this is
-robust evidence Freedman-Lane is well calibrated across the sample sizes
-and X-Z correlation strengths RQ1's data could plausibly have had.
+6.1% (CI [5.1%, 7.2%]) - technically excluding 0.05, but only barely. If
+each cell's interval had its stated marginal coverage and the 12 cells
+were independent of each other, ~0.6 false exclusions would be expected
+by chance alone (12 x 0.05 = 0.6), so a single borderline miss like this
+would not be compelling evidence of a real problem at that cell
+specifically - but the 12 cells are *not* actually independent as
+implemented: run_calibration_grid draws a fresh data-generating RNG per
+cell, but calls permutation_pvalue_partial_spearman with `seed=trial`
+every time, so the permutation step reuses the exact same seed sequence
+(0, 1, 2, ...) across all 12 cells. That reuse doesn't change any single
+cell's own marginal coverage, but it does mean the 12 outcomes share a
+source of randomness, so the "~0.6 expected false exclusions" figure is
+an informal heuristic for sanity-checking a single marginal miss, not a
+rigorous joint-probability calculation. Overall this is evidence
+Freedman-Lane is well calibrated across the sample sizes and X-Z
+correlation strengths tested here - under the linear-Gaussian
+data-generating process this script simulates, not a universal guarantee
+for arbitrary x-z relationships or residual structures (see the
+Assumptions note in permutation_pvalue_partial_spearman's own docstring).
 
 It also re-checks, at a couple of representative points plus a larger
 paired (McNemar) comparison, whether the naive (x-permuting) scheme it
@@ -67,9 +83,16 @@ magnitude varies a lot between runs. That pattern is consistent with a
 real but small practical gap that 1000 paired trials isn't quite powered
 to confirm, or with no detectable practical gap at all in this particular
 linear-Gaussian simulation - this script's evidence alone can't
-distinguish those. Freedman-Lane is used in RQ1 because its validity is
-guaranteed by theory for any X-Z relationship strength or shape, not
-because this simulation decisively proved the naive scheme worse here.
+distinguish those. Freedman-Lane is used in RQ1 because it preserves the
+fitted rank(y)~rank(z) relationship under the reduced model rather than
+destroying it the way the naive scheme does - a property that holds given
+the reduced-model-fit and residual-exchangeability assumptions stated in
+permutation_pvalue_partial_spearman's docstring, not an unconditional
+guarantee for any X-Z relationship or residual structure. This script's
+simulations provide evidence of good calibration under the linear-Gaussian
+conditions tested, which is the strongest statement the evidence here
+supports - not a proof the naive scheme is worse in general, and not a
+proof Freedman-Lane is exact under every possible data-generating process.
 """
 from __future__ import annotations
 

@@ -180,10 +180,20 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
     association with y given z" - a real problem documented in the
     partial-correlation/partial-Mantel permutation literature (Anderson &
     Legendre 1999; Legendre 2000) independent of its magnitude in any one
-    simulation. Freedman-Lane's validity doesn't depend on simulation luck -
-    it's guaranteed by residual exchangeability under the null, for any x-z
-    relationship strength or shape - which is the actual reason it's used
-    here, not a specific empirically-measured gap between the two methods.
+    simulation. Freedman-Lane instead preserves the fitted rank(y)~rank(z)
+    relationship from the reduced model and only shuffles what that model
+    doesn't explain, which is the actual reason it's used here rather than
+    a specific empirically-measured gap between the two methods - but that
+    is a conditional property, not an unconditional guarantee: it relies on
+    the reduced model being a reasonable fit (approximately linear in rank
+    space) and on its residuals being exchangeable under the null (see the
+    Assumptions note at the end of this docstring). It is not automatically
+    exact under an arbitrary x-z relationship or an arbitrary residual
+    structure. The simulations below exercise a family of linear-Gaussian
+    data-generating processes across several x-z correlation strengths and
+    sample sizes; that's evidence Freedman-Lane is well-calibrated under
+    the conditions actually tested, not a proof of validity for every
+    possible x-z relationship or residual structure.
     (An earlier, less careful 150-trial check reported the naive scheme at
     ~8.7% vs. a nominal 5% in a strongly-confounded linear-Gaussian
     simulation; repeating that comparison with more trials, more x-z
@@ -196,12 +206,19 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
     strengths and sample sizes with Monte Carlo uncertainty reported
     alongside each rejection rate (run via `.venv/bin/python -m tests.
     validate_freedman_lane_calibration`; results in rq1/results/
-    permutation_calibration_validation.csv) - that grid (2000 trials/cell)
-    robustly confirms Freedman-Lane's own calibration: 11 of 12 conditions'
-    95% Wilson CIs comfortably contain alpha=0.05, and the twelfth is only
-    marginally outside (within the ~0.6 false exclusions expected by chance
-    across 12 independent 95% intervals, not a reproducible problem at that
-    cell).
+    permutation_calibration_validation.csv) - that grid (2000 trials/cell,
+    the more meaningful calibration evidence; the fast check in
+    tests/test_stats.py below is a 300-trial regression guard, not a
+    substitute for it) finds Freedman-Lane well-calibrated: 11 of 12
+    conditions' 95% Wilson CIs comfortably contain alpha=0.05, and the
+    twelfth is only marginally outside it. If each cell's interval had its
+    stated marginal coverage and the 12 cells were independent, ~0.6 false
+    exclusions would be expected by chance alone, so one marginal miss
+    isn't compelling evidence of a problem there specifically - though the
+    12 cells are not actually independent of each other (the grid script
+    reuses the same seed=trial sequence for the permutation step across all
+    12 cells, only the underlying x/y/z data differs per cell), so that 0.6
+    figure is an informal heuristic, not a rigorous joint-probability claim.
 
     Procedure, worked in rank space since Spearman correlation is the
     Pearson correlation of ranks:
@@ -255,7 +272,14 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
     residuals are exchangeable under the null that x has no partial
     association with y given z - the standard Freedman-Lane assumption, and
     the reason this remains valid when x and z are correlated (unlike the
-    naive scheme it replaces).
+    naive scheme it replaces). This is an assumption to check, not a
+    property that holds unconditionally: the calibration simulations in
+    tests/validate_freedman_lane_calibration.py only test it under a family
+    of linear-Gaussian data-generating processes across several x-z
+    strengths and sample sizes, so good calibration there is evidence the
+    assumption holds for data that looks like that, not a demonstration
+    that it holds for arbitrary non-linear x-z relationships or other
+    residual structures.
     """
     rng = np.random.default_rng(seed)
     x = np.asarray(x, dtype=float)

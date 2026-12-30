@@ -79,21 +79,27 @@ A consolidated summary of the choices and caveats behind these results:
   `N_Compounds`: that variable is itself correlated with `N_EuropePMC_Title_Hits` (rho~0.25),
   and a naive permutation would destroy that relationship too, mis-calibrating the null
   distribution - a real theoretical problem (Anderson & Legendre 1999; Legendre 2000)
-  independent of its size in any one simulation. `tests/test_stats.py` and the more thorough
-  `tests/validate_freedman_lane_calibration.py` (a 12-condition grid across sample sizes and
-  x-z correlation strengths at 2000 trials/cell, with deterministic seeding so the study
-  reproduces exactly on rerun, plus three 1000-trial paired comparisons) confirm Freedman-Lane
-  is itself well-calibrated - 11 of 12 grid cells' Wilson CIs comfortably contain the nominal
-  5% alpha, and the twelfth is only marginally outside it, within the number of false
-  exclusions chance alone would produce across 12 independent 95% intervals - and has power
-  to detect a real effect (~97%). It did *not*, honestly, find a reliable, reproducible
-  difference from the naive scheme it replaced in this particular simulation design: the
-  three paired comparisons leaned (non-significantly) toward the naive scheme over-rejecting
-  in two of three runs, but none reached significance and the sizes varied a lot run to run.
-  Freedman-Lane is used regardless because its validity is a guarantee from theory, not
-  something that needs this simulation to prove it empirically - see
-  `cancer_network/stats.py`'s docstring and `results/hub_rankings_findings.md` for the full,
-  honest account of this investigation.
+  independent of its size in any one simulation. `tests/test_stats.py` is a fast 300-trial
+  regression guard; the more meaningful calibration evidence is `tests/validate_freedman_
+  lane_calibration.py` (a 12-condition grid across sample sizes and x-z correlation strengths
+  at 2000 trials/cell, with deterministic seeding so the study reproduces exactly on rerun,
+  plus three 1000-trial paired comparisons), which finds Freedman-Lane well-calibrated under
+  the linear-Gaussian conditions it tests - 11 of 12 grid cells' Wilson CIs comfortably
+  contain the nominal 5% alpha, and the twelfth is only marginally outside it (roughly the
+  number of false exclusions chance alone would produce if the 12 cells were independent 95%
+  intervals with their stated marginal coverage - they aren't fully independent as
+  implemented, since the grid reuses the same permutation seed sequence across cells, so this
+  is a rough sanity check, not an exact probability) - and has power to detect a real effect
+  (~97%). It did *not*, honestly, find a reliable, reproducible difference from the naive
+  scheme it replaced in this particular simulation design: the three paired comparisons
+  leaned (non-significantly) toward the naive scheme over-rejecting in two of three runs, but
+  none reached significance and the sizes varied a lot run to run. Freedman-Lane is used
+  regardless because, unlike the naive scheme, it preserves the fitted rank(y)~rank(z)
+  relationship under the reduced model rather than destroying it - a property that holds
+  given the reduced-model-fit and residual-exchangeability assumptions stated in
+  `cancer_network/stats.py`'s docstring, not an unconditional guarantee for any x-z
+  relationship or residual structure - see that docstring and
+  `results/hub_rankings_findings.md` for the full, honest account of this investigation.
 - **Degree vs. centrality.** The dataset's raw "Degree" (drug-target edges + PPI edges in one
   combined graph) conflates assay coverage with network biology - see "Network metrics, kept
   separate" above. All of the correlation/divergence analysis here uses `PPI_Degree_All`/

@@ -166,15 +166,20 @@ excluding all three, below, doesn't change the conclusion.)
   correlated (rho~0.25), and naively permuting `N_Compounds` would destroy that relationship
   too, rather than just the one being tested - a real theoretical problem for a conditional
   permutation test (Anderson & Legendre 1999; Legendre 2000), independent of its size in any
-  one simulation. Empirically, a thorough validation (`tests/validate_freedman_lane_
-  calibration.py`: a 12-condition grid across 3 sample sizes and 4 x-z correlation strengths
-  at 2000 trials/cell, with deterministic seeding so the study reproduces exactly on rerun,
-  plus three independent 1000-trial paired comparisons) confirmed Freedman-Lane is itself
-  well-calibrated: 11 of the 12 grid cells' 95% Wilson CIs comfortably contain the nominal 5%
-  alpha, and the twelfth (n=50, x-z correlation~0.9, rejection rate 6.1%, CI [5.1%, 7.2%]) is
-  only marginally outside it - within the ~0.6 false exclusions expected by chance alone
-  across 12 independent 95% intervals, not evidence of a reproducible problem at that cell.
-  Freedman-Lane also retains ~97-98% power to detect a real injected partial effect. It did
+  one simulation. `tests/test_stats.py`'s 300-trial calibration tests are a fast regression
+  guard; the more meaningful calibration evidence is a thorough validation
+  (`tests/validate_freedman_lane_calibration.py`: a 12-condition grid across 3 sample sizes
+  and 4 x-z correlation strengths at 2000 trials/cell, with deterministic seeding so the study
+  reproduces exactly on rerun, plus three independent 1000-trial paired comparisons), which
+  found Freedman-Lane well-calibrated under the linear-Gaussian conditions it tests: 11 of the
+  12 grid cells' 95% Wilson CIs comfortably contain the nominal 5% alpha, and the twelfth
+  (n=50, x-z correlation~0.9, rejection rate 6.1%, CI [5.1%, 7.2%]) is only marginally outside
+  it - roughly the ~0.6 false exclusions that would be expected by chance alone if the 12
+  cells were independent 95% intervals with their stated marginal coverage. They are not
+  fully independent as implemented (the grid script reuses the same permutation-step seed
+  sequence across all 12 cells, varying only the underlying simulated x/y/z data per cell), so
+  that 0.6 figure is a rough sanity check, not a rigorous joint-probability claim. Freedman-
+  Lane also retains ~97-98% power to detect a real injected partial effect. It did
   *not* find a reliable, reproducible difference between Freedman-Lane and the naive scheme
   in this particular linear-Gaussian simulation design: the three 1000-trial paired
   comparisons gave 13-vs-5 (naive rejecting more, p~0.10), 8-vs-9 (a coin flip, p=1.0), and
@@ -185,11 +190,15 @@ excluding all three, below, doesn't change the conclusion.)
   detectable gap at all - this evidence alone can't distinguish those. An earlier, less
   careful 150-trial check that reported the naive scheme at ~8.7% vs. Freedman-Lane's ~5.3%
   was mostly Monte Carlo noise, not a reliable estimate, and has been corrected. Freedman-Lane
-  remains the method used here because its validity is a guarantee from the underlying theory
-  (residual exchangeability under the null, for any x-z relationship), not because of a
-  decisively demonstrated empirical gap in this specific scenario - the real RQ1 data or a
-  different confounding structure could easily behave differently than this toy simulation
-  does. In this particular dataset the two methods happen to land on almost the same p-value
+  remains the method used here because, unlike the naive scheme, it preserves the fitted
+  rank(y)~rank(z) relationship from the reduced model rather than destroying it - a property
+  that holds given the reduced-model-fit and residual-exchangeability assumptions
+  (`cancer_network/stats.py`'s docstring), not an unconditional guarantee for any x-z
+  relationship or residual structure. This simulation only demonstrates good calibration for
+  a family of linear-Gaussian data-generating processes, not a proof of validity for every
+  possible one - the real RQ1 data or a different confounding structure could easily behave
+  differently than this toy simulation does. In this particular dataset the two methods
+  happen to land on almost the same p-value
   regardless (0.761 either way) - the finding itself was already robust to this choice.
 
 A further limitation of the Europe PMC measure itself, beyond the three flagged ambiguous

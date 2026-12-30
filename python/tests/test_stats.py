@@ -12,18 +12,28 @@ real theoretical problem documented in the partial-correlation/partial-
 Mantel permutation literature (Anderson & Legendre 1999; Legendre 2000),
 independent of whether it's a *large* problem in any one simulation design.
 The calibration tests below reproduce that scheme (`_naive_permutation_
-pvalue`, defined only here, for comparison): Freedman-Lane's own
-calibration is confirmed across 11 of 12 conditions in a 2000-trial-per-
-cell grid (see tests/validate_freedman_lane_calibration.py) - the twelfth
-(n=50, x-z correlation~0.9) has a Wilson CI that only marginally excludes
-the nominal alpha (6.1%, CI [5.1%, 7.2%]), which is consistent with the
-~0.6 false exclusions expected by chance alone across 12 independent 95%
-intervals, not evidence of a reproducible problem at that specific cell;
-repeated large paired comparisons did *not* reliably show the naive scheme
-actually performing worse in this particular linear-Gaussian simulation
-(not the dramatic effect an earlier, less careful 150-trial check
-suggested) - see test_naive_scheme_comparison_is_consistent_with_theory's
-docstring below for the full account of that investigation.
+pvalue`, defined only here, for comparison), but at 300 trials/cell they
+are only a fast regression guard - the more meaningful calibration
+evidence is tests/validate_freedman_lane_calibration.py's 2000-trial-per-
+cell grid, which finds Freedman-Lane's own calibration confirmed across
+11 of its 12 conditions - the twelfth (n=50, x-z correlation~0.9) has a
+Wilson CI that only marginally excludes the nominal alpha (6.1%, CI
+[5.1%, 7.2%]), which would be unremarkable if the 12 cells were
+independent 95% intervals (~0.6 false exclusions expected by chance
+alone), though they're not fully independent as implemented (that script
+reuses the same permutation seed sequence across cells - see its module
+docstring), so treat that 0.6 figure as a rough sanity check rather than
+an exact probability. Repeated large paired comparisons did *not*
+reliably show the naive scheme actually performing worse in this
+particular linear-Gaussian simulation (not the dramatic effect an
+earlier, less careful 150-trial check suggested) - see
+test_naive_scheme_comparison_is_consistent_with_theory's docstring below
+for the full account of that investigation. None of this - the grid or
+these fast tests - establishes Freedman-Lane's validity for data that
+doesn't look like this linear-Gaussian simulation; its actual guarantee
+is conditional on the reduced-model-fit and residual-exchangeability
+assumptions documented in permutation_pvalue_partial_spearman's own
+docstring.
 
 Run with: .venv/bin/python -m pytest tests/ -v
 """
