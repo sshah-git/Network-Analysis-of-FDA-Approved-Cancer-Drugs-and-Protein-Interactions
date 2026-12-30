@@ -13,13 +13,17 @@ Mantel permutation literature (Anderson & Legendre 1999; Legendre 2000),
 independent of whether it's a *large* problem in any one simulation design.
 The calibration tests below reproduce that scheme (`_naive_permutation_
 pvalue`, defined only here, for comparison): Freedman-Lane's own
-calibration is robustly confirmed across a 12-condition grid (see
-tests/validate_freedman_lane_calibration.py); repeated large paired
-comparisons did *not* reliably show the naive scheme actually performing
-worse in this particular linear-Gaussian simulation (not the dramatic
-effect an earlier, less careful 150-trial check suggested) - see
-test_naive_scheme_comparison_is_consistent_with_theory's docstring below
-for the full account of that investigation.
+calibration is confirmed across 11 of 12 conditions in a 2000-trial-per-
+cell grid (see tests/validate_freedman_lane_calibration.py) - the twelfth
+(n=50, x-z correlation~0.9) has a Wilson CI that only marginally excludes
+the nominal alpha (6.1%, CI [5.1%, 7.2%]), which is consistent with the
+~0.6 false exclusions expected by chance alone across 12 independent 95%
+intervals, not evidence of a reproducible problem at that specific cell;
+repeated large paired comparisons did *not* reliably show the naive scheme
+actually performing worse in this particular linear-Gaussian simulation
+(not the dramatic effect an earlier, less careful 150-trial check
+suggested) - see test_naive_scheme_comparison_is_consistent_with_theory's
+docstring below for the full account of that investigation.
 
 Run with: .venv/bin/python -m pytest tests/ -v
 """
@@ -236,23 +240,25 @@ class TestPermutationCalibration:
         An earlier version of this test asserted the naive scheme's
         rejection rate was *statistically* above the nominal alpha here,
         based on a single 150-trial run that showed ~8.7%. Repeating that
-        comparison more carefully - a 12-condition calibration grid (tests/
-        validate_freedman_lane_calibration.py), an independent 1000-trial
-        rerun, and two independent paired (same simulated data, both
-        methods) 1000-trial comparisons with McNemar's test - did not
-        reproduce that effect: the two paired comparisons gave inconsistent
-        results (one: 13 trials where only the naive scheme rejected vs. 5
-        where only Freedman-Lane did, McNemar p~0.10; a second, independent
-        repeat: 8 vs. 9, p=1.0 - essentially a coin flip). That pattern is
-        consistent with no detectable practical difference between the two
-        methods in this particular linear-Gaussian simulation, not with a
-        confirmed one. The original 8.7% figure was Monte Carlo noise from
-        too few trials, and asserting a hard "is anti-conservative" claim
-        here would overstate evidence a more careful look doesn't support -
-        the two methods may well be practically indistinguishable for this
-        specific data-generating process, even though the naive scheme's
-        lack of a validity guarantee for *other* processes (e.g. non-linear
-        x-z relationships, or the real RQ1 data) is still a real reason to
+        comparison more carefully - a 12-condition calibration grid at
+        2000 trials/cell (tests/validate_freedman_lane_calibration.py), an
+        independent 1000-trial rerun, and three independent paired (same
+        simulated data, both methods) 1000-trial comparisons with
+        McNemar's test - did not reproduce that effect as a *significant*
+        one: the three paired comparisons gave 13-vs-5 (naive rejecting
+        more, p~0.10), 8-vs-9 (a coin flip, p=1.0), and 17-vs-7 (naive
+        rejecting more again, p=0.064) discordant pairs. Two of the three
+        lean toward the naive scheme rejecting more often - the direction
+        theory predicts - but none individually reaches significance at
+        1000 pairs, so this remains suggestive, not confirmed, evidence of
+        a practical gap. The original 8.7% figure specifically was Monte
+        Carlo noise from too few trials, and asserting a hard
+        "is anti-conservative" claim here would overstate evidence a more
+        careful look doesn't support - the two methods may be close to
+        practically indistinguishable for this specific data-generating
+        process at n~29-50, even though the naive scheme's lack of a
+        validity guarantee for *other* processes (e.g. non-linear x-z
+        relationships, or the real RQ1 data) is still a real reason to
         prefer Freedman-Lane.
 
         So this test only checks the direction that *is* consistently

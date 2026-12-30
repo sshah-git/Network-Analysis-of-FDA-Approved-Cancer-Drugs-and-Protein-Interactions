@@ -21,30 +21,55 @@ to report a meaningful Monte Carlo standard error (Wilson score interval)
 alongside each observed rejection rate, so the calibration claim is backed
 by a number with an uncertainty attached, not just "it passed."
 
+Reproducibility: every simulated dataset here is seeded deterministically
+via np.random.SeedSequence over explicit integer tags (_rng_for), not via
+Python's built-in hash() on tuples. hash() of a string (and of a tuple
+containing one) is randomized per-process by PYTHONHASHSEED unless that's
+explicitly disabled, so an earlier version of this script that seeded with
+hash((...)) could draw a different sequence of simulated data on each
+rerun even though nothing in the script itself had changed. Rerunning this
+script now reproduces byte-identical CSV/JSON output.
+
 Scope and an honest note on what this script found: it validates
 permutation_pvalue_partial_spearman (Freedman-Lane) itself across 12
-(sample size x X-Z correlation strength) conditions - all consistent with
-the nominal alpha=0.05, robust evidence Freedman-Lane is well calibrated.
+(sample size x X-Z correlation strength) conditions, at 2000 trials per
+cell (raised from an initial 200/cell after a methodology review flagged
+that 200 trials wasn't enough to be confident the n=20/confound=0.6 cell's
+8.5% rejection rate, 95% CI [5.4%, 13.2%], reflected real miscalibration
+rather than Monte Carlo noise - it was noise: at 2000 trials that same
+cell reads 4.6%, CI [3.8%, 5.7%], comfortably containing 0.05). At 2000
+trials/cell, 11 of the 12 conditions have Wilson CIs that comfortably
+contain the nominal alpha=0.05. The twelfth, n=50/confound=0.9, reads
+6.1% (CI [5.1%, 7.2%]) - technically excluding 0.05, but only barely, and
+with 12 independent 95% intervals tested, ~0.6 false exclusions are
+expected by chance alone even if every cell were perfectly calibrated
+(12 x 0.05 = 0.6), so a single borderline miss like this is not compelling
+evidence of a real problem at that cell specifically. Overall this is
+robust evidence Freedman-Lane is well calibrated across the sample sizes
+and X-Z correlation strengths RQ1's data could plausibly have had.
+
 It also re-checks, at a couple of representative points plus a larger
 paired (McNemar) comparison, whether the naive (x-permuting) scheme it
 replaced shows the anti-conservative bias the theory predicts. That bias
 is real in principle (Anderson & Legendre 1999; Legendre 2000: permuting a
 variable correlated with the control variable doesn't preserve the right
-null distribution), but this script's own 1000-trial paired comparison
-(run_paired_mcnemar_comparison) did not detect it: 9 trials where only
-Freedman-Lane rejected vs. 8 where only the naive scheme did (McNemar
-p=1.0 - no evidence of a difference either direction). A separate, earlier
-1000-trial paired check (not run by this script - see tests/test_stats.py's
-TestPermutationCalibration docstring) found a different split, 13-vs-5
-favoring the naive scheme, p~0.10 - also not significant, and inconsistent
-with this run's result. Two independent checks landing on opposite
-directions, neither significant, is itself informative: it means this
-particular linear-Gaussian simulation does not provide reliable evidence
-that the naive scheme is miscalibrated in practice, even though the
-theoretical concern motivating Freedman-Lane remains valid regardless.
-Freedman-Lane is used in RQ1 because its validity is guaranteed by theory
-for any X-Z relationship strength or shape, not because this simulation
-empirically proved the naive scheme worse - it didn't, reliably, here.
+null distribution), but three independent 1000-trial paired comparisons
+across this script's history have not landed on a consistent, significant
+effect: this script's current run (run_paired_mcnemar_comparison, now
+under the deterministic seeding described above) gives 17 trials where
+only the naive scheme rejected vs. 7 where only Freedman-Lane did
+(McNemar p=0.064 - suggestive, not significant). Two earlier runs under
+the old hash()-based (non-reproducible) seeding gave 13-vs-5 favoring the
+naive scheme (p~0.10) and 8-vs-9, essentially a coin flip (p=1.0). Two of
+the three lean toward the naive scheme over-rejecting - the direction
+theory predicts - but none reaches significance individually, and the
+magnitude varies a lot between runs. That pattern is consistent with a
+real but small practical gap that 1000 paired trials isn't quite powered
+to confirm, or with no detectable practical gap at all in this particular
+linear-Gaussian simulation - this script's evidence alone can't
+distinguish those. Freedman-Lane is used in RQ1 because its validity is
+guaranteed by theory for any X-Z relationship strength or shape, not
+because this simulation decisively proved the naive scheme worse here.
 """
 from __future__ import annotations
 
@@ -61,11 +86,35 @@ from cancer_network.stats import partial_spearman, permutation_pvalue_partial_sp
 
 ALPHA = 0.05
 N_TRIALS = 200
+N_TRIALS_GRID = 2000
 N_PERM = 300
 CONFOUND_STRENGTHS = [0.0, 0.3, 0.6, 0.9]
 SAMPLE_SIZES = [20, 29, 50]
 OUTPUT_CSV = Path(__file__).parent.parent / "rq1" / "results" / "permutation_calibration_validation.csv"
 OUTPUT_SUMMARY = Path(__file__).parent.parent / "rq1" / "results" / "permutation_calibration_validation_summary.json"
+
+# Fixed, arbitrary base - what matters is that it's a literal integer, not
+# derived from anything process-dependent, so reruns are reproducible.
+BASE_SEED = 20261229
+
+
+def _rng_for(*tag: int) -> np.random.Generator:
+    """Deterministic RNG from explicit integer seeds via SeedSequence.
+
+    Earlier versions of this script derived seeds with Python's built-in
+    hash() on tuples (e.g. hash(("fl_calibration", n, confound_strength))).
+    hash() on strings is randomized per-process by PYTHONHASHSEED unless
+    explicitly disabled, so those seeds - and therefore the exact simulated
+    datasets - were not guaranteed to be identical across separate runs of
+    this script, even though the script looked deterministic. SeedSequence
+    over a tuple of plain integers has no such hidden randomization: the
+    same tag always produces the same RNG stream.
+    """
+    return np.random.default_rng(np.random.SeedSequence([BASE_SEED, *tag]))
+
+
+def _confound_tag(confound_strength: float) -> int:
+    return int(round(confound_strength * 100))
 
 
 def wilson_ci(successes: int, n: int, confidence: float = 0.95) -> tuple[float, float]:
@@ -142,29 +191,29 @@ def run_calibration_grid() -> pd.DataFrame:
     rows = []
     for n in SAMPLE_SIZES:
         for confound_strength in CONFOUND_STRENGTHS:
-            rng = np.random.default_rng(hash(("fl_calibration", n, confound_strength)) % (2**32))
+            rng = _rng_for(1, n, _confound_tag(confound_strength))
             rejections = 0
             realized_xz_rhos = []
-            for trial in range(N_TRIALS):
+            for trial in range(N_TRIALS_GRID):
                 x, y, z = make_confounded_null(rng, n, confound_strength)
                 realized_xz_rhos.append(sps.spearmanr(x, z).statistic)
                 result = permutation_pvalue_partial_spearman(x, y, z, n_perm=N_PERM, seed=trial)
                 if result["p_value"] is not None and result["p_value"] < ALPHA:
                     rejections += 1
 
-            rejection_rate = rejections / N_TRIALS
-            ci_low, ci_high = wilson_ci(rejections, N_TRIALS)
+            rejection_rate = rejections / N_TRIALS_GRID
+            ci_low, ci_high = wilson_ci(rejections, N_TRIALS_GRID)
             rows.append(
                 {
                     "method": "freedman_lane",
                     "n": n,
                     "confound_strength_param": confound_strength,
                     "realized_mean_xz_rho": float(np.mean(realized_xz_rhos)),
-                    "n_trials": N_TRIALS,
+                    "n_trials": N_TRIALS_GRID,
                     "n_perm": N_PERM,
                     "rejections": rejections,
                     "rejection_rate": rejection_rate,
-                    "se": math.sqrt(rejection_rate * (1 - rejection_rate) / N_TRIALS),
+                    "se": math.sqrt(rejection_rate * (1 - rejection_rate) / N_TRIALS_GRID),
                     "wilson_ci_low": ci_low,
                     "wilson_ci_high": ci_high,
                 }
@@ -173,7 +222,7 @@ def run_calibration_grid() -> pd.DataFrame:
                 f"[freedman_lane] n={n:>3} confound={confound_strength:.1f} "
                 f"(realized x-z rho~{np.mean(realized_xz_rhos):+.2f}): "
                 f"rejection rate {rejection_rate:.3f} "
-                f"(95% CI [{ci_low:.3f}, {ci_high:.3f}], n_trials={N_TRIALS})"
+                f"(95% CI [{ci_low:.3f}, {ci_high:.3f}], n_trials={N_TRIALS_GRID})"
             )
     return pd.DataFrame(rows)
 
@@ -187,7 +236,7 @@ def run_naive_comparison_at_representative_points() -> pd.DataFrame:
     """
     rows = []
     for confound_strength in [0.6, 0.9]:
-        rng = np.random.default_rng(hash(("naive_calibration", confound_strength)) % (2**32))
+        rng = _rng_for(2, _confound_tag(confound_strength))
         rejections = 0
         for trial in range(N_TRIALS):
             x, y, z = make_confounded_null(rng, 29, confound_strength)
@@ -229,7 +278,7 @@ def run_paired_mcnemar_comparison(n: int = 29, confound_strength: float = 0.9, n
     same trial count - this is what settled the "is the naive scheme really
     anti-conservative here" question (see this module's docstring).
     """
-    rng = np.random.default_rng(hash(("mcnemar", n, confound_strength)) % (2**32))
+    rng = _rng_for(3, n, _confound_tag(confound_strength))
     fl_reject = np.zeros(n_trials, dtype=bool)
     naive_reject = np.zeros(n_trials, dtype=bool)
     for trial in range(n_trials):
@@ -303,7 +352,8 @@ def main() -> None:
 
     summary = {
         "alpha": ALPHA,
-        "n_trials_per_cell": N_TRIALS,
+        "n_trials_per_grid_cell": N_TRIALS_GRID,
+        "n_trials_naive_and_power_check": N_TRIALS,
         "n_perm_per_trial": N_PERM,
         "freedman_lane_calibration_grid": fl_grid.to_dict(orient="records"),
         "naive_scheme_representative_points": naive_points.to_dict(orient="records"),

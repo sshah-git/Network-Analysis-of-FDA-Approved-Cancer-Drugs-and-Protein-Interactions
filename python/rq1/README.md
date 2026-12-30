@@ -81,10 +81,15 @@ A consolidated summary of the choices and caveats behind these results:
   distribution - a real theoretical problem (Anderson & Legendre 1999; Legendre 2000)
   independent of its size in any one simulation. `tests/test_stats.py` and the more thorough
   `tests/validate_freedman_lane_calibration.py` (a 12-condition grid across sample sizes and
-  x-z correlation strengths, plus repeated 1000-trial paired comparisons) confirm Freedman-
-  Lane is itself well-calibrated and has power to detect a real effect (~97%) - but, honestly,
-  did *not* find a reliable, reproducible difference from the naive scheme it replaced in this
-  particular simulation design (repeated large paired comparisons gave inconsistent results).
+  x-z correlation strengths at 2000 trials/cell, with deterministic seeding so the study
+  reproduces exactly on rerun, plus three 1000-trial paired comparisons) confirm Freedman-Lane
+  is itself well-calibrated - 11 of 12 grid cells' Wilson CIs comfortably contain the nominal
+  5% alpha, and the twelfth is only marginally outside it, within the number of false
+  exclusions chance alone would produce across 12 independent 95% intervals - and has power
+  to detect a real effect (~97%). It did *not*, honestly, find a reliable, reproducible
+  difference from the naive scheme it replaced in this particular simulation design: the
+  three paired comparisons leaned (non-significantly) toward the naive scheme over-rejecting
+  in two of three runs, but none reached significance and the sizes varied a lot run to run.
   Freedman-Lane is used regardless because its validity is a guarantee from theory, not
   something that needs this simulation to prove it empirically - see
   `cancer_network/stats.py`'s docstring and `results/hub_rankings_findings.md` for the full,

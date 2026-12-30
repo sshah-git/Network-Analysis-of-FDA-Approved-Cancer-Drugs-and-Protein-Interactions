@@ -167,23 +167,30 @@ excluding all three, below, doesn't change the conclusion.)
   too, rather than just the one being tested - a real theoretical problem for a conditional
   permutation test (Anderson & Legendre 1999; Legendre 2000), independent of its size in any
   one simulation. Empirically, a thorough validation (`tests/validate_freedman_lane_
-  calibration.py`: a 12-condition grid across 3 sample sizes and 4 x-z correlation strengths,
-  plus two independent 1000-trial paired comparisons) confirmed Freedman-Lane is itself
-  well-calibrated throughout (every grid cell's 95% Wilson CI is consistent with the nominal
-  5% alpha) and retains ~97-98% power to detect a real injected partial effect - but did
-  *not* find a reliable, reproducible difference between it and the naive scheme in this
-  particular linear-Gaussian simulation design (the two 1000-trial paired comparisons gave
-  inconsistent results: 13-vs-5 discordant rejections favoring the naive scheme in one run,
-  p~0.10; 8-vs-9 in a second independent run, p=1.0 - consistent with no detectable practical
-  gap here, not with a confirmed one). An earlier, less careful 150-trial check that reported
-  the naive scheme at ~8.7% vs. Freedman-Lane's ~5.3% was mostly Monte Carlo noise, not a
-  reliable estimate, and has been corrected. Freedman-Lane remains the method used here
-  because its validity is a guarantee from the underlying theory (residual exchangeability
-  under the null, for any x-z relationship), not because of a decisively demonstrated
-  empirical gap in this specific scenario - the real RQ1 data or a different confounding
-  structure could easily behave differently than this toy simulation does. In this particular
-  dataset the two methods happen to land on almost the same p-value regardless (0.761 either
-  way) - the finding itself was already robust to this choice.
+  calibration.py`: a 12-condition grid across 3 sample sizes and 4 x-z correlation strengths
+  at 2000 trials/cell, with deterministic seeding so the study reproduces exactly on rerun,
+  plus three independent 1000-trial paired comparisons) confirmed Freedman-Lane is itself
+  well-calibrated: 11 of the 12 grid cells' 95% Wilson CIs comfortably contain the nominal 5%
+  alpha, and the twelfth (n=50, x-z correlation~0.9, rejection rate 6.1%, CI [5.1%, 7.2%]) is
+  only marginally outside it - within the ~0.6 false exclusions expected by chance alone
+  across 12 independent 95% intervals, not evidence of a reproducible problem at that cell.
+  Freedman-Lane also retains ~97-98% power to detect a real injected partial effect. It did
+  *not* find a reliable, reproducible difference between Freedman-Lane and the naive scheme
+  in this particular linear-Gaussian simulation design: the three 1000-trial paired
+  comparisons gave 13-vs-5 (naive rejecting more, p~0.10), 8-vs-9 (a coin flip, p=1.0), and
+  17-vs-7 (naive rejecting more again, p=0.064) discordant pairs - two of three lean toward
+  the naive scheme over-rejecting (the direction theory predicts), but none reaches
+  significance individually, and the magnitude varies a lot between runs, consistent with a
+  real-but-small gap that 1000 paired trials isn't quite powered to confirm, or with no
+  detectable gap at all - this evidence alone can't distinguish those. An earlier, less
+  careful 150-trial check that reported the naive scheme at ~8.7% vs. Freedman-Lane's ~5.3%
+  was mostly Monte Carlo noise, not a reliable estimate, and has been corrected. Freedman-Lane
+  remains the method used here because its validity is a guarantee from the underlying theory
+  (residual exchangeability under the null, for any x-z relationship), not because of a
+  decisively demonstrated empirical gap in this specific scenario - the real RQ1 data or a
+  different confounding structure could easily behave differently than this toy simulation
+  does. In this particular dataset the two methods happen to land on almost the same p-value
+  regardless (0.761 either way) - the finding itself was already robust to this choice.
 
 A further limitation of the Europe PMC measure itself, beyond the three flagged ambiguous
 symbols: a title match only proves the gene symbol appears in the title, not that the article

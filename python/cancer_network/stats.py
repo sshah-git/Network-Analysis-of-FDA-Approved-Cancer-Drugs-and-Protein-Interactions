@@ -196,9 +196,12 @@ def permutation_pvalue_partial_spearman(x, y, z, n_perm: int = 10000, seed: int 
     strengths and sample sizes with Monte Carlo uncertainty reported
     alongside each rejection rate (run via `.venv/bin/python -m tests.
     validate_freedman_lane_calibration`; results in rq1/results/
-    permutation_calibration_validation.csv) - that grid robustly confirms
-    Freedman-Lane's own calibration (12 conditions, all consistent with
-    alpha=0.05).
+    permutation_calibration_validation.csv) - that grid (2000 trials/cell)
+    robustly confirms Freedman-Lane's own calibration: 11 of 12 conditions'
+    95% Wilson CIs comfortably contain alpha=0.05, and the twelfth is only
+    marginally outside (within the ~0.6 false exclusions expected by chance
+    across 12 independent 95% intervals, not a reproducible problem at that
+    cell).
 
     Procedure, worked in rank space since Spearman correlation is the
     Pearson correlation of ranks:
