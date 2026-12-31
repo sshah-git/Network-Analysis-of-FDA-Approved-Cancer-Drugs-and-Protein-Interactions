@@ -199,12 +199,41 @@ Isolates (drugs sharing no target with any other drug in the population) are kep
 
 **Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.959 → 0.858; Leiden 0.984 → 0.920) and modularity drops (0.786 → 0.730). This is reported as a sensitivity finding, not explained away — removing ~27% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
 
+### Community-size and shared-protein ("anchor gene") summaries
+
+"80 communities" alone doesn't say whether that's 80 informative clusters or mostly singletons with a couple of large ones — so every variant now also gets a size-distribution breakdown and, for every community with ≥2 drugs, the specific gene(s) that actually explain its membership (an "anchor gene": a target shared by ≥2 drugs *within that same community* — a gene one member happens to also hit, with no other member sharing it, doesn't count). Computed on the Leiden seed=0 partition (chosen over Louvain for this summary because of its connectivity guarantee, consistent with why it's the more defensible default throughout this document) via `cancer_network.communities.summarize_communities`, written to `results/stage2_community_summary_<variant>.csv` (full member lists and all anchor genes per community) and the top 10 largest per variant in `results/stage2_audit.json`.
+
+**Size distribution (Leiden seed=0 partition):**
+
+| Variant | Singleton (1) | Small (2–5) | Medium (6–20) | Large (>20) |
+|---|---|---|---|---|
+| `approved_primary` | 42 | 23 | 13 | 2 |
+| `approved_sensitivity_multiprotein` | 42 | 28 | 13 | 3 |
+| `investigational_primary_full` | 177 | 107 | 21 | 9 |
+| `investigational_sensitivity_excl_dominant_other` | 130 | 64 | 12 | 9 |
+| `investigational_sensitivity_multiprotein` | 155 | 115 | 22 | 12 |
+
+Most communities are small or singleton — the handful of large communities carry most of the biological signal, which is exactly why the per-community anchor-gene detail matters more than the raw community count.
+
+**The largest communities are immediately, specifically interpretable — not a reconstruction exercise:**
+
+| Variant | Largest community | Size | Anchor genes (drugs sharing each) |
+|---|---|---|---|
+| `approved_primary` | #7 | 31 | KIT(14), FLT3(11), RET(8), ABL1(5), BRAF(5) — multi-target kinase inhibitors (sorafenib, pazopanib, nilotinib, dasatinib, imatinib, sunitinib, ...) |
+| `approved_primary` | #0 | 28 | EGFR(17), ERBB2(12), TOP1(4), ERBB4(3) — EGFR/HER2-family inhibitors and antibodies (erlotinib, lapatinib, cetuximab, trastuzumab, osimertinib, ...) |
+| `approved_primary` | #1 | 14 | AR(13), CYP17A1(2) — androgen-axis drugs (enzalutamide, abiraterone, bicalutamide, darolutamide, apalutamide, testosterone analogs) |
+| `approved_primary` | #27 | 13 | DHFR(8), TYMS(8), GART(5) — antifolate/antimetabolite chemotherapies (methotrexate, pemetrexed, raltitrexed, capecitabine, fluorouracil) |
+| `investigational_primary_full` | #142 | 36 | PDCD1(19), CD274(8), LAG3(6), CTLA4(4), HAVCR2(3) — immune-checkpoint axis (PD-1/PD-L1/LAG-3/CTLA-4/TIM-3) |
+
+These are exactly the kind of recognizable pharmacological families a reader would expect (kinase inhibitors, HER-family antibodies, androgen-axis drugs, antifolates, checkpoint inhibitors) — a useful face-validity check that the projection and community detection are doing something sensible, though it is **not** itself evidence for anything beyond "these drugs share these targets," per the caveat above.
+
 ### Known limitations (Stage 2)
 
 - **Seeds 0–4 are a convenience sample of five, not an exhaustive stability characterization.** The self-stability numbers above should be read as "stable to at least this degree across these five seeds," not as a proven asymptotic property.
 - **Modularity is reported per run, not compared against a null model.** Whether 0.53–0.84 modularity is more structure than a random graph with the same degree sequence would show is exactly Stage 3's degree-preserving null-model question, not answered here.
 - **The multi-protein sensitivity variants merge single- and multi-protein edges into one graph for projection purposes only** — a multi-protein mechanism still contributes one edge per resolvable component gene (as in Stage 1), which can connect drugs through a shared protein-family target that isn't a literal single shared protein. This is exactly why it's a separate sensitivity variant and not folded into the primary result.
 - **This analysis cannot and does not distinguish "two drugs are in the same community because they share a biologically central target" from "two drugs are in the same community because they share an incidental, non-dominant target"** — `indication_dominance_tier` is carried on every row precisely so this question stays open for a reader to pursue, not resolved by Stage 2 itself.
+- **Excluding the 281 `non_oncology_indication_has_higher_phase` molecules does NOT produce a cancer-specific population**, and this must stay explicit in any eventual manuscript, not just in this README. `indication_dominance_tier` only flags molecules whose *overall clinical development* looks more advanced for a non-oncology use — it says nothing about whether the other three-quarters of the investigational population (`oncology_only`, 546 molecules, and `oncology_matches_or_exceeds_max_other_phase`, 195) have a resolved mechanism that is actually responsible for their cancer effect. Pilocarpine (Stage 1 revision, §1) is itself in the non-excluded `oncology_matches_or_exceeds_max_other_phase` tier, and its mechanism is for dry mouth/miosis, not an antitumor effect — the sensitivity variant reduces, but does not eliminate, this risk.
 
 ## Planned next stages (pending review of Stage 2)
 

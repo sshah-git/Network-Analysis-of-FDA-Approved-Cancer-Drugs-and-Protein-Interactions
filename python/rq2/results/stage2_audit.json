@@ -43,6 +43,166 @@
         0.8409179809907463,
         0.8409179809907463
       ],
+      "leiden_seed0_community_size_distribution": {
+        "singleton_1": 42,
+        "small_2_to_5": 23,
+        "medium_6_to_20": 13,
+        "large_over_20": 2
+      },
+      "leiden_seed0_largest_communities": [
+        {
+          "community_id": 7,
+          "size": 31,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "KIT",
+              "n_drugs_sharing_it": 14
+            },
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 11
+            },
+            {
+              "gene_symbol": "RET",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "ABL1",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "BRAF",
+              "n_drugs_sharing_it": 5
+            }
+          ]
+        },
+        {
+          "community_id": 0,
+          "size": 28,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EGFR",
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "ERBB2",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "TOP1",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "ERBB4",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 1,
+          "size": 14,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "AR",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "CYP17A1",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 27,
+          "size": 13,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "DHFR",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "TYMS",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "GART",
+              "n_drugs_sharing_it": 5
+            }
+          ]
+        },
+        {
+          "community_id": 12,
+          "size": 10,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "NR3C1",
+              "n_drugs_sharing_it": 10
+            }
+          ]
+        },
+        {
+          "community_id": 43,
+          "size": 10,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "ROS1",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 8,
+          "size": 9,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "GNRHR",
+              "n_drugs_sharing_it": 9
+            }
+          ]
+        },
+        {
+          "community_id": 11,
+          "size": 8,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "HTR3A",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "DRD2",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 17,
+          "size": 7,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "ESR1",
+              "n_drugs_sharing_it": 7
+            }
+          ]
+        },
+        {
+          "community_id": 24,
+          "size": 7,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MS4A1",
+              "n_drugs_sharing_it": 7
+            }
+          ]
+        }
+      ],
       "louvain_stability_across_seeds": {
         "mean_ari": 1.0,
         "min_ari": 1.0,
@@ -93,6 +253,210 @@
         0.7709116577472973,
         0.7709116577472973,
         0.7709116577472973
+      ],
+      "leiden_seed0_community_size_distribution": {
+        "singleton_1": 42,
+        "small_2_to_5": 28,
+        "medium_6_to_20": 13,
+        "large_over_20": 3
+      },
+      "leiden_seed0_largest_communities": [
+        {
+          "community_id": 11,
+          "size": 45,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 14
+            },
+            {
+              "gene_symbol": "KIT",
+              "n_drugs_sharing_it": 14
+            },
+            {
+              "gene_symbol": "FLT1",
+              "n_drugs_sharing_it": 11
+            },
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 11
+            },
+            {
+              "gene_symbol": "FLT4",
+              "n_drugs_sharing_it": 11
+            }
+          ]
+        },
+        {
+          "community_id": 1,
+          "size": 40,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EGFR",
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "ERBB2",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "EML4",
+              "n_drugs_sharing_it": 4
+            }
+          ]
+        },
+        {
+          "community_id": 31,
+          "size": 21,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "CD3D",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CD3E",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CD3G",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CD19",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "MS4A1",
+              "n_drugs_sharing_it": 7
+            }
+          ]
+        },
+        {
+          "community_id": 2,
+          "size": 16,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "AR",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "SRD5A2",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "CYP17A1",
+              "n_drugs_sharing_it": 2
+            },
+            {
+              "gene_symbol": "SRD5A1",
+              "n_drugs_sharing_it": 2
+            },
+            {
+              "gene_symbol": "SRD5A3",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 36,
+          "size": 15,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "TUBA1A",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "TUBA1B",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "TUBA1C",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "TUBA3C",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "TUBA3E",
+              "n_drugs_sharing_it": 15
+            }
+          ]
+        },
+        {
+          "community_id": 6,
+          "size": 13,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "ESR1",
+              "n_drugs_sharing_it": 11
+            },
+            {
+              "gene_symbol": "ESR2",
+              "n_drugs_sharing_it": 6
+            }
+          ]
+        },
+        {
+          "community_id": 35,
+          "size": 13,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "DHFR",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "TYMS",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "GART",
+              "n_drugs_sharing_it": 5
+            }
+          ]
+        },
+        {
+          "community_id": 5,
+          "size": 10,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "TOP2A",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "TOP2B",
+              "n_drugs_sharing_it": 4
+            }
+          ]
+        },
+        {
+          "community_id": 18,
+          "size": 10,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "NR3C1",
+              "n_drugs_sharing_it": 10
+            }
+          ]
+        },
+        {
+          "community_id": 12,
+          "size": 9,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "GNRHR",
+              "n_drugs_sharing_it": 9
+            }
+          ]
+        }
       ],
       "louvain_stability_across_seeds": {
         "mean_ari": 1.0,
@@ -145,6 +509,242 @@
         0.7865820956441832,
         0.7865820956441832
       ],
+      "leiden_seed0_community_size_distribution": {
+        "singleton_1": 177,
+        "small_2_to_5": 107,
+        "medium_6_to_20": 21,
+        "large_over_20": 9
+      },
+      "leiden_seed0_largest_communities": [
+        {
+          "community_id": 0,
+          "size": 92,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 25
+            },
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 25
+            },
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 20
+            },
+            {
+              "gene_symbol": "KIT",
+              "n_drugs_sharing_it": 18
+            },
+            {
+              "gene_symbol": "CSF1R",
+              "n_drugs_sharing_it": 11
+            }
+          ]
+        },
+        {
+          "community_id": 75,
+          "size": 63,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EGFR",
+              "n_drugs_sharing_it": 53
+            },
+            {
+              "gene_symbol": "ERBB2",
+              "n_drugs_sharing_it": 26
+            },
+            {
+              "gene_symbol": "ERBB4",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "BTK",
+              "n_drugs_sharing_it": 2
+            },
+            {
+              "gene_symbol": "ERBB3",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 8,
+          "size": 38,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "CDK2",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "CDK4",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CHEK1",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CDK1",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "SYK",
+              "n_drugs_sharing_it": 8
+            }
+          ]
+        },
+        {
+          "community_id": 2,
+          "size": 37,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "NR3C1",
+              "n_drugs_sharing_it": 16
+            },
+            {
+              "gene_symbol": "AR",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "PGR",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "CYP17A1",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 142,
+          "size": 36,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PDCD1",
+              "n_drugs_sharing_it": 19
+            },
+            {
+              "gene_symbol": "CD274",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "LAG3",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "CTLA4",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "HAVCR2",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 13,
+          "size": 34,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "IGF1R",
+              "n_drugs_sharing_it": 16
+            },
+            {
+              "gene_symbol": "ABL1",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "PTK2",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "INSR",
+              "n_drugs_sharing_it": 5
+            }
+          ]
+        },
+        {
+          "community_id": 18,
+          "size": 24,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "TOP1",
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "ERBB3",
+              "n_drugs_sharing_it": 8
+            }
+          ]
+        },
+        {
+          "community_id": 59,
+          "size": 23,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MTOR",
+              "n_drugs_sharing_it": 22
+            },
+            {
+              "gene_symbol": "ACVRL1",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 88,
+          "size": 22,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EEF2",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "EPCAM",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "MSLN",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "CD3E",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "CEACAM5",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 209,
+          "size": 14,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PIK3CD",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "PIK3CB",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "PIK3CA",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "PIK3CG",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        }
+      ],
       "louvain_stability_across_seeds": {
         "mean_ari": 0.9587635458236589,
         "min_ari": 0.9092291522562219,
@@ -196,6 +796,246 @@
         0.7302498074102728,
         0.7303486297575668
       ],
+      "leiden_seed0_community_size_distribution": {
+        "singleton_1": 130,
+        "small_2_to_5": 64,
+        "medium_6_to_20": 12,
+        "large_over_20": 9
+      },
+      "leiden_seed0_largest_communities": [
+        {
+          "community_id": 0,
+          "size": 82,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 25
+            },
+            {
+              "gene_symbol": "KIT",
+              "n_drugs_sharing_it": 18
+            },
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "CSF1R",
+              "n_drugs_sharing_it": 11
+            },
+            {
+              "gene_symbol": "AURKA",
+              "n_drugs_sharing_it": 10
+            }
+          ]
+        },
+        {
+          "community_id": 24,
+          "size": 67,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EGFR",
+              "n_drugs_sharing_it": 53
+            },
+            {
+              "gene_symbol": "ERBB2",
+              "n_drugs_sharing_it": 26
+            },
+            {
+              "gene_symbol": "BTK",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ERBB4",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ERBB3",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 69,
+          "size": 36,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PDCD1",
+              "n_drugs_sharing_it": 19
+            },
+            {
+              "gene_symbol": "CD274",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "LAG3",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "CTLA4",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "HAVCR2",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 5,
+          "size": 28,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "IGF1R",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "ABL1",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "PTK2",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "INSR",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 20,
+          "size": 26,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 22
+            },
+            {
+              "gene_symbol": "AXL",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "MST1R",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "TEK",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 6,
+          "size": 24,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "TOP1",
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "ERBB3",
+              "n_drugs_sharing_it": 8
+            }
+          ]
+        },
+        {
+          "community_id": 19,
+          "size": 22,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MTOR",
+              "n_drugs_sharing_it": 21
+            },
+            {
+              "gene_symbol": "ACVRL1",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 22,
+          "size": 22,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "CDK2",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "CDK4",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CHEK1",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CDK1",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "CDK9",
+              "n_drugs_sharing_it": 6
+            }
+          ]
+        },
+        {
+          "community_id": 30,
+          "size": 22,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EEF2",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "EPCAM",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "MSLN",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "CD3E",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "CEACAM5",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 10,
+          "size": 15,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "AR",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "CYP17A1",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "NR3C1",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "PGR",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        }
+      ],
       "louvain_stability_across_seeds": {
         "mean_ari": 0.8575549151965449,
         "min_ari": 0.7524883726767642,
@@ -246,6 +1086,270 @@
         0.5322669052548509,
         0.5322408655018687,
         0.5322669052548509
+      ],
+      "leiden_seed0_community_size_distribution": {
+        "singleton_1": 155,
+        "small_2_to_5": 115,
+        "medium_6_to_20": 22,
+        "large_over_20": 12
+      },
+      "leiden_seed0_largest_communities": [
+        {
+          "community_id": 0,
+          "size": 129,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 44
+            },
+            {
+              "gene_symbol": "FLT4",
+              "n_drugs_sharing_it": 28
+            },
+            {
+              "gene_symbol": "FLT1",
+              "n_drugs_sharing_it": 26
+            },
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 25
+            },
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 24
+            }
+          ]
+        },
+        {
+          "community_id": 87,
+          "size": 89,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "EGFR",
+              "n_drugs_sharing_it": 55
+            },
+            {
+              "gene_symbol": "ERBB2",
+              "n_drugs_sharing_it": 27
+            },
+            {
+              "gene_symbol": "ERBB3",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "ERBB4",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "BRAF",
+              "n_drugs_sharing_it": 8
+            }
+          ]
+        },
+        {
+          "community_id": 9,
+          "size": 60,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "TUBB",
+              "n_drugs_sharing_it": 59
+            },
+            {
+              "gene_symbol": "TUBB1",
+              "n_drugs_sharing_it": 59
+            },
+            {
+              "gene_symbol": "TUBB2A",
+              "n_drugs_sharing_it": 59
+            },
+            {
+              "gene_symbol": "TUBB2B",
+              "n_drugs_sharing_it": 59
+            },
+            {
+              "gene_symbol": "TUBB3",
+              "n_drugs_sharing_it": 59
+            }
+          ]
+        },
+        {
+          "community_id": 14,
+          "size": 59,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "CDK2",
+              "n_drugs_sharing_it": 14
+            },
+            {
+              "gene_symbol": "AKT1",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "CDK4",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "AKT2",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "AKT3",
+              "n_drugs_sharing_it": 12
+            }
+          ]
+        },
+        {
+          "community_id": 69,
+          "size": 48,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PIK3CD",
+              "n_drugs_sharing_it": 31
+            },
+            {
+              "gene_symbol": "PIK3CB",
+              "n_drugs_sharing_it": 27
+            },
+            {
+              "gene_symbol": "PIK3CA",
+              "n_drugs_sharing_it": 26
+            },
+            {
+              "gene_symbol": "PIK3CG",
+              "n_drugs_sharing_it": 24
+            },
+            {
+              "gene_symbol": "MTOR",
+              "n_drugs_sharing_it": 23
+            }
+          ]
+        },
+        {
+          "community_id": 44,
+          "size": 45,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "MS4A1",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "EEF2",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "EPCAM",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "IL2RB",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "CD3E",
+              "n_drugs_sharing_it": 6
+            }
+          ]
+        },
+        {
+          "community_id": 2,
+          "size": 37,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "NR3C1",
+              "n_drugs_sharing_it": 16
+            },
+            {
+              "gene_symbol": "AR",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "PGR",
+              "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "CYP17A1",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 105,
+          "size": 37,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PDCD1",
+              "n_drugs_sharing_it": 19
+            },
+            {
+              "gene_symbol": "CD274",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "LAG3",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "CTLA4",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "HAVCR2",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 3,
+          "size": 26,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "PTGS2",
+              "n_drugs_sharing_it": 18
+            },
+            {
+              "gene_symbol": "PTGS1",
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "PPARG",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "ALOX5",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "TRPV1",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        },
+        {
+          "community_id": 19,
+          "size": 25,
+          "top_anchor_genes": [
+            {
+              "gene_symbol": "IGF1R",
+              "n_drugs_sharing_it": 15
+            },
+            {
+              "gene_symbol": "PTK2",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "INSR",
+              "n_drugs_sharing_it": 5
+            },
+            {
+              "gene_symbol": "PTK2B",
+              "n_drugs_sharing_it": 2
+            }
+          ]
+        }
       ],
       "louvain_stability_across_seeds": {
         "mean_ari": 0.9968860747222983,

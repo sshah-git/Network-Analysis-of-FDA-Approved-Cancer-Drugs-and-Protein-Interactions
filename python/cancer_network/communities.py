@@ -85,3 +85,69 @@ def detect_leiden(
     return g.community_leiden(
         objective_function=objective_function, weights="weight", resolution=resolution, n_iterations=2
     )
+
+
+def summarize_communities(
+    g: ig.Graph,
+    membership: list[int],
+    drug_gene_pairs: list[tuple[str, str]],
+    molecule_names: dict[str, str | None],
+) -> dict:
+    """Per-community size distribution and, for every non-singleton community,
+    which shared gene(s) actually explain its membership - the "anchor
+    gene(s)" a drug-count-weighted protein, not just "80 communities" with no
+    further detail. A gene only counts as an anchor for a community if >=2
+    drugs in that SAME community share it (a gene one drug in the community
+    happens to also hit, with no other member sharing it, doesn't explain why
+    the community formed).
+
+    This does not itself claim biological significance for any community -
+    it only answers "which protein(s) connect these specific drugs", which is
+    exactly the shared-target-overlap-only scope of Stage 2 (see this
+    module's docstring).
+    """
+    names = g.vs["name"]
+    genes_by_drug: dict[str, set[str]] = defaultdict(set)
+    for drug, gene in drug_gene_pairs:
+        genes_by_drug[drug].add(gene)
+
+    community_members: dict[int, list[str]] = defaultdict(list)
+    for idx, comm_id in enumerate(membership):
+        community_members[comm_id].append(names[idx])
+
+    sizes = {comm_id: len(members) for comm_id, members in community_members.items()}
+    size_distribution = {
+        "singleton_1": sum(1 for s in sizes.values() if s == 1),
+        "small_2_to_5": sum(1 for s in sizes.values() if 2 <= s <= 5),
+        "medium_6_to_20": sum(1 for s in sizes.values() if 6 <= s <= 20),
+        "large_over_20": sum(1 for s in sizes.values() if s > 20),
+    }
+
+    community_details = []
+    for comm_id, members in community_members.items():
+        if len(members) < 2:
+            continue  # singletons have no shared-target story by definition
+        gene_drug_counts: dict[str, int] = defaultdict(int)
+        for drug in members:
+            for gene in genes_by_drug[drug]:
+                gene_drug_counts[gene] += 1
+        anchor_genes = sorted(
+            ((gene, count) for gene, count in gene_drug_counts.items() if count >= 2),
+            key=lambda kv: (-kv[1], kv[0]),
+        )
+        community_details.append(
+            {
+                "community_id": comm_id,
+                "size": len(members),
+                "members": sorted(members),
+                "member_names": [molecule_names.get(m) for m in sorted(members)],
+                "anchor_genes": [{"gene_symbol": gene, "n_drugs_sharing_it": count} for gene, count in anchor_genes],
+            }
+        )
+    community_details.sort(key=lambda d: -d["size"])
+
+    return {
+        "n_communities": len(sizes),
+        "size_distribution": size_distribution,
+        "communities_size_2_or_more": community_details,
+    }

@@ -58,6 +58,7 @@ from cancer_network.communities import (
     detect_louvain,
     isolate_count,
     project_drug_drug_graph,
+    summarize_communities,
 )
 
 RESULTS_DIR = Path(__file__).parent / "results"
@@ -134,6 +135,34 @@ def analyze_population(
         ],
     )
 
+    # Community-size and shared-protein ("anchor gene") summary, computed on
+    # the Leiden seed=0 partition - Leiden is used here (rather than Louvain,
+    # or some combination) because it's the one with igraph's own
+    # well-connectedness guarantee, consistent with why it's cited as the
+    # more defensible default throughout rq2/README.md.
+    summary = summarize_communities(g, leiden_memberships[0], drug_gene_pairs, molecule_names)
+    summary_rows = []
+    for c in summary["communities_size_2_or_more"]:
+        summary_rows.append(
+            {
+                "community_id": c["community_id"],
+                "size": c["size"],
+                "top_anchor_gene": c["anchor_genes"][0]["gene_symbol"] if c["anchor_genes"] else None,
+                "top_anchor_gene_n_drugs": c["anchor_genes"][0]["n_drugs_sharing_it"] if c["anchor_genes"] else None,
+                "all_anchor_genes": "; ".join(f'{a["gene_symbol"]}:{a["n_drugs_sharing_it"]}' for a in c["anchor_genes"]),
+                "member_molecule_ids": "; ".join(c["members"]),
+                "member_molecule_names": "; ".join(n or "" for n in c["member_names"]),
+            }
+        )
+    _write_csv(
+        summary_rows,
+        RESULTS_DIR / f"stage2_community_summary_{variant_name}.csv",
+        [
+            "community_id", "size", "top_anchor_gene", "top_anchor_gene_n_drugs",
+            "all_anchor_genes", "member_molecule_ids", "member_molecule_names",
+        ],
+    )
+
     return {
         "n_drugs": g.vcount(),
         "n_projection_edges": g.ecount(),
@@ -142,6 +171,15 @@ def analyze_population(
         "leiden_n_communities_per_seed": [len(set(m)) for m in leiden_memberships],
         "louvain_modularity_per_seed": louvain_modularity,
         "leiden_modularity_per_seed": leiden_modularity,
+        "leiden_seed0_community_size_distribution": summary["size_distribution"],
+        "leiden_seed0_largest_communities": [
+            {
+                "community_id": c["community_id"],
+                "size": c["size"],
+                "top_anchor_genes": c["anchor_genes"][:5],
+            }
+            for c in summary["communities_size_2_or_more"][:10]
+        ],
         "louvain_stability_across_seeds": _pairwise_agreement(louvain_memberships),
         "leiden_stability_across_seeds": _pairwise_agreement(leiden_memberships),
         "louvain_vs_leiden_agreement_seed0": {
