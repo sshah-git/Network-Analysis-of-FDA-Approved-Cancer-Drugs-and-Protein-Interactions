@@ -21,3 +21,9 @@ python/**/__pycache__/
 
 # Large derived table duplicating the raw input; regenerate via cancer_network.prepare_interactions
 python/data/prepared/compound_target_with_gene_symbols.csv
+
+# Raw ChEMBL REST API response cache (~29MB) - fully regenerable via
+# `python -m rq2.build_population` (cancer_network/chembl.py), not worth
+# committing; the processed results (edge tables, mapping_audit.json) in
+# python/rq2/results/ are committed instead.
+python/data/chembl_raw/
