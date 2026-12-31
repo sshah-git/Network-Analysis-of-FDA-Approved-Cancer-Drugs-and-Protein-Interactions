@@ -295,6 +295,9 @@
     "oncology_only": 2189,
     "non_oncology_indication_has_higher_phase": 785
   },
+  "n_molecules_with_incomplete_indication_history": 0,
+  "incomplete_indication_history_examples": [],
+  "incomplete_indication_history_note": "Molecules whose full (non-oncology-filtered) drug_indication fetch either failed entirely or didn't even contain the oncology rows independently confirmed to exist for them - a sign the full fetch was incomplete. These get tier='indication_history_incomplete', never silently defaulted to 'oncology_only' (which would overstate confidence in the dominance signal).",
   "indication_dominance_note": "A molecule-level proxy signal (see classify_indication_dominance's docstring in build_population.py) for whether the molecule's cancer indication is its dominant recorded use, based on comparing max_phase_for_ind across oncology vs. non-oncology drug_indication rows. NOT a validated classifier of 'is this mechanism cancer-relevant' - ChEMBL does not link mechanism records to specific indications, so this is the closest available proxy, and it is imperfect (see the Pilocarpine counterexample in rq2/README.md, where oncology and non-oncology phases tie, but the recorded mechanism_comment makes clear the mechanism is for the non-oncology use). Preserved for every record, not used to drop anything - see molecule_indication_dominance.csv for the full per-molecule table and each edge table's indication_dominance_tier / mechanism_comment columns for the underlying evidence.",
   "population_split_note": "P1 (approved) = reached max_phase_for_ind==4 for >=1 oncology indication. P2 (investigational) = every other P0 molecule, including those with no determinable phase (flagged, not dropped). P1 and P2 partition P0 exactly and are analyzed separately throughout RQ2, never pooled - see rq2/README.md.",
   "approved": {
@@ -366,9 +369,9 @@
       "n_distinct_molecules": 1022,
       "n_distinct_gene_symbols": 487,
       "indication_dominance_tier_counts": {
+        "non_oncology_indication_has_higher_phase": 281,
         "oncology_only": 546,
-        "oncology_matches_or_exceeds_max_other_phase": 195,
-        "non_oncology_indication_has_higher_phase": 281
+        "oncology_matches_or_exceeds_max_other_phase": 195
       }
     },
     "multiprotein_sensitivity_table": {

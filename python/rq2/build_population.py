@@ -79,6 +79,22 @@ def build_molecule_populations(indication_rows: list[dict]) -> tuple[dict[str, l
     return rows_by_molecule, p1, p2
 
 
+def _indication_history_complete(oncology_rows: list[dict], full_rows: list[dict] | None) -> bool:
+    """True only if a molecule's full (non-oncology-filtered) drug_indication
+    fetch actually succeeded and contains every oncology indication row we
+    already know exists for it (from the oncology-specific fetch). If the
+    full fetch is missing entirely, or doesn't even contain rows we
+    independently confirmed exist, treat the full history as unreliable for
+    that molecule rather than silently computing a dominance tier from a
+    fetch that may have failed or been truncated.
+    """
+    if full_rows is None:
+        return False
+    oncology_ids = {r["drugind_id"] for r in oncology_rows}
+    full_ids = {r["drugind_id"] for r in full_rows}
+    return oncology_ids.issubset(full_ids)
+
+
 def classify_indication_dominance(oncology_rows: list[dict], all_rows: list[dict]) -> dict:
     """A molecule-level proxy signal for whether its cancer indication is the
     dominant recorded use of the compound, or one minor indication among
@@ -286,13 +302,38 @@ def main(force_refresh: bool = False) -> None:
     print(f"  {len(all_indication_rows)} total indication rows across {len(all_rows_by_molecule)} molecules")
 
     indication_dominance: dict[str, dict] = {}
+    n_incomplete_history = 0
+    incomplete_history_examples: list[str] = []
     for mol_id, oncology_rows in rows_by_molecule.items():
-        indication_dominance[mol_id] = classify_indication_dominance(
-            oncology_rows, all_rows_by_molecule.get(mol_id, oncology_rows)
-        )
+        full_rows = all_rows_by_molecule.get(mol_id)
+        if not _indication_history_complete(oncology_rows, full_rows):
+            # The full (non-oncology-filtered) drug_indication fetch is missing
+            # this molecule entirely, or doesn't even contain the oncology rows
+            # we already know exist for it from the oncology-specific fetch -
+            # a sign the full fetch failed or was incomplete for this molecule.
+            # Do NOT silently fall back to treating it as "oncology_only" (that
+            # would overstate confidence): tier it explicitly instead.
+            n_incomplete_history += 1
+            if len(incomplete_history_examples) < 10:
+                incomplete_history_examples.append(mol_id)
+            indication_dominance[mol_id] = {
+                "tier": "indication_history_incomplete",
+                "n_non_oncology_indications": None,
+                "oncology_max_phase": _max_phase(oncology_rows),
+                "non_oncology_max_phase": None,
+            }
+            continue
+        indication_dominance[mol_id] = classify_indication_dominance(oncology_rows, full_rows)
     dominance_tier_by_mol = {mol_id: info["tier"] for mol_id, info in indication_dominance.items()}
     dominance_tier_counts = Counter(info["tier"] for info in indication_dominance.values())
     print(f"  Indication-dominance tiers (P0): {dict(dominance_tier_counts)}")
+    if n_incomplete_history:
+        print(f"  WARNING: {n_incomplete_history} molecules had an incomplete full-indication-history fetch "
+              f"(examples: {incomplete_history_examples}) - tiered as indication_history_incomplete, not "
+              f"defaulted to oncology_only.")
+    assert set(indication_dominance.keys()) == set(rows_by_molecule.keys()), (
+        "every P0 molecule must have a dominance record (even if indication_history_incomplete)"
+    )
 
     provenance_rows = []
     heading_category_counts: Counter[str] = Counter()
@@ -334,6 +375,17 @@ def main(force_refresh: bool = False) -> None:
             }
         )
 
+    # Provenance integrity checks (per reviewer requirement): every P0
+    # molecule must have at least one indication-provenance row and exactly
+    # one dominance record. Fail loudly here rather than silently shipping
+    # an incomplete audit.
+    assert {r["molecule_chembl_id"] for r in provenance_rows} == set(rows_by_molecule.keys()), (
+        "every P0 molecule must have >=1 indication-provenance row"
+    )
+    assert {r["molecule_chembl_id"] for r in molecule_dominance_rows} == set(rows_by_molecule.keys()), (
+        "every P0 molecule must have exactly one dominance record"
+    )
+
     print("Fetching drug_mechanism rows for P1 (approved)...")
     p1_mechanisms = chembl.fetch_mechanisms_for_molecules(p1_ids, cache_name="mechanisms_approved.json", force_refresh=force_refresh)
     print(f"  {len(p1_mechanisms)} mechanism rows")
@@ -356,6 +408,21 @@ def main(force_refresh: bool = False) -> None:
     investigational = build_mechanism_derived_tables(
         p2_ids, molecule_names, target_classifications, p2_mechanisms, biogrid_nodes, dominance_tier_by_mol
     )
+
+    # Edge integrity checks (per reviewer requirement): every primary/
+    # sensitivity edge must map to a dominance record and carry a non-null
+    # tier - a missing mapping here would mean a drug entered an edge table
+    # without ever going through the dominance classification above.
+    for population_edges in (
+        approved["single_protein_edges"],
+        approved["multi_protein_edges"],
+        investigational["single_protein_edges"],
+        investigational["multi_protein_edges"],
+    ):
+        for edge in population_edges:
+            mol_id = edge["molecule_chembl_id"]
+            assert mol_id in dominance_tier_by_mol, f"edge for {mol_id} has no dominance record"
+            assert edge["indication_dominance_tier"] is not None, f"edge for {mol_id} has a null dominance tier"
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -440,6 +507,15 @@ def main(force_refresh: bool = False) -> None:
             "per-indication-row detail."
         ),
         "indication_dominance_tier_counts_P0": dict(dominance_tier_counts),
+        "n_molecules_with_incomplete_indication_history": n_incomplete_history,
+        "incomplete_indication_history_examples": incomplete_history_examples,
+        "incomplete_indication_history_note": (
+            "Molecules whose full (non-oncology-filtered) drug_indication fetch either failed "
+            "entirely or didn't even contain the oncology rows independently confirmed to exist "
+            "for them - a sign the full fetch was incomplete. These get tier="
+            "'indication_history_incomplete', never silently defaulted to 'oncology_only' "
+            "(which would overstate confidence in the dominance signal)."
+        ),
         "indication_dominance_note": (
             "A molecule-level proxy signal (see classify_indication_dominance's docstring in "
             "build_population.py) for whether the molecule's cancer indication is its dominant "

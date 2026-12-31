@@ -1,0 +1,87 @@
+"""Shared-target drug-drug projection and community detection utilities for
+RQ2 Stage 2 ("Approach A" in the approved RQ2 plan).
+
+Scope: this module only builds the drug-drug projection and runs community
+detection on it. It makes NO claim about what a shared community means
+biologically - see rq2/README.md's Stage 2 section for why community
+co-membership here is evidence of shared-target similarity only, not of
+proximity, shared mechanism, synergy, or clinical equivalence (that
+distinction is Approach B / Stage 3's job, not this module's).
+"""
+from __future__ import annotations
+
+import random
+from collections import defaultdict
+
+import igraph as ig
+
+# python-igraph's community_leiden (and community_multilevel's tie-breaking)
+# draw from Python's own `random` module once this is set, so a `random.seed`
+# call before each run makes results reproducible - confirmed directly: without
+# this, repeated community_leiden calls on an identical graph give different
+# partitions every time.
+ig.set_random_number_generator(random)
+
+
+def build_drug_gene_pairs(edge_rows: list[dict]) -> list[tuple[str, str]]:
+    """Deduplicated (molecule_chembl_id, gene_symbol) pairs from one or more
+    edge-table row lists (e.g. single-protein + multi-protein combined for a
+    sensitivity variant)."""
+    return sorted({(r["molecule_chembl_id"], r["gene_symbol"]) for r in edge_rows})
+
+
+def project_drug_drug_graph(drug_gene_pairs: list[tuple[str, str]]) -> ig.Graph:
+    """Weighted drug-drug graph: edge weight = number of shared gene targets.
+
+    Built via an inverted gene->drugs index (only drugs sharing >=1 gene are
+    ever compared), not a blind O(n^2) pairwise scan.
+
+    Drugs that share no target with any other drug in this population are
+    kept as zero-degree vertices, not dropped - igraph's community-detection
+    functions treat them as singleton communities automatically, and the
+    isolate count is exactly the kind of thing refinement #5 (preserve
+    negative/sensitivity findings) says to report rather than quietly drop.
+    """
+    genes_by_drug: dict[str, set[str]] = defaultdict(set)
+    drugs_by_gene: dict[str, set[str]] = defaultdict(set)
+    for drug, gene in drug_gene_pairs:
+        genes_by_drug[drug].add(gene)
+        drugs_by_gene[gene].add(drug)
+
+    drugs = sorted(genes_by_drug)
+    index = {d: i for i, d in enumerate(drugs)}
+
+    shared_counts: dict[tuple[str, str], int] = defaultdict(int)
+    for gene_drugs in drugs_by_gene.values():
+        ordered = sorted(gene_drugs)
+        for i, drug_a in enumerate(ordered):
+            for drug_b in ordered[i + 1 :]:
+                shared_counts[(drug_a, drug_b)] += 1
+
+    edges = [(index[a], index[b]) for a, b in shared_counts]
+    weights = list(shared_counts.values())
+
+    g = ig.Graph(n=len(drugs), edges=edges)
+    g.vs["name"] = drugs
+    g.es["weight"] = weights
+    return g
+
+
+def isolate_count(g: ig.Graph) -> int:
+    """Number of vertices with degree 0 (drugs sharing no target with any
+    other drug in this population's projection)."""
+    return sum(1 for d in g.degree() if d == 0)
+
+
+def detect_louvain(g: ig.Graph, seed: int) -> ig.VertexClustering:
+    random.seed(seed)
+    return g.community_multilevel(weights="weight")
+
+
+def detect_leiden(
+    g: ig.Graph, seed: int, objective_function: str = "modularity", resolution: float = 1.0
+) -> ig.VertexClustering:
+    random.seed(seed)
+    return g.community_leiden(
+        objective_function=objective_function, weights="weight", resolution=resolution, n_iterations=2
+    )

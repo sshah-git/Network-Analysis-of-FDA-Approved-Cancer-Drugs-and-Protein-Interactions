@@ -1,0 +1,270 @@
+{
+  "caveat": "Community co-membership in these results reflects shared-target overlap ONLY. It is NOT evidence of shared mechanism of action, clinical synergy, therapeutic equivalence, or clinical efficacy - two drugs can co-occur in a community by sharing one minor target among several, while two drugs with zero shared targets whose proteins sit adjacent in the PPI network (Approach B / Stage 3, not run here) are not distinguished from truly unrelated drugs by this analysis at all. P1 (approved)/phase-4 status is also NOT treated as proof that a molecule's recorded mechanism explains its cancer indication - every row below carries its indication_dominance_tier so this is visible, not assumed away (see rq2/README.md's Pilocarpine discussion).",
+  "excluded_dominance_tier_for_sensitivity_variant": "non_oncology_indication_has_higher_phase",
+  "n_investigational_molecules_with_tier_in_all_of_P2": 785,
+  "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": 281,
+  "seeds_used": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "variants": {
+    "approved_primary": {
+      "n_drugs": 280,
+      "n_projection_edges": 867,
+      "n_isolates": 42,
+      "louvain_n_communities_per_seed": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "leiden_n_communities_per_seed": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "louvain_modularity_per_seed": [
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463
+      ],
+      "leiden_modularity_per_seed": [
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463,
+        0.8409179809907463
+      ],
+      "louvain_stability_across_seeds": {
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
+        "n_pairs": 10
+      },
+      "leiden_stability_across_seeds": {
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
+        "n_pairs": 10
+      },
+      "louvain_vs_leiden_agreement_seed0": {
+        "ari": 1.0,
+        "nmi": 1.0
+      }
+    },
+    "approved_sensitivity_multiprotein": {
+      "n_drugs": 368,
+      "n_projection_edges": 1359,
+      "n_isolates": 42,
+      "louvain_n_communities_per_seed": [
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "leiden_n_communities_per_seed": [
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "louvain_modularity_per_seed": [
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973
+      ],
+      "leiden_modularity_per_seed": [
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973,
+        0.7709116577472973
+      ],
+      "louvain_stability_across_seeds": {
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
+        "n_pairs": 10
+      },
+      "leiden_stability_across_seeds": {
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
+        "n_pairs": 10
+      },
+      "louvain_vs_leiden_agreement_seed0": {
+        "ari": 1.0,
+        "nmi": 1.0
+      }
+    },
+    "investigational_primary_full": {
+      "n_drugs": 1022,
+      "n_projection_edges": 4962,
+      "n_isolates": 177,
+      "louvain_n_communities_per_seed": [
+        314,
+        314,
+        313,
+        313,
+        314
+      ],
+      "leiden_n_communities_per_seed": [
+        314,
+        313,
+        314,
+        314,
+        314
+      ],
+      "louvain_modularity_per_seed": [
+        0.7850860332099913,
+        0.7865820956441832,
+        0.7860246935144332,
+        0.7863642677332504,
+        0.7865820956441832
+      ],
+      "leiden_modularity_per_seed": [
+        0.7865820956441832,
+        0.7863642677332504,
+        0.7865820956441832,
+        0.7865820956441832,
+        0.7865820956441832
+      ],
+      "louvain_stability_across_seeds": {
+        "mean_ari": 0.9587635458236589,
+        "min_ari": 0.9092291522562219,
+        "mean_nmi": 0.9956779023883403,
+        "min_nmi": 0.9901805961755521,
+        "n_pairs": 10
+      },
+      "leiden_stability_across_seeds": {
+        "mean_ari": 0.9844933848614026,
+        "min_ari": 0.9612334621535069,
+        "mean_nmi": 0.998772394997588,
+        "min_nmi": 0.99693098749397,
+        "n_pairs": 10
+      },
+      "louvain_vs_leiden_agreement_seed0": {
+        "ari": 0.9453835497280877,
+        "nmi": 0.9932701328406691
+      }
+    },
+    "investigational_sensitivity_excl_dominant_other": {
+      "n_drugs": 741,
+      "n_projection_edges": 4256,
+      "n_isolates": 130,
+      "louvain_n_communities_per_seed": [
+        215,
+        214,
+        214,
+        214,
+        215
+      ],
+      "leiden_n_communities_per_seed": [
+        215,
+        215,
+        215,
+        215,
+        215
+      ],
+      "louvain_modularity_per_seed": [
+        0.7303486297575668,
+        0.7291516497684999,
+        0.72921740989269,
+        0.7272614332901786,
+        0.7303486297575668
+      ],
+      "leiden_modularity_per_seed": [
+        0.7301780132026647,
+        0.7301316759960419,
+        0.7303486297575668,
+        0.7302498074102728,
+        0.7303486297575668
+      ],
+      "louvain_stability_across_seeds": {
+        "mean_ari": 0.8575549151965449,
+        "min_ari": 0.7524883726767642,
+        "mean_nmi": 0.9817045445745848,
+        "min_nmi": 0.9663893252737695,
+        "n_pairs": 10
+      },
+      "leiden_stability_across_seeds": {
+        "mean_ari": 0.9198359544057437,
+        "min_ari": 0.8237033419858596,
+        "mean_nmi": 0.9904067717080893,
+        "min_nmi": 0.9809031628026261,
+        "n_pairs": 10
+      },
+      "louvain_vs_leiden_agreement_seed0": {
+        "ari": 0.9519097744789519,
+        "nmi": 0.9932996000070516
+      }
+    },
+    "investigational_sensitivity_multiprotein": {
+      "n_drugs": 1268,
+      "n_projection_edges": 9370,
+      "n_isolates": 155,
+      "louvain_n_communities_per_seed": [
+        304,
+        304,
+        304,
+        304,
+        304
+      ],
+      "leiden_n_communities_per_seed": [
+        304,
+        304,
+        304,
+        304,
+        304
+      ],
+      "louvain_modularity_per_seed": [
+        0.5322669052548509,
+        0.5322669052548509,
+        0.5322408655018687,
+        0.5322408655018687,
+        0.5322669052548509
+      ],
+      "leiden_modularity_per_seed": [
+        0.5322669052548509,
+        0.5322669052548509,
+        0.5322669052548509,
+        0.5322408655018687,
+        0.5322669052548509
+      ],
+      "louvain_stability_across_seeds": {
+        "mean_ari": 0.9968860747222983,
+        "min_ari": 0.9948101245371639,
+        "mean_nmi": 0.9994166018495949,
+        "min_nmi": 0.9990276697493249,
+        "n_pairs": 10
+      },
+      "leiden_stability_across_seeds": {
+        "mean_ari": 0.9979240498148656,
+        "min_ari": 0.9948101245371639,
+        "mean_nmi": 0.9996110678997301,
+        "min_nmi": 0.9990276697493251,
+        "n_pairs": 10
+      },
+      "louvain_vs_leiden_agreement_seed0": {
+        "ari": 1.0,
+        "nmi": 1.0
+      }
+    }
+  }
+}

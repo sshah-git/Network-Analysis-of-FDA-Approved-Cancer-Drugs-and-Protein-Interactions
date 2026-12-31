@@ -6,7 +6,7 @@
 
 R version: [`../../RQ2/`](../../RQ2/). This is **not** a port of that R analysis — see "Why this isn't a port" below for a from-scratch reconstruction of why its results aren't usable as a starting point, matching the discipline RQ1 applied to the original drug-sensitivity framing.
 
-Status: **Stage 1 complete (revised), pending review.** Network-proximity analysis and community detection (Stages 2+) have not started — see "Planned next stages" below.
+Status: **Stage 1 (revised) and Stage 2 complete, pending review.** Network-proximity analysis (Stage 3, Approach B) has not started — see "Planned next stages" below.
 
 ## Why this isn't a port
 
@@ -161,6 +161,51 @@ P0 totaled 3,941 distinct molecules / 22,888 indication rows / 255 distinct `mes
 - **124 single-human-protein approved targets ≠ "the" target set of approved cancer drugs.** It's the count after the mechanism-resolvability and BioGRID-mapping funnel specifically — real approved cancer drugs exist whose mechanism isn't captured at all (chemotherapies without a discrete protein target, combination products, antibody-drug conjugates needing special handling) or whose target is multi-protein (kept in the separate sensitivity table, not this count).
 - **ChEMBL's `target_type` classification is ChEMBL's own curation**, not independently re-derived — a `SINGLE PROTEIN` target's status rests on ChEMBL's own target-dictionary curation decisions.
 
-## Planned next stages (pending review of Stage 1)
+## Stage 2 — shared-target drug-drug projection and community detection (Approach A)
 
-Per the approved RQ2 plan: Stage 2 (shared-target projection, Approach A baseline) and Stage 3 (network-proximity metrics + degree-preserving null model, Approach B) have not started. Community detection, cancer-gene-background underserved-region scanning, pathway enrichment, and DGIdb provenance-aware cross-validation all remain as previously planned and are not implemented yet.
+Run: `.venv/bin/python -m rq2.stage2_shared_target` (reads Stage 1's edge/dominance CSVs; no network access). Writes `results/stage2_communities_<variant>.csv` and `results/stage2_audit.json`.
+
+**What this measures and what it doesn't.** A drug-drug graph is built where an edge weight is the number of gene targets two drugs share directly. Louvain (`igraph.community_multilevel`) and Leiden (`igraph.community_leiden`, modularity objective) are run on it, each across 5 fixed seeds (`cancer_network.communities`, which seeds `igraph`'s RNG through Python's own `random` module — confirmed directly that without this, repeated calls on an identical graph give different partitions every time). **Community co-membership here is evidence of shared-target overlap only** — not of shared mechanism of action, clinical synergy, therapeutic equivalence, or clinical efficacy. It also says nothing about Approach B's question (whether *different* targets sit close together in the PPI network) — that's Stage 3, not run here. P1 (ChEMBL-recorded regulator-approved) status is likewise not treated as proof that a molecule's recorded mechanism explains its cancer indication — every row in every output CSV carries `indication_dominance_tier` and the molecule's name so this stays visible (see the Pilocarpine discussion in "Stage 1 revision" above — the point generalizes to Stage 2, not just to how edges were built).
+
+### Five population variants, analyzed separately
+
+Per the agreed refinements (approved/investigational never pooled; multi-protein and dominance-tier sensitivity analyses preserved, not silently dropped):
+
+| Variant | Population | Drugs | Projection edges | Isolates |
+|---|---|---|---|---|
+| `approved_primary` | P1b (single-protein, approved) | 280 | 867 | 42 |
+| `approved_sensitivity_multiprotein` | P1b + P1b-multi | 368 | 1,359 | 42 |
+| `investigational_primary_full` | P2b (single-protein), **all** of P2 regardless of dominance tier | 1,022 | 4,962 | 177 |
+| `investigational_sensitivity_excl_dominant_other` | P2b, excluding the 281 molecules whose `indication_dominance_tier == non_oncology_indication_has_higher_phase` | 741 | 4,256 | 130 |
+| `investigational_sensitivity_multiprotein` | P2b + P2b-multi, all of P2 | 1,268 | 9,370 | 155 |
+
+`investigational_primary_full` is the primary RQ2b analysis; `investigational_sensitivity_excl_dominant_other` is a sensitivity check run **alongside** it, not a silent replacement — per the explicit instruction not to remove molecules with a less-confident dominance tier without reporting it. Of the 785 P2 molecules with that tier across all of P2, only 281 are actually in the P2b edge population being filtered here (the rest never had a resolvable single-protein mechanism in the first place, so they were never in this analysis to begin with).
+
+Isolates (drugs sharing no target with any other drug in the population) are kept as singleton-community vertices, not dropped: 15% of approved, 17–18% of investigational.
+
+### Community-detection results
+
+| Variant | Communities (Louvain/Leiden) | Modularity | Louvain self-stability (mean ARI / NMI, 5 seeds) | Leiden self-stability (mean ARI / NMI) | Louvain-vs-Leiden agreement (ARI / NMI) |
+|---|---|---|---|---|---|
+| `approved_primary` | 80 / 80 | 0.841 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| `approved_sensitivity_multiprotein` | 86 / 86 | 0.771 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| `investigational_primary_full` | ~314 / ~314 | 0.786 | 0.959 / 0.996 | **0.984 / 0.999** | 0.945 / 0.993 |
+| `investigational_sensitivity_excl_dominant_other` | ~214 / 215 | 0.730 | 0.858 / 0.982 | **0.920 / 0.990** | 0.952 / 0.993 |
+| `investigational_sensitivity_multiprotein` | 304 / 304 | 0.532 | 0.997 / 0.999 | 0.998 / 1.000 | 1.000 / 1.000 |
+
+**The approved populations' community structure is essentially deterministic** (ARI = NMI = 1.000 everywhere): with only 138–271 genes shared across 280–368 drugs, the projection is sparse enough that most components are small, unambiguous cliques (e.g., the five EGFR inhibitors always land in the same community, regardless of seed or algorithm). This is a real result, not a failure of the method — it says the approved shared-target structure is simple, not that the analysis is broken.
+
+**The investigational populations show the literature-predicted Louvain-vs-Leiden gap directly**: in both `investigational_primary_full` and the exclusion-sensitivity variant, **Leiden is consistently more self-stable across random seeds than Louvain** (0.984 vs. 0.959 mean ARI; 0.920 vs. 0.858 in the stricter sensitivity variant) — consistent with Traag, Waltman & van Eck (2019)'s finding that Louvain can produce badly-connected communities whose membership is sensitive to tie-breaking, while Leiden's connectivity guarantee makes it more reproducible. This is the first place in RQ2 where that literature motivation shows up as an empirical difference in this project's own data, not just a citation.
+
+**Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.959 → 0.858; Leiden 0.984 → 0.920) and modularity drops (0.786 → 0.730). This is reported as a sensitivity finding, not explained away — removing ~27% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
+
+### Known limitations (Stage 2)
+
+- **Seeds 0–4 are a convenience sample of five, not an exhaustive stability characterization.** The self-stability numbers above should be read as "stable to at least this degree across these five seeds," not as a proven asymptotic property.
+- **Modularity is reported per run, not compared against a null model.** Whether 0.53–0.84 modularity is more structure than a random graph with the same degree sequence would show is exactly Stage 3's degree-preserving null-model question, not answered here.
+- **The multi-protein sensitivity variants merge single- and multi-protein edges into one graph for projection purposes only** — a multi-protein mechanism still contributes one edge per resolvable component gene (as in Stage 1), which can connect drugs through a shared protein-family target that isn't a literal single shared protein. This is exactly why it's a separate sensitivity variant and not folded into the primary result.
+- **This analysis cannot and does not distinguish "two drugs are in the same community because they share a biologically central target" from "two drugs are in the same community because they share an incidental, non-dominant target"** — `indication_dominance_tier` is carried on every row precisely so this question stays open for a reader to pursue, not resolved by Stage 2 itself.
+
+## Planned next stages (pending review of Stage 2)
+
+Stage 3 (network-proximity metrics + degree-preserving null model, Approach B) has not started — this is where "is 0.53–0.84 modularity more than chance" and "do target-disjoint drug pairs sit closer in the PPI network than expected" get addressed. Cancer-gene-background underserved-region scanning, pathway enrichment, and DGIdb provenance-aware cross-validation all remain as previously planned and are not implemented yet.
