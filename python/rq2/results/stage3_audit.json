@@ -1,22 +1,30 @@
 {
-  "caveat": "This stage tests two things Stage 2 explicitly left open: (1) whether Stage 2's modularity is more than a degree-preserving random graph would show, and (2) whether target-disjoint drug pairs (invisible to Stage 2's shared-target projection) sit closer together in the real PPI network than a degree-preserving random network would predict. The null model rewires NETWORK topology (keeping every real drug's real target genes fixed), not gene identity - see the module docstring for why, and for what this choice does and doesn't test. All p-values here are normal-approximation z-score p-values (mean/SD estimated from a finite number of null draws), not exact permutation p-values - documented, not hidden.",
+  "caveat": "This stage tests two things Stage 2 explicitly left open: (1) whether Stage 2's modularity is more than a degree-preserving random graph would show, and (2) whether target-disjoint drug pairs sit closer together in the real PPI network than a degree-preserving random network would predict. For (2), significance is now assessed via a degree-stratified empirical bootstrap (see module docstring), not a normal approximation - a direct investigation showed the normal approximation's p-values were wrong by roughly 10 orders of magnitude in the tail for small-target-set drug pairs, because the true null distance distribution is a near-degenerate few-point discrete distribution, not anything resembling normal. The old normal-approximation z-score/p-value is still reported per pair, labeled exploratory_normal_approx, but is not used for the significant-pair/FDR count.",
   "n_modularity_null_draws": 1000,
-  "n_proximity_null_draws": 50,
+  "n_ppi_null_draws": 300,
+  "n_bootstrap_samples_singleton_pairs": 200000,
+  "n_bootstrap_samples_multi_gene_pairs": 20000,
+  "shared_gene_universe_size": 965,
+  "null_reference_build": {
+    "n_draws": 300,
+    "n_draws_with_any_disconnected_gene_pair": 0,
+    "n_gene_pairs_in_union_universe": 465130
+  },
   "variants": {
     "approved_primary": {
       "modularity_significance": {
         "observed_leiden_modularity": 0.8332061056834228,
         "observed_louvain_modularity": 0.8332061056834228,
         "null_leiden": {
-          "mean": 0.38201118074514456,
-          "sd": 0.006359081608768307,
-          "z": 70.9528439320769,
+          "mean": 0.3818239174507621,
+          "sd": 0.006370020156847132,
+          "z": 70.8604018697602,
           "p_value_normal_approx": 0.0
         },
         "null_louvain": {
-          "mean": 0.3728055469182405,
-          "sd": 0.006482088290648995,
-          "z": 71.0265794172153,
+          "mean": 0.37268631569455407,
+          "sd": 0.006477660673798731,
+          "z": 71.09353409813662,
           "p_value_normal_approx": 0.0
         },
         "n_draws": 1000
@@ -28,12 +36,22 @@
         "n_target_genes_dropped_not_in_ppi": 0,
         "n_drugs_excluded_no_ppi_mapped_targets": 0,
         "n_disconnected_gene_pairs_in_real_ppi": 0,
-        "n_draws": 50,
-        "n_target_disjoint_pairs_tested": 30543,
-        "n_significant_q_lt_0.05": 10,
-        "n_significant_q_lt_0.10": 17,
-        "mean_z_score": 0.07547856943484106,
-        "median_z_score": 0.20207259421635126
+        "n_ppi_null_draws": 300,
+        "n_bootstrap_samples_singleton_pairs": 200000,
+        "n_bootstrap_samples_multi_gene_pairs": 20000,
+        "bootstrap_p_value_resolution_floor_singleton_pairs": 4.9999750001249995e-06,
+        "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
+        "n_target_disjoint_pairs_tested": 33458,
+        "n_target_disjoint_pairs_bootstrap_testable": 33458,
+        "n_pairs_at_bootstrap_resolution_floor": 1,
+        "n_significant_q_lt_0.05": 0,
+        "n_significant_q_lt_0.10": 0,
+        "median_bootstrap_p_value": 0.9938851655674226,
+        "exploratory_normal_approx": {
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "mean_z_score": 0.11691713109909371,
+          "median_z_score": 0.14405108854865645
+        }
       }
     },
     "approved_sensitivity_multiprotein": {
@@ -41,16 +59,16 @@
         "observed_leiden_modularity": 0.7109217207991978,
         "observed_louvain_modularity": 0.7109217207991978,
         "null_leiden": {
-          "mean": 0.6023327138171715,
-          "sd": 0.010878532529991367,
-          "z": 9.981953602901301,
-          "p_value_normal_approx": 9.141550274508134e-24
+          "mean": 0.6020379817882893,
+          "sd": 0.010147002409516279,
+          "z": 10.730631039250849,
+          "p_value_normal_approx": 3.6547646898030784e-27
         },
         "null_louvain": {
-          "mean": 0.5991848968807684,
-          "sd": 0.011112224934076303,
-          "z": 10.055306167874786,
-          "p_value_normal_approx": 4.352521146345223e-24
+          "mean": 0.5988689682172111,
+          "sd": 0.010366527031172326,
+          "z": 10.809092789228457,
+          "p_value_normal_approx": 1.5586883805919863e-27
         },
         "n_draws": 1000
       },
@@ -61,12 +79,22 @@
         "n_target_genes_dropped_not_in_ppi": 9,
         "n_drugs_excluded_no_ppi_mapped_targets": 1,
         "n_disconnected_gene_pairs_in_real_ppi": 0,
-        "n_draws": 50,
-        "n_target_disjoint_pairs_tested": 53598,
-        "n_significant_q_lt_0.05": 281,
-        "n_significant_q_lt_0.10": 353,
-        "mean_z_score": 0.10259752565736895,
-        "median_z_score": 0.19211993435758487
+        "n_ppi_null_draws": 300,
+        "n_bootstrap_samples_singleton_pairs": 200000,
+        "n_bootstrap_samples_multi_gene_pairs": 20000,
+        "bootstrap_p_value_resolution_floor_singleton_pairs": 4.9999750001249995e-06,
+        "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
+        "n_target_disjoint_pairs_tested": 56457,
+        "n_target_disjoint_pairs_bootstrap_testable": 56457,
+        "n_pairs_at_bootstrap_resolution_floor": 1690,
+        "n_significant_q_lt_0.05": 1739,
+        "n_significant_q_lt_0.10": 1870,
+        "median_bootstrap_p_value": 0.8984550772461377,
+        "exploratory_normal_approx": {
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "mean_z_score": 0.12063908939833216,
+          "median_z_score": 0.15430861619816205
+        }
       }
     },
     "investigational_primary_full": {
@@ -74,15 +102,15 @@
         "observed_leiden_modularity": 0.7962294765106646,
         "observed_louvain_modularity": 0.7958249806917145,
         "null_leiden": {
-          "mean": 0.2681970547207361,
-          "sd": 0.002640042356777442,
-          "z": 200.00907198870448,
+          "mean": 0.2682267467752297,
+          "sd": 0.0025990513687314592,
+          "z": 203.15209467873717,
           "p_value_normal_approx": 0.0
         },
         "null_louvain": {
-          "mean": 0.2594552875798544,
-          "sd": 0.002503653250833942,
-          "z": 214.23481583689778,
+          "mean": 0.2593062996742693,
+          "sd": 0.0025239280076060845,
+          "z": 212.57289407645453,
           "p_value_normal_approx": 0.0
         },
         "n_draws": 1000
@@ -94,12 +122,22 @@
         "n_target_genes_dropped_not_in_ppi": 0,
         "n_drugs_excluded_no_ppi_mapped_targets": 0,
         "n_disconnected_gene_pairs_in_real_ppi": 0,
-        "n_draws": 50,
-        "n_target_disjoint_pairs_tested": 450631,
-        "n_significant_q_lt_0.05": 185,
-        "n_significant_q_lt_0.10": 400,
-        "mean_z_score": 0.06306181289802978,
-        "median_z_score": 0.14142135623730942
+        "n_ppi_null_draws": 300,
+        "n_bootstrap_samples_singleton_pairs": 200000,
+        "n_bootstrap_samples_multi_gene_pairs": 20000,
+        "bootstrap_p_value_resolution_floor_singleton_pairs": 4.9999750001249995e-06,
+        "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
+        "n_target_disjoint_pairs_tested": 493915,
+        "n_target_disjoint_pairs_bootstrap_testable": 493915,
+        "n_pairs_at_bootstrap_resolution_floor": 64,
+        "n_significant_q_lt_0.05": 0,
+        "n_significant_q_lt_0.10": 0,
+        "median_bootstrap_p_value": 0.9816009199540023,
+        "exploratory_normal_approx": {
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "mean_z_score": Infinity,
+          "median_z_score": 0.1160537309545374
+        }
       }
     },
     "investigational_sensitivity_excl_dominant_other": {
@@ -107,15 +145,15 @@
         "observed_leiden_modularity": 0.743448508043302,
         "observed_louvain_modularity": 0.7396657591055996,
         "null_leiden": {
-          "mean": 0.23905306997559336,
-          "sd": 0.00284204447663327,
-          "z": 177.47626478570217,
+          "mean": 0.23903226267857078,
+          "sd": 0.002855133878895748,
+          "z": 176.66990997977976,
           "p_value_normal_approx": 0.0
         },
         "null_louvain": {
-          "mean": 0.23047386469781161,
-          "sd": 0.002796690225440464,
-          "z": 182.06946546165761,
+          "mean": 0.23034424016339458,
+          "sd": 0.002799184492874747,
+          "z": 181.9535369100072,
           "p_value_normal_approx": 0.0
         },
         "n_draws": 1000
@@ -127,12 +165,22 @@
         "n_target_genes_dropped_not_in_ppi": 0,
         "n_drugs_excluded_no_ppi_mapped_targets": 0,
         "n_disconnected_gene_pairs_in_real_ppi": 0,
-        "n_draws": 50,
-        "n_target_disjoint_pairs_tested": 236748,
-        "n_significant_q_lt_0.05": 75,
-        "n_significant_q_lt_0.10": 141,
-        "mean_z_score": 0.01853455132121319,
-        "median_z_score": 0.14142135623730942
+        "n_ppi_null_draws": 300,
+        "n_bootstrap_samples_singleton_pairs": 200000,
+        "n_bootstrap_samples_multi_gene_pairs": 20000,
+        "bootstrap_p_value_resolution_floor_singleton_pairs": 4.9999750001249995e-06,
+        "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
+        "n_target_disjoint_pairs_tested": 259241,
+        "n_target_disjoint_pairs_bootstrap_testable": 259241,
+        "n_pairs_at_bootstrap_resolution_floor": 24,
+        "n_significant_q_lt_0.05": 0,
+        "n_significant_q_lt_0.10": 0,
+        "median_bootstrap_p_value": 0.9815009249537523,
+        "exploratory_normal_approx": {
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "mean_z_score": Infinity,
+          "median_z_score": 0.1160537309545374
+        }
       }
     },
     "investigational_sensitivity_multiprotein": {
@@ -140,15 +188,15 @@
         "observed_leiden_modularity": 0.5487066620912057,
         "observed_louvain_modularity": 0.5487066620912057,
         "null_leiden": {
-          "mean": 0.3664447170318847,
-          "sd": 0.0039454190392093445,
-          "z": 46.195839592198546,
+          "mean": 0.36630827492307266,
+          "sd": 0.0038304260868118893,
+          "z": 47.61830225523172,
           "p_value_normal_approx": 0.0
         },
         "null_louvain": {
-          "mean": 0.3577914026189736,
-          "sd": 0.003999696572228242,
-          "z": 47.73243570470964,
+          "mean": 0.35770562950493817,
+          "sd": 0.004002310900052268,
+          "z": 47.72268755627483,
           "p_value_normal_approx": 0.0
         },
         "n_draws": 1000
@@ -160,12 +208,22 @@
         "n_target_genes_dropped_not_in_ppi": 30,
         "n_drugs_excluded_no_ppi_mapped_targets": 15,
         "n_disconnected_gene_pairs_in_real_ppi": 0,
-        "n_draws": 50,
-        "n_target_disjoint_pairs_tested": 691603,
-        "n_significant_q_lt_0.05": 772,
-        "n_significant_q_lt_0.10": 1073,
-        "mean_z_score": 0.07844854278890058,
-        "median_z_score": 0.14142135623730942
+        "n_ppi_null_draws": 300,
+        "n_bootstrap_samples_singleton_pairs": 200000,
+        "n_bootstrap_samples_multi_gene_pairs": 20000,
+        "bootstrap_p_value_resolution_floor_singleton_pairs": 4.9999750001249995e-06,
+        "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
+        "n_target_disjoint_pairs_tested": 728959,
+        "n_target_disjoint_pairs_bootstrap_testable": 728959,
+        "n_pairs_at_bootstrap_resolution_floor": 8635,
+        "n_significant_q_lt_0.05": 9278,
+        "n_significant_q_lt_0.10": 10020,
+        "median_bootstrap_p_value": 0.9151042447877606,
+        "exploratory_normal_approx": {
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "mean_z_score": Infinity,
+          "median_z_score": 0.129971748342598
+        }
       }
     }
   }
