@@ -6,7 +6,7 @@
 
 R version: [`../../RQ2/`](../../RQ2/). This is **not** a port of that R analysis — see "Why this isn't a port" below for a from-scratch reconstruction of why its results aren't usable as a starting point, matching the discipline RQ1 applied to the original drug-sensitivity framing.
 
-Status: **Stage 1 (revised) and Stage 2 complete, pending review.** Network-proximity analysis (Stage 3, Approach B) has not started — see "Planned next stages" below.
+Status: **Stage 1 (revised), Stage 2, and Stage 3 complete, pending review.** See "Planned next stages" below for what's left.
 
 ## Why this isn't a port
 
@@ -248,12 +248,56 @@ These are exactly the kind of recognizable pharmacological families a reader wou
 ### Known limitations (Stage 2)
 
 - **Seeds 0–4 are a convenience sample of five, not an exhaustive stability characterization.** The self-stability numbers above should be read as "stable to at least this degree across these five seeds," not as a proven asymptotic property.
-- **Modularity is reported per run, not compared against a null model.** Whether 0.53–0.84 modularity is more structure than a random graph with the same degree sequence would show is exactly Stage 3's degree-preserving null-model question, not answered here.
+- **Modularity is reported per run here, without a null-model comparison in this section specifically.** Whether 0.53–0.84 modularity is more structure than a random graph with the same degree sequence would show is answered in the "Stage 3" section below, not here.
 - **The multi-protein sensitivity variants merge single- and multi-protein edges into one graph for projection purposes only** — a multi-protein mechanism still contributes one edge per resolvable component gene (as in Stage 1), which can connect drugs through a shared protein-family target that isn't a literal single shared protein. This is exactly why it's a separate sensitivity variant and not folded into the primary result.
 - **This analysis cannot and does not distinguish "two drugs are in the same community because they share a biologically central target" from "two drugs are in the same community because they share an incidental, non-dominant target"** — `indication_dominance_tier` is carried on every row precisely so this question stays open for a reader to pursue, not resolved by Stage 2 itself.
 - **Excluding the 281 `non_oncology_indication_has_higher_phase` molecules does NOT produce a cancer-specific population**, and this must stay explicit in any eventual manuscript, not just in this README. `indication_dominance_tier` only flags molecules whose *overall clinical development* looks more advanced for a non-oncology use — it says nothing about whether the other three-quarters of the investigational population (`oncology_only`, 546 molecules, and `oncology_matches_or_exceeds_max_other_phase`, 195) have a resolved mechanism that is actually responsible for their cancer effect. Pilocarpine (Stage 1 revision, §1) is itself in the non-excluded `oncology_matches_or_exceeds_max_other_phase` tier, and its mechanism is for dry mouth/miosis, not an antitumor effect — the sensitivity variant reduces, but does not eliminate, this risk.
 - **Parent-compound collapsing only corrects for ChEMBL's own recorded salt/form hierarchy** — it does not and cannot catch active compounds that ChEMBL registered as entirely separate molecules without a shared parent link (e.g. a prodrug vs. its active metabolite, if ChEMBL doesn't record that relationship), so some residual over-counting of distinct "drugs" may remain.
 
-## Planned next stages (pending review of Stage 2)
+## Stage 3 — network-proximity metrics and degree-preserving null models (Approach B)
 
-Stage 3 (network-proximity metrics + degree-preserving null model, Approach B) has not started — this is where "is 0.53–0.84 modularity more than chance" and "do target-disjoint drug pairs sit closer in the PPI network than expected" get addressed. Cancer-gene-background underserved-region scanning, pathway enrichment, and DGIdb provenance-aware cross-validation all remain as previously planned and are not implemented yet.
+Stage 2 left two questions explicitly open (see its "Known limitations" above): is the observed modularity more than a random graph with the same degree sequence would show, and do target-disjoint drug pairs (invisible to Stage 2's shared-target projection entirely) sit closer together in the real human PPI network than chance predicts? `rq2/stage3_network_proximity.py` answers both, on the exact same 5 parent-collapsed population variants Stage 2 built (via a shared `build_variants()` helper factored out of `stage2_shared_target.py`, so the two stages can't silently drift onto different populations).
+
+**Null model, and why it's network rewiring rather than gene-identity resampling.** Guney, Menche, Vidal & Barabási (2016, *Nat Commun* 7:10331) — the paper this design follows for the proximity metric itself — build their null by replacing each protein in a target set with a random other protein from the same degree bin, keeping the network fixed. That is combinatorially impractical to do per-pair here: with up to ~718,000 target-disjoint pairs in the largest variant, giving each one its own few-hundred-draw reference calibration isn't tractable. Instead, both analyses in this stage use **degree-preserving double-edge-swap rewiring of the network itself** (`igraph`'s `rewire()`, preserving every node's degree *exactly*, not just degree-bin-matched): the modularity null rewires the drug-drug projection graph (reshuffling the real edge-weight multiset onto the new edges, since rewiring clears edge attributes), and the proximity null rewires the full human PPI graph (keeping every drug's real target genes fixed). One batch of rewired-network draws answers the null question for *every* pair simultaneously (one gene-gene distance matrix per draw, reused for every drug pair via a vectorized closest-distance computation — the only reason this is tractable at this scale: two matrix multiplications instead of a per-pair Python loop, see the module docstring). This is a different, though equally standard and precedented (e.g. Menche et al. 2015 use network rewiring as one of their null variants), framing than Guney's: it tests "is this closer than expected given a random **network** with the same degree sequence," not "...given random **gene sets** with the same degree profile." Both null distributions are summarized by a z-score and a **normal-approximation p-value** (mean/SD estimated from 1,000 modularity draws or 50 proximity draws — not an exact permutation p-value; documented as an approximation, consistent with how `cancer_network/stats.py` already caveats its own asymptotic approximations elsewhere in this project).
+
+**Why 50 proximity draws, not more.** Each draw costs a full BFS-based gene-gene distance recomputation on the ~21,000-node, ~1.1M-edge PPI graph — a few seconds per draw depending on the variant's target-gene universe size. A smoke test on `approved_primary` at 5 draws gave a wildly unstable mean z-score (24,983 — an artifact of estimating variance from too few samples) that collapsed to a stable 0.08 at 30 draws, matching the already-stable median (0.18, 0.30 respectively) — 50 is a documented compute-budget choice above that stability floor, not a claim of asymptotic precision, the same kind of "convenience sample, not exhaustive" caveat Stage 2 makes about its 5 community-detection seeds.
+
+### Modularity: is it more than chance?
+
+| Variant | Leiden modularity (observed) | Null mean (1,000 rewired draws) | z-score | p-value |
+|---|---|---|---|---|
+| `approved_primary` | 0.836 | 0.383 | 72.6 | <1e-300 |
+| `approved_sensitivity_multiprotein` | 0.756 | 0.609 | 15.0 | 2.1e-51 |
+| `investigational_primary_full` | 0.788 | 0.261 | 203.3 | <1e-300 |
+| `investigational_sensitivity_excl_dominant_other` | 0.733 | 0.233 | 175.8 | <1e-300 |
+| `investigational_sensitivity_multiprotein` | 0.534 | 0.354 | 48.8 | <1e-300 |
+
+Louvain gives essentially the same picture (z of 73.2, 15.2, 207.9, 189.8, 49.6 respectively — all within a few percent of Leiden's). **Every variant's modularity is far beyond what a degree-preserving random graph would produce** — this isn't a borderline result in any variant, including the lowest-modularity one (`investigational_sensitivity_multiprotein` at 0.534, still z≈49). The shared-target community structure Stage 2 found is real structure, not an artifact of the degree sequence alone.
+
+### Network proximity: do target-disjoint drug pairs sit closer than chance?
+
+| Variant | Target-disjoint pairs tested | Significant (q<0.05) | Significant (q<0.10) | Median z-score |
+|---|---|---|---|---|
+| `approved_primary` | 29,540 | 10 (0.03%) | 17 (0.06%) | 0.20 |
+| `approved_sensitivity_multiprotein` | 52,275 | 281 (0.54%) | 352 (0.67%) | 0.20 |
+| `investigational_primary_full` | 463,796 | 185 (0.04%) | 400 (0.09%) | 0.14 |
+| `investigational_sensitivity_excl_dominant_other` | 244,924 | 75 (0.03%) | 141 (0.06%) | 0.14 |
+| `investigational_sensitivity_multiprotein` | 718,510 | 796 (0.11%) | 1,099 (0.15%) | 0.14 |
+
+**The honest headline here is a small, non-overclaiming result, not a sweeping one.** The median target-disjoint pair sits almost exactly where a degree-preserving random network would predict (median z around 0.14–0.20, i.e., a fraction of a standard deviation from the null mean) — most drug pairs with no shared target are, in this specific topological sense, unremarkable. Only a small minority (0.03%–0.54% depending on variant) are significantly closer than chance after Benjamini-Hochberg FDR correction. This is the expected, defensible shape for this result: if a third to a half of all pairs had come back "significant," that would be a red flag for a null-model or multiple-testing problem, not evidence of some genuinely interesting phenomenon everywhere in the network.
+
+Gene-to-PPI mapping coverage was high in every variant (0 genes dropped in 3 of 5 variants; 9/366 and 30/902 dropped in the two multi-protein sensitivity variants — see `n_target_genes_dropped_not_in_ppi` per variant in `stage3_audit.json`), and the real PPI graph had zero disconnected gene pairs among any variant's target-gene universe (no `inf` distances to handle).
+
+**A concrete, honest look at the top hits** (`results/stage3_proximity_top_pairs_<variant>.csv`, sorted by p-value, top 25 per variant) surfaces a real limitation worth stating plainly: **many of the most "significant" pairs are not independent findings.** For example, `approved_primary`'s most significant pairs include ABARELIX-ZOLBETUXIMAB, ZOLBETUXIMAB-BUSERELIN, ZOLBETUXIMAB-HISTRELIN, and ZOLBETUXIMAB-LEUPROLIDE, all at the *exact same* z-score (-6.93) and closest distance (2.0) — because `d_c` for drugs with small target-gene sets often reduces to the shortest-path distance between a single pair of genes, and that same gene-pair distance recurs across every drug-pair combination that happens to share those two specific genes. **The count of "significant pairs" should be read as evidence about a smaller number of underlying gene-pair proximities, not as that many independent discoveries** — a reader drawing a biological conclusion from this table should look at the underlying target genes (in `drug_target_edges_<variant>.csv`), not just the drug-pair count.
+
+### Known limitations (Stage 3)
+
+- **Normal-approximation p-values, not exact permutation p-values.** Both null distributions (1,000 modularity draws, 50 proximity draws) are summarized by a mean/SD and converted to a p-value assuming approximate normality — the same approach `cancer_network/stats.py` uses elsewhere in this project, and subject to the same caveat: with z-scores in the hundreds for modularity, the assumption's accuracy in the extreme tail is unverifiable from 1,000 samples, though the qualitative conclusion (vastly more modular than chance) would survive any reasonable correction to the tail estimate.
+- **Network-rewiring null, not gene-identity-resampling null.** As detailed above, this tests a different (related, equally standard) null-model question than Guney et al.'s original formulation. A reader who wants the gene-identity-resampling answer specifically would need a different (and, at this scale, far more computationally expensive) analysis.
+- **Proximity "significant" pairs are not independent tests** of distinct biological hypotheses — many share the same underlying one or two target genes (see the ABARELIX/ZOLBETUXIMAB example above). FDR correction controls the false discovery rate across the tests actually run, but does not and cannot fix this non-independence; the raw "N significant pairs" count should not be read as "N independent discoveries."
+- **50 proximity draws is a documented compute-budget floor, not an exhaustive calibration** — see "Why 50 proximity draws, not more" above.
+- **This stage still says nothing about shared mechanism of action, clinical synergy, or efficacy** — exactly like Stage 2, a small network distance between two drugs' different targets is a topological observation, not a pharmacological or clinical claim.
+
+## Planned next stages (pending review of Stage 3)
+
+Cancer-gene-background underserved-region scanning (Stage 4 of the original plan), pathway enrichment, and DGIdb provenance-aware cross-validation all remain as previously planned and are not implemented yet.

@@ -245,7 +245,18 @@ def analyze_population(
     }
 
 
-def main() -> None:
+def build_variants() -> tuple[
+    dict[str, list[tuple[str, str]]], dict[str, dict[str, str]], dict[str, str | None], dict[str, dict],
+    int, int,
+]:
+    """Load Stage 1's edge tables and build the 5 parent-collapsed population
+    variants described in the module docstring. Returns (variants,
+    dominance_by_parent_per_variant, molecule_names, parent_collapse_stats).
+
+    Factored out of main() so Stage 3 (rq2.stage3_network_proximity) can
+    analyze the exact same populations/graphs Stage 2 does, rather than
+    re-deriving them independently and risking the two stages silently
+    drifting apart."""
     approved_single = _read_csv(RESULTS_DIR / "drug_target_edges_approved.csv")
     approved_multi = _read_csv(RESULTS_DIR / "drug_target_edges_approved_multiprotein.csv")
     investigational_single = _read_csv(RESULTS_DIR / "drug_target_edges_investigational.csv")
@@ -298,6 +309,18 @@ def main() -> None:
         dominance_by_parent_per_variant[variant_name] = _collapse_dominance_by_parent(rows, dominance_by_mol)
         print(f"  {variant_name}: {n_records_before} molecule records -> {n_parents_after} parent compounds")
 
+    return (
+        variants, dominance_by_parent_per_variant, molecule_names, parent_collapse_stats,
+        len(excluded_mols), len(excluded_from_p2b),
+    )
+
+
+def main() -> None:
+    (
+        variants, dominance_by_parent_per_variant, molecule_names, parent_collapse_stats,
+        n_excluded_mols, n_excluded_from_p2b,
+    ) = build_variants()
+
     audit: dict = {
         "caveat": (
             "Community co-membership in these results reflects shared-target overlap ONLY. "
@@ -312,8 +335,8 @@ def main() -> None:
             "rq2/README.md's Pilocarpine discussion)."
         ),
         "excluded_dominance_tier_for_sensitivity_variant": EXCLUDED_DOMINANCE_TIER,
-        "n_investigational_molecules_with_tier_in_all_of_P2": len(excluded_mols),
-        "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": len(excluded_from_p2b),
+        "n_investigational_molecules_with_tier_in_all_of_P2": n_excluded_mols,
+        "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": n_excluded_from_p2b,
         "seeds_used": SEEDS,
         "parent_compound_collapse_note": (
             "Every variant is collapsed to parent-compound identity (ChEMBL's own "

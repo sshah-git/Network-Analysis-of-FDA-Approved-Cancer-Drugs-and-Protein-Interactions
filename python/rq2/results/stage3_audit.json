@@ -1,0 +1,172 @@
+{
+  "caveat": "This stage tests two things Stage 2 explicitly left open: (1) whether Stage 2's modularity is more than a degree-preserving random graph would show, and (2) whether target-disjoint drug pairs (invisible to Stage 2's shared-target projection) sit closer together in the real PPI network than a degree-preserving random network would predict. The null model rewires NETWORK topology (keeping every real drug's real target genes fixed), not gene identity - see the module docstring for why, and for what this choice does and doesn't test. All p-values here are normal-approximation z-score p-values (mean/SD estimated from a finite number of null draws), not exact permutation p-values - documented, not hidden.",
+  "n_modularity_null_draws": 1000,
+  "n_proximity_null_draws": 50,
+  "variants": {
+    "approved_primary": {
+      "modularity_significance": {
+        "observed_leiden_modularity": 0.8357686066400601,
+        "observed_louvain_modularity": 0.8357686066400601,
+        "null_leiden": {
+          "mean": 0.38302708565413796,
+          "sd": 0.006236505395876035,
+          "z": 72.59538671854642,
+          "p_value_normal_approx": 0.0
+        },
+        "null_louvain": {
+          "mean": 0.37390381123634925,
+          "sd": 0.0063120424176560715,
+          "z": 73.17200437560128,
+          "p_value_normal_approx": 0.0
+        },
+        "n_draws": 1000
+      },
+      "network_proximity": {
+        "n_drugs": 258,
+        "n_distinct_target_genes": 138,
+        "n_target_genes_in_ppi": 138,
+        "n_target_genes_dropped_not_in_ppi": 0,
+        "n_drugs_excluded_no_ppi_mapped_targets": 0,
+        "n_disconnected_gene_pairs_in_real_ppi": 0,
+        "n_draws": 50,
+        "n_target_disjoint_pairs_tested": 29540,
+        "n_significant_q_lt_0.05": 10,
+        "n_significant_q_lt_0.10": 17,
+        "mean_z_score": 0.08124222406335097,
+        "median_z_score": 0.2020725942163663
+      }
+    },
+    "approved_sensitivity_multiprotein": {
+      "modularity_significance": {
+        "observed_leiden_modularity": 0.7561345217997122,
+        "observed_louvain_modularity": 0.7561345217997122,
+        "null_leiden": {
+          "mean": 0.6085641129066806,
+          "sd": 0.009813773999506259,
+          "z": 15.03707023418881,
+          "p_value_normal_approx": 2.0985935858150192e-51
+        },
+        "null_louvain": {
+          "mean": 0.6058568389202299,
+          "sd": 0.009911781673383878,
+          "z": 15.161520686338681,
+          "p_value_normal_approx": 3.1790007924855346e-52
+        },
+        "n_draws": 1000
+      },
+      "network_proximity": {
+        "n_drugs": 337,
+        "n_distinct_target_genes": 366,
+        "n_target_genes_in_ppi": 357,
+        "n_target_genes_dropped_not_in_ppi": 9,
+        "n_drugs_excluded_no_ppi_mapped_targets": 1,
+        "n_disconnected_gene_pairs_in_real_ppi": 0,
+        "n_draws": 50,
+        "n_target_disjoint_pairs_tested": 52275,
+        "n_significant_q_lt_0.05": 281,
+        "n_significant_q_lt_0.10": 352,
+        "mean_z_score": 0.10571802673159855,
+        "median_z_score": 0.19798989873223122
+      }
+    },
+    "investigational_primary_full": {
+      "modularity_significance": {
+        "observed_leiden_modularity": 0.7880683775126066,
+        "observed_louvain_modularity": 0.785640116658946,
+        "null_leiden": {
+          "mean": 0.2614707839269925,
+          "sd": 0.0025902742454886546,
+          "z": 203.29800773132868,
+          "p_value_normal_approx": 0.0
+        },
+        "null_louvain": {
+          "mean": 0.2528291339878292,
+          "sd": 0.0025625655447107237,
+          "z": 207.92091885059014,
+          "p_value_normal_approx": 0.0
+        },
+        "n_draws": 1000
+      },
+      "network_proximity": {
+        "n_drugs": 1013,
+        "n_distinct_target_genes": 487,
+        "n_target_genes_in_ppi": 487,
+        "n_target_genes_dropped_not_in_ppi": 0,
+        "n_drugs_excluded_no_ppi_mapped_targets": 0,
+        "n_disconnected_gene_pairs_in_real_ppi": 0,
+        "n_draws": 50,
+        "n_target_disjoint_pairs_tested": 463796,
+        "n_significant_q_lt_0.05": 185,
+        "n_significant_q_lt_0.10": 400,
+        "mean_z_score": 0.06013254137637646,
+        "median_z_score": 0.14142135623730942
+      }
+    },
+    "investigational_sensitivity_excl_dominant_other": {
+      "modularity_significance": {
+        "observed_leiden_modularity": 0.7329885796318493,
+        "observed_louvain_modularity": 0.7336534945375334,
+        "null_leiden": {
+          "mean": 0.2327298262725201,
+          "sd": 0.0028460800562301863,
+          "z": 175.77114609416634,
+          "p_value_normal_approx": 0.0
+        },
+        "null_louvain": {
+          "mean": 0.2242645825582351,
+          "sd": 0.002684099812558042,
+          "z": 189.78016748707742,
+          "p_value_normal_approx": 0.0
+        },
+        "n_draws": 1000
+      },
+      "network_proximity": {
+        "n_drugs": 738,
+        "n_distinct_target_genes": 353,
+        "n_target_genes_in_ppi": 353,
+        "n_target_genes_dropped_not_in_ppi": 0,
+        "n_drugs_excluded_no_ppi_mapped_targets": 0,
+        "n_disconnected_gene_pairs_in_real_ppi": 0,
+        "n_draws": 50,
+        "n_target_disjoint_pairs_tested": 244924,
+        "n_significant_q_lt_0.05": 75,
+        "n_significant_q_lt_0.10": 141,
+        "mean_z_score": 0.015280638311947158,
+        "median_z_score": 0.14142135623730942
+      }
+    },
+    "investigational_sensitivity_multiprotein": {
+      "modularity_significance": {
+        "observed_leiden_modularity": 0.5343418212467426,
+        "observed_louvain_modularity": 0.5343418212467426,
+        "null_leiden": {
+          "mean": 0.35391710238798985,
+          "sd": 0.00369801328150522,
+          "z": 48.78963517008072,
+          "p_value_normal_approx": 0.0
+        },
+        "null_louvain": {
+          "mean": 0.3450391032313383,
+          "sd": 0.0038196744156832794,
+          "z": 49.559909409593224,
+          "p_value_normal_approx": 0.0
+        },
+        "n_draws": 1000
+      },
+      "network_proximity": {
+        "n_drugs": 1253,
+        "n_distinct_target_genes": 902,
+        "n_target_genes_in_ppi": 872,
+        "n_target_genes_dropped_not_in_ppi": 30,
+        "n_drugs_excluded_no_ppi_mapped_targets": 15,
+        "n_disconnected_gene_pairs_in_real_ppi": 0,
+        "n_draws": 50,
+        "n_target_disjoint_pairs_tested": 718510,
+        "n_significant_q_lt_0.05": 796,
+        "n_significant_q_lt_0.10": 1099,
+        "mean_z_score": 0.07806100862977611,
+        "median_z_score": 0.14142135623730942
+      }
+    }
+  }
+}
