@@ -84,7 +84,7 @@ def test_community_detection_recovers_known_two_clique_structure():
     assert comm_of["A1"] != comm_of["B1"]
 
 
-def test_summarize_communities_reports_size_distribution_and_anchor_genes():
+def test_summarize_communities_reports_size_distribution_and_shared_targets():
     g = _two_clique_graph()
     membership = detect_leiden(g, seed=0).membership
     pairs = [
@@ -97,11 +97,13 @@ def test_summarize_communities_reports_size_distribution_and_anchor_genes():
 
     assert summary["size_distribution"]["small_2_to_5"] >= 1
     # the two 4-drug cliques should each surface CLIQUE_A_GENE/CLIQUE_B_GENE
-    # as an anchor gene shared by all 4 of their members - BRIDGE_GENE must
-    # NOT be an anchor for either community (only 1 drug per community uses it)
-    anchor_gene_sets = [
-        {a["gene_symbol"] for a in c["anchor_genes"]} for c in summary["communities_size_2_or_more"]
+    # as a within-community shared target for all 4 of their members -
+    # BRIDGE_GENE must NOT count for either community (only 1 drug per
+    # community uses it, so it isn't shared WITHIN either community)
+    shared_target_sets = [
+        {a["gene_symbol"] for a in c["within_community_shared_targets"]}
+        for c in summary["communities_size_2_or_more"]
     ]
-    assert any("CLIQUE_A_GENE" in s for s in anchor_gene_sets)
-    assert any("CLIQUE_B_GENE" in s for s in anchor_gene_sets)
-    assert not any("BRIDGE_GENE" in s for s in anchor_gene_sets)
+    assert any("CLIQUE_A_GENE" in s for s in shared_target_sets)
+    assert any("CLIQUE_B_GENE" in s for s in shared_target_sets)
+    assert not any("BRIDGE_GENE" in s for s in shared_target_sets)

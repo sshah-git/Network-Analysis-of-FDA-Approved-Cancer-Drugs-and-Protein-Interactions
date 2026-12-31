@@ -196,6 +196,8 @@ def build_mechanism_derived_tables(
                         "mechanism_of_action": mech.get("mechanism_of_action"),
                         "mechanism_comment": mech.get("mechanism_comment"),
                         "indication_dominance_tier": indication_dominance.get(mol_id),
+                        "parent_molecule_chembl_id": mech.get("parent_molecule_chembl_id"),
+                        "parent_molecule_name": molecule_names.get(mech.get("parent_molecule_chembl_id")),
                     }
                 )
             else:
@@ -223,6 +225,8 @@ def build_mechanism_derived_tables(
                         "gene_symbol_in_biogrid": gene_symbol in biogrid_nodes,
                         "mechanism_comment": mech.get("mechanism_comment"),
                         "indication_dominance_tier": indication_dominance.get(mol_id),
+                        "parent_molecule_chembl_id": mech.get("parent_molecule_chembl_id"),
+                        "parent_molecule_name": molecule_names.get(mech.get("parent_molecule_chembl_id")),
                     }
                 )
             if not symbols_in_biogrid:
@@ -399,6 +403,26 @@ def main(force_refresh: bool = False) -> None:
     target_records = chembl.fetch_targets_for_ids(all_target_ids, cache_name="targets.json", force_refresh=force_refresh)
     target_classifications = {t["target_chembl_id"]: chembl.classify_target(t) for t in target_records}
 
+    # ChEMBL's own parent_molecule_chembl_id (on every mechanism row, see
+    # cancer_network.chembl's module docstring note on molecule-record
+    # duplication) can point to a parent that was never independently in P0
+    # (e.g. only a salt form had a cancer trial) - fetch names for any such
+    # parent IDs too, so Stage 2's parent-collapsed view always has a name.
+    all_parent_ids = sorted(
+        {
+            m["parent_molecule_chembl_id"]
+            for m in p1_mechanisms + p2_mechanisms
+            if m.get("parent_molecule_chembl_id")
+        }
+        - set(molecule_names)
+    )
+    if all_parent_ids:
+        print(f"Fetching names for {len(all_parent_ids)} parent-compound IDs not already in P0...")
+        parent_only_names = chembl.fetch_molecule_names(
+            all_parent_ids, cache_name="molecule_names_parents.json", force_refresh=force_refresh
+        )
+        molecule_names.update(parent_only_names)
+
     print("Classifying mechanisms and building edge tables (approved)...")
     approved = build_mechanism_derived_tables(
         p1_ids, molecule_names, target_classifications, p1_mechanisms, biogrid_nodes, dominance_tier_by_mol
@@ -429,11 +453,12 @@ def main(force_refresh: bool = False) -> None:
     single_protein_fields = [
         "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id", "action_type",
         "mechanism_of_action", "mechanism_comment", "indication_dominance_tier",
+        "parent_molecule_chembl_id", "parent_molecule_name",
     ]
     multi_protein_fields = [
         "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id",
         "action_type", "mechanism_of_action", "n_components_in_mechanism", "gene_symbol_in_biogrid",
-        "mechanism_comment", "indication_dominance_tier",
+        "mechanism_comment", "indication_dominance_tier", "parent_molecule_chembl_id", "parent_molecule_name",
     ]
     _write_csv(approved["single_protein_edges"], RESULTS_DIR / "drug_target_edges_approved.csv", single_protein_fields)
     _write_csv(
@@ -477,6 +502,20 @@ def main(force_refresh: bool = False) -> None:
 
     target_type_counts = Counter(t.get("target_type") for t in target_records)
     target_category_counts = Counter(c["category"] for c in target_classifications.values())
+
+    def _parent_collapse_stats(edges: list[dict]) -> dict:
+        """How many distinct molecule_chembl_id records in this edge table
+        actually represent the same parent active compound (different salts,
+        hydrates, esters) - ChEMBL's own parent_molecule_chembl_id field, not
+        a name heuristic. See rq2/README.md's "Parent-compound
+        normalization" section."""
+        mol_to_parent = {e["molecule_chembl_id"]: e.get("parent_molecule_chembl_id") for e in edges}
+        n_different = sum(1 for mol_id, parent in mol_to_parent.items() if parent and parent != mol_id)
+        return {
+            "n_distinct_molecule_records": len(mol_to_parent),
+            "n_distinct_parent_compounds": len({p or m for m, p in mol_to_parent.items()}),
+            "n_molecule_records_that_are_a_non_identity_salt_or_form": n_different,
+        }
 
     def _distinct_genes(edges: list[dict]) -> int:
         return len({e["gene_symbol"] for e in edges})
@@ -585,6 +624,22 @@ def main(force_refresh: bool = False) -> None:
         },
         "biogrid_mapping": {
             "n_biogrid_gene_symbol_nodes": len(biogrid_nodes),
+        },
+        "parent_compound_normalization": {
+            "approved_P1b": _parent_collapse_stats(approved["single_protein_edges"]),
+            "investigational_P2b": _parent_collapse_stats(investigational["single_protein_edges"]),
+            "note": (
+                "ChEMBL records distinct salt/hydrate/ester forms of the same active compound "
+                "as separate molecule_chembl_id values (e.g. OSIMERTINIB vs. OSIMERTINIB "
+                "MESYLATE, PEMETREXED vs. its disodium/tromethamine/monohydrate/dipotassium "
+                "forms). Every edge row carries parent_molecule_chembl_id/parent_molecule_name "
+                "(from ChEMBL's own molecule-hierarchy field on each mechanism record, confirmed "
+                "100% populated with no multi-level chains in this dataset) so downstream "
+                "analyses CAN collapse to one active-compound identity - Stage 1 itself does "
+                "NOT collapse anything, to keep this table at ChEMBL's own recorded granularity; "
+                "see rq2/README.md for where and why Stage 2 applies this collapse before its "
+                "shared-target projection."
+            ),
         },
         "classify_target_fix_note": (
             "classify_target's multi-protein branch previously fell back to ALL protein "

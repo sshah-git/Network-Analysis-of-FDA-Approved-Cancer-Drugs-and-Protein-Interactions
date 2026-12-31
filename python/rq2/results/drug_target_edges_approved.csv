@@ -1,404 +1,404 @@
-molecule_chembl_id,molecule_name,gene_symbol,target_chembl_id,action_type,mechanism_of_action,mechanism_comment,indication_dominance_tier
-CHEMBL1096885,VALRUBICIN,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_only
-CHEMBL1079742,ERLOTINIB HYDROCHLORIDE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200501,GOSERELIN ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200509,HISTRELIN ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_only
-CHEMBL1200554,TRIPTORELIN PAMOATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200775,LEUPROLIDE ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200776,CINACALCET HYDROCHLORIDE,CASR,CHEMBL1878,POSITIVE ALLOSTERIC MODULATOR,Calcium sensing receptor positive allosteric modulator,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,RAF1,CHEMBL1906,INHIBITOR,Serine/threonine-protein kinase RAF inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200374,EXEMESTANE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200721,ESTRAMUSTINE PHOSPHATE SODIUM,ESR2,CHEMBL242,MODULATOR,Estrogen receptor beta modulator,Estrogen replacement therapy for prostate cancer,oncology_only
-CHEMBL1116,RALOXIFENE HYDROCHLORIDE,ESR2,CHEMBL242,MODULATOR,Estrogen receptor beta modulator,Mixed agonist/antagonist,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200335,TESTOSTERONE ENANTHATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1082407,ENZALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL118,CELECOXIB,PTGS2,CHEMBL230,INHIBITOR,Cyclooxygenase-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200485,SORAFENIB TOSYLATE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200751,MERCAPTOPURINE,PPAT,CHEMBL2362992,INHIBITOR,Amidophosphoribosyltransferase inhibitor,Prodrug enzyme: hypoxanthine-guanine phosphoribosyl transferase (HGPRT; ec 2.4.2.8),oncology_matches_or_exceeds_max_other_phase
-CHEMBL1094636,NIRAPARIB,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1094636,NIRAPARIB,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201184,LANREOTIDE ACETATE,SSTR5,CHEMBL1792,AGONIST,Somatostatin receptor 5 agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201184,LANREOTIDE ACETATE,SSTR2,CHEMBL1804,AGONIST,Somatostatin receptor 2 agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200976,IDARUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_only
-CHEMBL1201179,LAPATINIB DITOSYLATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only
-CHEMBL1201087,CABERGOLINE,DRD2,CHEMBL217,AGONIST,Dopamine D2 receptor agonist,Long acting,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,DRD2,CHEMBL217,ANTAGONIST,Dopamine D2 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201506,GEMTUZUMAB OZOGAMICIN,CD33,CHEMBL1842,BINDING AGENT,Myeloid cell surface antigen CD33 binding agent,targets ozogamicin to cell,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201179,LAPATINIB DITOSYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201182,TEMSIROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201533,THYROTROPIN ALFA,TSHR,CHEMBL1963,AGONIST,Thyroid stimulating hormone receptor agonist,"It's recombinant human thyroid stimulating hormone approved for diagnosis of serum thyroglobulin levels, but also is indicated as an adjunctive treatment for radioiodine ablation of thyroid tissue remnants in cancer patients",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201129,DECITABINE,DNMT3A,CHEMBL1992,INHIBITOR,DNA (cytosine-5)-methyltransferase 3A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201129,DECITABINE,DNMT1,CHEMBL1993,INHIBITOR,DNA (cytosine-5)-methyltransferase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201081,METHYLPREDNISOLONE SODIUM SUCCINATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201014,PREDNISOLONE SODIUM PHOSPHATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201477,POLYESTRADIOL PHOSPHATE,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_only
-CHEMBL1201139,MEGESTROL ACETATE,PGR,CHEMBL208,AGONIST,Progesterone receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201550,DENILEUKIN DIFTITOX,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201101,TESTOSTERONE CYPIONATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,HTR4,CHEMBL1875,AGONIST,Serotonin 4 (5-HT4) receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201583,BEVACIZUMAB,VEGFA,CHEMBL1783,INHIBITOR,Vascular endothelial growth factor A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201566,DARBEPOETIN ALFA,EPOR,CHEMBL1817,AGONIST,Erythropoietin receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201585,TRASTUZUMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201827,PANITUMUMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL1201577,CETUXIMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1252,ABARELIX,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_only
-CHEMBL1201740,NILOTINIB HYDROCHLORIDE MONOHYDRATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1237080,GRANISETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201567,FILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201568,PEGFILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL131,PREDNISOLONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,LCK,CHEMBL258,INHIBITOR,Tyrosine-protein kinase LCK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201746,PRALATREXATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL135,ESTRADIOL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1229517,VEMURAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,Indicated for mutated form - V600E,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1274,NILUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_only
-CHEMBL1201587,ALEMTUZUMAB,CD52,CHEMBL1912,INHIBITOR,CAMPATH-1 antigen inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201782,FOSAPREPITANT DIMEGLUMINE,TACR1,CHEMBL249,ANTAGONIST,Neurokinin 1 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201573,OPRELVEKIN,IL11RA,CHEMBL2050,AGONIST,Interleukin 11 receptor alpha agonist,complex with beta but only associcates on ligand binding so excluded,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1237023,DENOSUMAB,TNFSF11,CHEMBL2364162,INHIBITOR,Tumor necrosis factor ligand superfamily member 11 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1282,IMIQUIMOD,TLR7,CHEMBL5936,AGONIST,Toll-like receptor 7 agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201576,RITUXIMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"Acts through engagement of immune effector cells, directly activating intracellular death signaling pathways and/or activation of the complement cascade.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201836,OFATUMUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,ITK,CHEMBL2959,INHIBITOR,Tyrosine-protein kinase ITK/TSK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1287853,FEDRATINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Potent inhibitor of BRD4 (PMID: 24584101).,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1287853,FEDRATINIB,JAK2,CHEMBL2971,INHIBITOR,Tyrosine-protein kinase JAK2 inhibitor,Potent inhibitor of BRD4 (PMID: 24584101).,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1742982,AFLIBERCEPT,VEGFA,CHEMBL1783,INHIBITOR,Vascular endothelial growth factor A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1563,DAUNORUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1417019,MITOXANTRONE HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1567,SUNITINIB MALATE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1421,DASATINIB ANHYDROUS,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1642,IMATINIB MESYLATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,"Mechanism_for_indication: Precursor Cell Lymphoblastic Leukemia-Lymphoma, Leukemia, Myelogenous, Chronic, BCR-ABL Positive",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1720,PALONOSETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1580,PENTOSTATIN,ADA,CHEMBL1910,INHIBITOR,Adenosine deaminase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1421,DASATINIB ANHYDROUS,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1642,IMATINIB MESYLATE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,"Mechanism_for_indication: Dermatofibrosarcoma, Hypereosinophilic Syndrome, Myelodysplastic-Myeloproliferative Diseases",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1467,ALLOPURINOL,XDH,CHEMBL1929,INHIBITOR,Xanthine dehydrogenase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1421,DASATINIB ANHYDROUS,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1567,SUNITINIB MALATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1642,IMATINIB MESYLATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,Mechanism_for_indication: Gastrointestinal Stromal Tumors,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1567,SUNITINIB MALATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1399,ANASTROZOLE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1444,LETROZOLE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1489,AZACITIDINE,DNMT3A,CHEMBL1992,INHIBITOR,DNA (cytosine-5)-methyltransferase 3A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1489,AZACITIDINE,DNMT1,CHEMBL1993,INHIBITOR,DNA (cytosine-5)-methyltransferase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1670,MITOTANE,CYP11A1,CHEMBL2033,INHIBITOR,Cytochrome P450 11A1 inhibitor,,oncology_only
-CHEMBL1530428,DEXAMETHASONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1650,CORTISONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1364144,METHYLPREDNISOLONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1421,DASATINIB ANHYDROUS,EPHA2,CHEMBL2068,INHIBITOR,Ephrin type-A receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1742982,AFLIBERCEPT,PGF,CHEMBL1697671,INHIBITOR,Placenta growth factor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1358,FULVESTRANT,ESR1,CHEMBL206,ANTAGONIST,Estrogen receptor alpha antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1395,METHYLTESTOSTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1445,FLUOXYMESTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1670,MITOTANE,CYP11B1,CHEMBL1908,INHIBITOR,Cytochrome P450 11B1 inhibitor,,oncology_only
-CHEMBL1471,APREPITANT,TACR1,CHEMBL249,ANTAGONIST,Neurokinin 1 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1742994,BRENTUXIMAB VEDOTIN,TNFRSF8,CHEMBL2364161,BINDING AGENT,Tumor necrosis factor receptor superfamily member 8 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1567,SUNITINIB MALATE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1607,TOPOTECAN HYDROCHLORIDE,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1742992,BLINATUMOMAB,CD19,CHEMBL3390821,CROSS-LINKING AGENT,B-lymphocyte antigen CD19 cross-linking agent,,oncology_only
-CHEMBL1743007,DARATUMUMAB,CD38,CHEMBL4660,INHIBITOR,Lymphocyte differentiation antigen CD38 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743010,ELOTUZUMAB,SLAMF7,CHEMBL3559386,INHIBITOR,SLAM family member 7 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1615779,IOBENGUANE I 131,SLC6A2,CHEMBL222,SUBSTRATE,Norepinephrine transporter substrate,"Is similar in structure to the neurotransmitter norepinephrine (NE) and is taken up by the NE transporter and accumulates in adrenergically innervated tissues, including tumors of neural crest origin that express high levels of surface NE transporter. Radiation causes cell death.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1358,FULVESTRANT,ESR1,CHEMBL206,DEGRADER,Estrogen receptor degrader,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2007641,PERTUZUMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743082,TRASTUZUMAB EMTANSINE,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,,oncology_only
-CHEMBL2028987,DEGARELIX ACETATE,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_only
-CHEMBL1946170,REGORAFENIB,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL181,DIAZOXIDE,KCNJ11,CHEMBL1886,OPENER,"Potassium channel, inwardly rectifying, subfamily J, member 11 opener",,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1908360,EVEROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,RAF1,CHEMBL1906,INHIBITOR,Serine/threonine-protein kinase RAF inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1773,CAPECITABINE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL185,FLUOROURACIL,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2103744,MORPHINE SULFATE,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2021430,DEXAMETHASONE SODIUM PHOSPHATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL18442,PLERIXAFOR,CXCR4,CHEMBL2107,PARTIAL AGONIST,C-X-C chemokine receptor type 4 partial agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,MAPK11,CHEMBL3961,INHIBITOR,MAP kinase p38 beta inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,FGFR2,CHEMBL4142,INHIBITOR,Fibroblast growth factor receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,FRK,CHEMBL4223,INHIBITOR,Tyrosine-protein kinase FRK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL181,DIAZOXIDE,KCNJ8,CHEMBL4770,OPENER,"Potassium channel, inwardly rectifying, subfamily J, member 8 opener",,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,DDR2,CHEMBL5122,INHIBITOR,Discoidin domain-containing receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,TEK,CHEMBL4128,INHIBITOR,Tyrosine-protein kinase TIE-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1789844,IPILIMUMAB,CTLA4,CHEMBL2364164,INHIBITOR,Cytotoxic T-lymphocyte protein 4 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743048,OBINUTUZUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"Obinutuzumab mediates B-cell lysis through engagement of immune effector cells, directly activating intracellular death signaling pathways and/or activation of the complement cascade.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1873475,IBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,Irreversible inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743062,RAMUCIRUMAB,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,,oncology_only
-CHEMBL1743047,NECITUMUMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL2043437,GLASDEGIB,SMO,CHEMBL5971,ANTAGONIST,Smoothened homolog antagonist,Inhibits smoothened which is involved in hedgehog pathway signalling and inhibited tumor growth in a mouse model.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1800159,RELUGOLIX,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1908391,MASITINIB,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,"Approved veterinary - 2012. Not recommended for approval (Negative opinion) in EU, phase 3 trials in US.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL1908391,MASITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,"Approved veterinary - 2012. Not recommended for approval (Negative opinion) in EU, phase 3 trials in US.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2035187,PACRITINIB,JAK2,CHEMBL2971,INHIBITOR,Tyrosine-protein kinase JAK2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2035187,PACRITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743043,MOXETUMOMAB PASUDOTOX,CD22,CHEMBL3218,BINDING AGENT,CD22 binding agent,"The Fv at the amino terminus binds to CD22 present on the B-cell malignancy being targeted, and the carboxyl terminal lysine residue at position 613 is rapidly removed by plasma carboxypeptidase, generating a protein ending in REDL. Very soon after binding, the recombinant immunotoxin-CD22 complex is internalized through clathrin-coated pits into the endocytic compartment, where 2 steps occur: (i) reduction of the disulfide bond in domain II, and (ii) a furin-catalyzed cleavage in the middle of ",oncology_only
-CHEMBL1743049,OLARATUMAB,PDGFRA,CHEMBL2007,ANTAGONIST,Platelet-derived growth factor receptor alpha antagonist,"Human immunoglobulin G subclass 1 (IgG1) monoclonal antibody that binds to PDGFRalpha and blocks the PDGF-AA, PDGF-BB, and PDGF-CC ligands from binding to the receptor. ",oncology_only
-CHEMBL1743082,TRASTUZUMAB EMTANSINE,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,,oncology_only
-CHEMBL1743041,MOGAMULIZUMAB,CCR4,CHEMBL2414,CROSS-LINKING AGENT,C-C chemokine receptor type 4 cross-linking agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL178,DAUNORUBICIN,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743043,MOXETUMOMAB PASUDOTOX,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,"The Fv at the amino terminus binds to CD22 present on the B-cell malignancy being targeted, and the carboxyl terminal lysine residue at position 613 is rapidly removed by plasma carboxypeptidase, generating a protein ending in REDL. Very soon after binding, the recombinant immunotoxin-CD22 complex is internalized through clathrin-coated pits into the endocytic compartment, where 2 steps occur: (i) reduction of the disulfide bond in domain II, and (ii) a furin-catalyzed cleavage in the middle of ",oncology_only
+molecule_chembl_id,molecule_name,gene_symbol,target_chembl_id,action_type,mechanism_of_action,mechanism_comment,indication_dominance_tier,parent_molecule_chembl_id,parent_molecule_name
+CHEMBL1096885,VALRUBICIN,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_only,CHEMBL1096885,VALRUBICIN
+CHEMBL1079742,ERLOTINIB HYDROCHLORIDE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553,ERLOTINIB
+CHEMBL1200501,GOSERELIN ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201247,GOSERELIN
+CHEMBL1200509,HISTRELIN ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_only,CHEMBL1201255,HISTRELIN
+CHEMBL1200554,TRIPTORELIN PAMOATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201334,TRIPTORELIN
+CHEMBL1200775,LEUPROLIDE ACETATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201199,LEUPROLIDE
+CHEMBL1200776,CINACALCET HYDROCHLORIDE,CASR,CHEMBL1878,POSITIVE ALLOSTERIC MODULATOR,Calcium sensing receptor positive allosteric modulator,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201284,CINACALCET
+CHEMBL1200485,SORAFENIB TOSYLATE,RAF1,CHEMBL1906,INHIBITOR,Serine/threonine-protein kinase RAF inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200485,SORAFENIB TOSYLATE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200485,SORAFENIB TOSYLATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200485,SORAFENIB TOSYLATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200374,EXEMESTANE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1200374,EXEMESTANE
+CHEMBL1200721,ESTRAMUSTINE PHOSPHATE SODIUM,ESR2,CHEMBL242,MODULATOR,Estrogen receptor beta modulator,Estrogen replacement therapy for prostate cancer,oncology_only,CHEMBL1756,ESTRAMUSTINE PHOSPHATE
+CHEMBL1116,RALOXIFENE HYDROCHLORIDE,ESR2,CHEMBL242,MODULATOR,Estrogen receptor beta modulator,Mixed agonist/antagonist,oncology_matches_or_exceeds_max_other_phase,CHEMBL81,RALOXIFENE
+CHEMBL1200485,SORAFENIB TOSYLATE,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200335,TESTOSTERONE ENANTHATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1200335,TESTOSTERONE ENANTHATE
+CHEMBL1082407,ENZALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1082407,ENZALUTAMIDE
+CHEMBL118,CELECOXIB,PTGS2,CHEMBL230,INHIBITOR,Cyclooxygenase-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL118,CELECOXIB
+CHEMBL1200485,SORAFENIB TOSYLATE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1336,SORAFENIB
+CHEMBL1200751,MERCAPTOPURINE,PPAT,CHEMBL2362992,INHIBITOR,Amidophosphoribosyltransferase inhibitor,Prodrug enzyme: hypoxanthine-guanine phosphoribosyl transferase (HGPRT; ec 2.4.2.8),oncology_matches_or_exceeds_max_other_phase,CHEMBL1425,MERCAPTOPURINE ANHYDROUS
+CHEMBL1094636,NIRAPARIB,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1094636,NIRAPARIB
+CHEMBL1094636,NIRAPARIB,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1094636,NIRAPARIB
+CHEMBL1201184,LANREOTIDE ACETATE,SSTR5,CHEMBL1792,AGONIST,Somatostatin receptor 5 agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201185,LANREOTIDE
+CHEMBL1201184,LANREOTIDE ACETATE,SSTR2,CHEMBL1804,AGONIST,Somatostatin receptor 2 agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201185,LANREOTIDE
+CHEMBL1200976,IDARUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_only,CHEMBL1117,IDARUBICIN
+CHEMBL1201179,LAPATINIB DITOSYLATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only,CHEMBL554,LAPATINIB
+CHEMBL1201087,CABERGOLINE,DRD2,CHEMBL217,AGONIST,Dopamine D2 receptor agonist,Long acting,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201087,CABERGOLINE
+CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,DRD2,CHEMBL217,ANTAGONIST,Dopamine D2 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL86,METOCLOPRAMIDE
+CHEMBL1201506,GEMTUZUMAB OZOGAMICIN,CD33,CHEMBL1842,BINDING AGENT,Myeloid cell surface antigen CD33 binding agent,targets ozogamicin to cell,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201506,GEMTUZUMAB OZOGAMICIN
+CHEMBL1201179,LAPATINIB DITOSYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL554,LAPATINIB
+CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL86,METOCLOPRAMIDE
+CHEMBL1201182,TEMSIROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201182,TEMSIROLIMUS
+CHEMBL1201533,THYROTROPIN ALFA,TSHR,CHEMBL1963,AGONIST,Thyroid stimulating hormone receptor agonist,"It's recombinant human thyroid stimulating hormone approved for diagnosis of serum thyroglobulin levels, but also is indicated as an adjunctive treatment for radioiodine ablation of thyroid tissue remnants in cancer patients",oncology_matches_or_exceeds_max_other_phase,CHEMBL1201533,THYROTROPIN ALFA
+CHEMBL1201129,DECITABINE,DNMT3A,CHEMBL1992,INHIBITOR,DNA (cytosine-5)-methyltransferase 3A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201129,DECITABINE
+CHEMBL1201129,DECITABINE,DNMT1,CHEMBL1993,INHIBITOR,DNA (cytosine-5)-methyltransferase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201129,DECITABINE
+CHEMBL1201081,METHYLPREDNISOLONE SODIUM SUCCINATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201265,METHYLPREDNISOLONE HEMISUCCINATE
+CHEMBL1201014,PREDNISOLONE SODIUM PHOSPHATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201231,PREDNISOLONE PHOSPHORIC ACID
+CHEMBL1201477,POLYESTRADIOL PHOSPHATE,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_only,CHEMBL1201477,POLYESTRADIOL PHOSPHATE
+CHEMBL1201139,MEGESTROL ACETATE,PGR,CHEMBL208,AGONIST,Progesterone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201139,MEGESTROL ACETATE
+CHEMBL1201550,DENILEUKIN DIFTITOX,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201550,DENILEUKIN DIFTITOX
+CHEMBL1201101,TESTOSTERONE CYPIONATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201101,TESTOSTERONE CYPIONATE
+CHEMBL1200940,METOCLOPRAMIDE HYDROCHLORIDE,HTR4,CHEMBL1875,AGONIST,Serotonin 4 (5-HT4) receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL86,METOCLOPRAMIDE
+CHEMBL1201583,BEVACIZUMAB,VEGFA,CHEMBL1783,INHIBITOR,Vascular endothelial growth factor A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201583,BEVACIZUMAB
+CHEMBL1201566,DARBEPOETIN ALFA,EPOR,CHEMBL1817,AGONIST,Erythropoietin receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201566,DARBEPOETIN ALFA
+CHEMBL1201585,TRASTUZUMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201585,TRASTUZUMAB
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1201827,PANITUMUMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL1201827,PANITUMUMAB
+CHEMBL1201577,CETUXIMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201577,CETUXIMAB
+CHEMBL1252,ABARELIX,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_only,CHEMBL1252,ABARELIX
+CHEMBL1201740,NILOTINIB HYDROCHLORIDE MONOHYDRATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL255863,NILOTINIB
+CHEMBL1237080,GRANISETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL289469,GRANISETRON
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1201567,FILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201567,FILGRASTIM
+CHEMBL1201568,PEGFILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201568,PEGFILGRASTIM
+CHEMBL131,PREDNISOLONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL131,PREDNISOLONE
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,LCK,CHEMBL258,INHIBITOR,Tyrosine-protein kinase LCK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1201746,PRALATREXATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201746,PRALATREXATE
+CHEMBL135,ESTRADIOL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL135,ESTRADIOL
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1229517,VEMURAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,Indicated for mutated form - V600E,oncology_matches_or_exceeds_max_other_phase,CHEMBL1229517,VEMURAFENIB
+CHEMBL1274,NILUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_only,CHEMBL1274,NILUTAMIDE
+CHEMBL1201587,ALEMTUZUMAB,CD52,CHEMBL1912,INHIBITOR,CAMPATH-1 antigen inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201587,ALEMTUZUMAB
+CHEMBL1201782,FOSAPREPITANT DIMEGLUMINE,TACR1,CHEMBL249,ANTAGONIST,Neurokinin 1 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1199324,FOSAPREPITANT
+CHEMBL1201573,OPRELVEKIN,IL11RA,CHEMBL2050,AGONIST,Interleukin 11 receptor alpha agonist,complex with beta but only associcates on ligand binding so excluded,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201573,OPRELVEKIN
+CHEMBL1237023,DENOSUMAB,TNFSF11,CHEMBL2364162,INHIBITOR,Tumor necrosis factor ligand superfamily member 11 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1237023,DENOSUMAB
+CHEMBL1282,IMIQUIMOD,TLR7,CHEMBL5936,AGONIST,Toll-like receptor 7 agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1282,IMIQUIMOD
+CHEMBL1201576,RITUXIMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"Acts through engagement of immune effector cells, directly activating intracellular death signaling pathways and/or activation of the complement cascade.",oncology_matches_or_exceeds_max_other_phase,CHEMBL1201576,RITUXIMAB
+CHEMBL1201836,OFATUMUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201836,OFATUMUMAB
+CHEMBL1201733,PAZOPANIB HYDROCHLORIDE,ITK,CHEMBL2959,INHIBITOR,Tyrosine-protein kinase ITK/TSK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL477772,PAZOPANIB
+CHEMBL1287853,FEDRATINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Potent inhibitor of BRD4 (PMID: 24584101).,oncology_matches_or_exceeds_max_other_phase,CHEMBL1287853,FEDRATINIB
+CHEMBL1287853,FEDRATINIB,JAK2,CHEMBL2971,INHIBITOR,Tyrosine-protein kinase JAK2 inhibitor,Potent inhibitor of BRD4 (PMID: 24584101).,oncology_matches_or_exceeds_max_other_phase,CHEMBL1287853,FEDRATINIB
+CHEMBL1742982,AFLIBERCEPT,VEGFA,CHEMBL1783,INHIBITOR,Vascular endothelial growth factor A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1742982,AFLIBERCEPT
+CHEMBL1563,DAUNORUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL178,DAUNORUBICIN
+CHEMBL1417019,MITOXANTRONE HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL58,MITOXANTRONE
+CHEMBL1567,SUNITINIB MALATE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL1421,DASATINIB ANHYDROUS,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1421,DASATINIB ANHYDROUS
+CHEMBL1642,IMATINIB MESYLATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,"Mechanism_for_indication: Precursor Cell Lymphoblastic Leukemia-Lymphoma, Leukemia, Myelogenous, Chronic, BCR-ABL Positive",oncology_matches_or_exceeds_max_other_phase,CHEMBL941,IMATINIB
+CHEMBL1720,PALONOSETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1189679,PALONOSETRON
+CHEMBL1580,PENTOSTATIN,ADA,CHEMBL1910,INHIBITOR,Adenosine deaminase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1580,PENTOSTATIN
+CHEMBL1421,DASATINIB ANHYDROUS,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1421,DASATINIB ANHYDROUS
+CHEMBL1642,IMATINIB MESYLATE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,"Mechanism_for_indication: Dermatofibrosarcoma, Hypereosinophilic Syndrome, Myelodysplastic-Myeloproliferative Diseases",oncology_matches_or_exceeds_max_other_phase,CHEMBL941,IMATINIB
+CHEMBL1467,ALLOPURINOL,XDH,CHEMBL1929,INHIBITOR,Xanthine dehydrogenase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1467,ALLOPURINOL
+CHEMBL1421,DASATINIB ANHYDROUS,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1421,DASATINIB ANHYDROUS
+CHEMBL1567,SUNITINIB MALATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL1642,IMATINIB MESYLATE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,Mechanism_for_indication: Gastrointestinal Stromal Tumors,oncology_matches_or_exceeds_max_other_phase,CHEMBL941,IMATINIB
+CHEMBL1567,SUNITINIB MALATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL1399,ANASTROZOLE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1399,ANASTROZOLE
+CHEMBL1444,LETROZOLE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1444,LETROZOLE
+CHEMBL1489,AZACITIDINE,DNMT3A,CHEMBL1992,INHIBITOR,DNA (cytosine-5)-methyltransferase 3A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1489,AZACITIDINE
+CHEMBL1489,AZACITIDINE,DNMT1,CHEMBL1993,INHIBITOR,DNA (cytosine-5)-methyltransferase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1489,AZACITIDINE
+CHEMBL1670,MITOTANE,CYP11A1,CHEMBL2033,INHIBITOR,Cytochrome P450 11A1 inhibitor,,oncology_only,CHEMBL1670,MITOTANE
+CHEMBL1530428,DEXAMETHASONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1530428,DEXAMETHASONE ACETATE
+CHEMBL1650,CORTISONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1650,CORTISONE ACETATE
+CHEMBL1364144,METHYLPREDNISOLONE ACETATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1364144,METHYLPREDNISOLONE ACETATE
+CHEMBL1421,DASATINIB ANHYDROUS,EPHA2,CHEMBL2068,INHIBITOR,Ephrin type-A receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1421,DASATINIB ANHYDROUS
+CHEMBL1742982,AFLIBERCEPT,PGF,CHEMBL1697671,INHIBITOR,Placenta growth factor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1742982,AFLIBERCEPT
+CHEMBL1358,FULVESTRANT,ESR1,CHEMBL206,ANTAGONIST,Estrogen receptor alpha antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1358,FULVESTRANT
+CHEMBL1395,METHYLTESTOSTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1395,METHYLTESTOSTERONE
+CHEMBL1445,FLUOXYMESTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1445,FLUOXYMESTERONE
+CHEMBL1670,MITOTANE,CYP11B1,CHEMBL1908,INHIBITOR,Cytochrome P450 11B1 inhibitor,,oncology_only,CHEMBL1670,MITOTANE
+CHEMBL1471,APREPITANT,TACR1,CHEMBL249,ANTAGONIST,Neurokinin 1 receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1471,APREPITANT
+CHEMBL1742994,BRENTUXIMAB VEDOTIN,TNFRSF8,CHEMBL2364161,BINDING AGENT,Tumor necrosis factor receptor superfamily member 8 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1742994,BRENTUXIMAB VEDOTIN
+CHEMBL1567,SUNITINIB MALATE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL1607,TOPOTECAN HYDROCHLORIDE,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL84,TOPOTECAN
+CHEMBL1742992,BLINATUMOMAB,CD19,CHEMBL3390821,CROSS-LINKING AGENT,B-lymphocyte antigen CD19 cross-linking agent,,oncology_only,CHEMBL1742992,BLINATUMOMAB
+CHEMBL1743007,DARATUMUMAB,CD38,CHEMBL4660,INHIBITOR,Lymphocyte differentiation antigen CD38 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1743007,DARATUMUMAB
+CHEMBL1743010,ELOTUZUMAB,SLAMF7,CHEMBL3559386,INHIBITOR,SLAM family member 7 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1743010,ELOTUZUMAB
+CHEMBL1615779,IOBENGUANE I 131,SLC6A2,CHEMBL222,SUBSTRATE,Norepinephrine transporter substrate,"Is similar in structure to the neurotransmitter norepinephrine (NE) and is taken up by the NE transporter and accumulates in adrenergically innervated tissues, including tumors of neural crest origin that express high levels of surface NE transporter. Radiation causes cell death.",oncology_matches_or_exceeds_max_other_phase,CHEMBL818,IOBENGUANE
+CHEMBL1358,FULVESTRANT,ESR1,CHEMBL206,DEGRADER,Estrogen receptor degrader,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1358,FULVESTRANT
+CHEMBL2007641,PERTUZUMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2007641,PERTUZUMAB
+CHEMBL1743082,TRASTUZUMAB EMTANSINE,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,,oncology_only,CHEMBL1743082,TRASTUZUMAB EMTANSINE
+CHEMBL2028987,DEGARELIX ACETATE,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_only,CHEMBL415606,DEGARELIX
+CHEMBL1946170,REGORAFENIB,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL181,DIAZOXIDE,KCNJ11,CHEMBL1886,OPENER,"Potassium channel, inwardly rectifying, subfamily J, member 11 opener",,oncology_matches_or_exceeds_max_other_phase,CHEMBL181,DIAZOXIDE
+CHEMBL1908360,EVEROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1908360,EVEROLIMUS
+CHEMBL1946170,REGORAFENIB,RAF1,CHEMBL1906,INHIBITOR,Serine/threonine-protein kinase RAF inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1773,CAPECITABINE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1773,CAPECITABINE
+CHEMBL185,FLUOROURACIL,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL185,FLUOROURACIL
+CHEMBL2103744,MORPHINE SULFATE,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL70,MORPHINE
+CHEMBL2021430,DEXAMETHASONE SODIUM PHOSPHATE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1201302,DEXAMETHASONE PHOSPHORIC ACID
+CHEMBL18442,PLERIXAFOR,CXCR4,CHEMBL2107,PARTIAL AGONIST,C-X-C chemokine receptor type 4 partial agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL18442,PLERIXAFOR
+CHEMBL1946170,REGORAFENIB,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,MAPK11,CHEMBL3961,INHIBITOR,MAP kinase p38 beta inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,FGFR2,CHEMBL4142,INHIBITOR,Fibroblast growth factor receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,FRK,CHEMBL4223,INHIBITOR,Tyrosine-protein kinase FRK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL181,DIAZOXIDE,KCNJ8,CHEMBL4770,OPENER,"Potassium channel, inwardly rectifying, subfamily J, member 8 opener",,oncology_matches_or_exceeds_max_other_phase,CHEMBL181,DIAZOXIDE
+CHEMBL1946170,REGORAFENIB,DDR2,CHEMBL5122,INHIBITOR,Discoidin domain-containing receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,TEK,CHEMBL4128,INHIBITOR,Tyrosine-protein kinase TIE-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1789844,IPILIMUMAB,CTLA4,CHEMBL2364164,INHIBITOR,Cytotoxic T-lymphocyte protein 4 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1789844,IPILIMUMAB
+CHEMBL1946170,REGORAFENIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1743048,OBINUTUZUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"Obinutuzumab mediates B-cell lysis through engagement of immune effector cells, directly activating intracellular death signaling pathways and/or activation of the complement cascade.",oncology_matches_or_exceeds_max_other_phase,CHEMBL1743048,OBINUTUZUMAB
+CHEMBL1873475,IBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,Irreversible inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL1873475,IBRUTINIB
+CHEMBL1743062,RAMUCIRUMAB,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,,oncology_only,CHEMBL1743062,RAMUCIRUMAB
+CHEMBL1743047,NECITUMUMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL1743047,NECITUMUMAB
+CHEMBL2043437,GLASDEGIB,SMO,CHEMBL5971,ANTAGONIST,Smoothened homolog antagonist,Inhibits smoothened which is involved in hedgehog pathway signalling and inhibited tumor growth in a mouse model.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2043437,GLASDEGIB
+CHEMBL1800159,RELUGOLIX,GNRHR,CHEMBL1855,ANTAGONIST,Gonadotropin-releasing hormone receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1800159,RELUGOLIX
+CHEMBL1908391,MASITINIB,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,"Approved veterinary - 2012. Not recommended for approval (Negative opinion) in EU, phase 3 trials in US.",oncology_matches_or_exceeds_max_other_phase,CHEMBL1908391,MASITINIB
+CHEMBL1908391,MASITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,"Approved veterinary - 2012. Not recommended for approval (Negative opinion) in EU, phase 3 trials in US.",oncology_matches_or_exceeds_max_other_phase,CHEMBL1908391,MASITINIB
+CHEMBL2035187,PACRITINIB,JAK2,CHEMBL2971,INHIBITOR,Tyrosine-protein kinase JAK2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2035187,PACRITINIB
+CHEMBL2035187,PACRITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2035187,PACRITINIB
+CHEMBL1743043,MOXETUMOMAB PASUDOTOX,CD22,CHEMBL3218,BINDING AGENT,CD22 binding agent,"The Fv at the amino terminus binds to CD22 present on the B-cell malignancy being targeted, and the carboxyl terminal lysine residue at position 613 is rapidly removed by plasma carboxypeptidase, generating a protein ending in REDL. Very soon after binding, the recombinant immunotoxin-CD22 complex is internalized through clathrin-coated pits into the endocytic compartment, where 2 steps occur: (i) reduction of the disulfide bond in domain II, and (ii) a furin-catalyzed cleavage in the middle of ",oncology_only,CHEMBL1743043,MOXETUMOMAB PASUDOTOX
+CHEMBL1743049,OLARATUMAB,PDGFRA,CHEMBL2007,ANTAGONIST,Platelet-derived growth factor receptor alpha antagonist,"Human immunoglobulin G subclass 1 (IgG1) monoclonal antibody that binds to PDGFRalpha and blocks the PDGF-AA, PDGF-BB, and PDGF-CC ligands from binding to the receptor. ",oncology_only,CHEMBL1743049,OLARATUMAB
+CHEMBL1743082,TRASTUZUMAB EMTANSINE,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,,oncology_only,CHEMBL1743082,TRASTUZUMAB EMTANSINE
+CHEMBL1743041,MOGAMULIZUMAB,CCR4,CHEMBL2414,CROSS-LINKING AGENT,C-C chemokine receptor type 4 cross-linking agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1743041,MOGAMULIZUMAB
+CHEMBL178,DAUNORUBICIN,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL178,DAUNORUBICIN
+CHEMBL1743043,MOXETUMOMAB PASUDOTOX,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,"The Fv at the amino terminus binds to CD22 present on the B-cell malignancy being targeted, and the carboxyl terminal lysine residue at position 613 is rapidly removed by plasma carboxypeptidase, generating a protein ending in REDL. Very soon after binding, the recombinant immunotoxin-CD22 complex is internalized through clathrin-coated pits into the endocytic compartment, where 2 steps occur: (i) reduction of the disulfide bond in domain II, and (ii) a furin-catalyzed cleavage in the middle of ",oncology_only,CHEMBL1743043,MOXETUMOMAB PASUDOTOX
 CHEMBL1983268,ENTRECTINIB,ROS1,CHEMBL5568,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor,"TRK, ROS1, or ALK kinase fusion proteins can cause abherrent signalling and cell proliferation. 
-Entrectinib demonstrated in vitro and in vivo inhibition of cancer cell lines harboring NTRK, ROS1, and ALK fusion genes. ",oncology_only
+Entrectinib demonstrated in vitro and in vivo inhibition of cancer cell lines harboring NTRK, ROS1, and ALK fusion genes. ",oncology_only,CHEMBL1983268,ENTRECTINIB
 CHEMBL1983268,ENTRECTINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,"TRK, ROS1, or ALK kinase fusion proteins can cause abherrent signalling and cell proliferation. 
-Entrectinib demonstrated in vitro and in vivo inhibition of cancer cell lines harboring NTRK, ROS1, and ALK fusion genes. ",oncology_only
-CHEMBL1946170,REGORAFENIB,EPHA2,CHEMBL2068,INHIBITOR,Ephrin type-A receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1946170,REGORAFENIB,NTRK1,CHEMBL2815,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL20883,TEGAFUR,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2103868,CABOZANTINIB S-MALATE,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,"Multi-kinase inhibitor; Cabozantinib (XL184) is a potent inhibitor of MET and VEGFR2 that also inhibits RET, KIT, AXL, and FLT3, all of which have been implicated in tumor pathogenesis (PMID: 21926191)",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105741,TRAMETINIB DIMETHYL SULFOXIDE,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105741,TRAMETINIB DIMETHYL SULFOXIDE,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2103868,CABOZANTINIB S-MALATE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,"Multi-kinase inhibitor; Cabozantinib (XL184) is a potent inhibitor of MET and VEGFR2 that also inhibits RET, KIT, AXL, and FLT3, all of which have been implicated in tumor pathogenesis (PMID: 21926191)",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105729,DABRAFENIB MESYLATE,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,targets radiotherapy to cell(via tiuxetan),oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105712,AFATINIB DIMALEATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only
-CHEMBL2105712,AFATINIB DIMALEATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only
-CHEMBL2105712,AFATINIB DIMALEATE,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only
-CHEMBL2107067,TESTOSTERONE UNDECANOATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108738,NIVOLUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105719,DACOMITINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only
-CHEMBL2105719,DACOMITINIB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only
-CHEMBL2105719,DACOMITINIB,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only
-CHEMBL2108611,INOTUZUMAB OZOGAMICIN,CD22,CHEMBL3218,BINDING AGENT,CD22 binding agent,"Whenit binds to the CD22 antigen on malignant B-cells, it is internalized into the cell, where the cytotoxic agent calicheamicin is released to destroy the cell.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108658,TREMELIMUMAB,CTLA4,CHEMBL2364164,INHIBITOR,Cytotoxic T-lymphocyte protein 4 inhibitor,"Blocks the binding of the antigen-presenting cell ligands B7.1 and B7.2 to CTLA-4, resulting in inhibition of B7-CTLA-4-mediated downregulation of T-cell activation.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2107354,MIFAMURTIDE,NOD2,CHEMBL1293266,OTHER,Nucleotide-binding oligomerization domain-containing protein 2 other,Immunostimulant,oncology_only
-CHEMBL2109427,ZOLBETUXIMAB,CLDN18,CHEMBL3712859,BINDING AGENT,Claudin-18 binding agent,"Antibody drug conjugates (ADCs), coupled to a cytotoxic agent.",oncology_only
-CHEMBL2109036,IGOVOMAB,MUC16,CHEMBL3580482,BINDING AGENT,Mucin-16 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2110824,BUSERELIN,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,"Buserelin, a gonadotropin-releasing hormone (GnRH) agonist, is a therapeutic drug suppressing the release of Luteinizing hormone (LH) and Follicle-stimulating hormone (FSH). Initial interaction of buserelin with the GnRH receptor induces release of FSH and LH by gonadotrophes. Long-term exposure to constant levels of buserelin, rather than endogenous pulses, leads to downregulation of the GnRH receptors and subsequent suppression of the pituitary release of LH and FSH.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"One way to enhance the effectiveness of monoclonal antibodies is to chelate radionuclides, such as yttrium-90 ((90)Y), to the antibody. (90)Y is a high-energy, beta-emitting radioisotope that delivers most of its radiation over a path length of 2 to 5 mm. Therefore, the antibody, Ibritumomab, binds to the CD20 antigen, found on the surface of normal and malignant B cells, and delivers or targets the radiation only to CD20+ cells, sparing normal cells (and B cell precursors) from the radiation.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108581,CATUMAXOMAB,EPCAM,CHEMBL3580493,CROSS-LINKING AGENT,Epithelial cell adhesion molecule cross-linking agent,"Catumaxomab is a trifunctional bispecific monoclonal antibody with potential antineoplastic activity. Catumaxomab has two antigen-recognition sites: one for human CD3, a T cell surface antigen; and one for human epithelial cell adhesion molecule (EpCAM), a cell surface antigen expressed by a variety of epithelial tumor cells. In addition, the modified Fc portion of this antibody binds Fc receptors on antingen presenting cells (APCs) such as macrophages and dendritic cells (DCs). Catumaxomab brings T cells, EpCAM-expressing epithelial tumor cells and APCs together into tricellular complexes, which may result in a potent cytotoxic T-lymphocyte (CTL) response against EpCAM-expressing epithelial tumor cells. Fc-mediated binding of APCs in the tricellular complex potentiates EpCAM antigen presentation to T cells and the activation of anti-tumor cytotoxic T cell functions.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108253,ARCITUMOMAB,CEACAM5,CHEMBL3712881,BINDING AGENT,Carcinoembryonic antigen-related cell adhesion molecule 5 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109128,LENOGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105756,TIVOZANIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105756,TIVOZANIB HYDROCHLORIDE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2105709,QUIZARTINIB DIHYDROCHLORIDE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2368924,DOLASETRON MESYLATE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL289469,GRANISETRON,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3186492,ONDANSETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2360464,PEMETREXED DISODIUM,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL24828,VANDETANIB,SRC,CHEMBL267,INHIBITOR,Tyrosine-protein kinase SRC inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3244648,METHOTREXATE SODIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2360464,PEMETREXED DISODIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL271227,ABIRATERONE ACETATE,CYP17A1,CHEMBL3522,INHIBITOR,Cytochrome P450 17A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2360464,PEMETREXED DISODIUM,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL24828,VANDETANIB,PTK6,CHEMBL4601,INHIBITOR,Tyrosine-protein kinase BRK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL24828,VANDETANIB,TEK,CHEMBL4128,INHIBITOR,Tyrosine-protein kinase TIE-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2218896,NABILONE,CNR1,CHEMBL218,AGONIST,Cannabinoid CB1 receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL24828,VANDETANIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2403108,CERITINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2216870,IDELALISIB,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3137343,PEMBROLIZUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3137317,SONIDEGIB PHOSPHATE,SMO,CHEMBL5971,INHIBITOR,Smoothened homolog inhibitor,,oncology_only
-CHEMBL2364607,COBIMETINIB FUMARATE,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Reversible inhibitor of mitogen-activated protein kinase (MAPK)/extracellular signal regulated kinase 1 (MEK1) and MEK2,oncology_only
-CHEMBL2364607,COBIMETINIB FUMARATE,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Reversible inhibitor of mitogen-activated protein kinase (MAPK)/extracellular signal regulated kinase 1 (MEK1) and MEK2,oncology_only
-CHEMBL2396661,ALPELISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL313972,MASOPROCOL,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only
-CHEMBL313972,MASOPROCOL,IGF1R,CHEMBL1957,INHIBITOR,Insulin-like growth factor I receptor inhibitor,,oncology_only
-CHEMBL3188267,CAPMATINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,Certain mutations in MET can lead to exon 14 skipping and reduced negative regulation of the MET kinase. Capmatinib exhibits anticancer activity in MET-driven cancer cell lines by inhibiting downstream MET signalling.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3183409,APALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3187723,BINIMETINIB,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Non-ATP-competitive allosteric inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3187723,BINIMETINIB,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Non-ATP-competitive allosteric inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2146883,COBIMETINIB,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Approved in Switzerland 2015 for use in combination with vemurafenib as a treatment for patients with advanced melanoma.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2146883,COBIMETINIB,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Approved in Switzerland 2015 for use in combination with vemurafenib as a treatment for patients with advanced melanoma.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3137309,VENETOCLAX,BCL2,CHEMBL4860,INHIBITOR,Apoptosis regulator Bcl-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3137318,TALAZOPARIB TOSYLATE,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_only
-CHEMBL3137318,TALAZOPARIB TOSYLATE,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_only
-CHEMBL225071,RALTITREXED,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,Also leads to an enhanced local production of antithrombotic prostaglandins. This mechanism provides potent antithrombotic action without affecting systemic haemostasis.,oncology_only
-CHEMBL2364649,MARGETUXIMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Antibody-dependent cell-mediated cytotoxicity (ADCC).,oncology_only
-CHEMBL3301587,DURVALUMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,Blocks PD-L1 binding to PD-1 (IC50 0.1 nM) and CD80 (IC50 0.04 nM).,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301582,POLATUZUMAB VEDOTIN,CD79B,CHEMBL3712852,BINDING AGENT,B-cell antigen receptor complex-associated protein beta chain binding agent,,oncology_only
-CHEMBL254328,ABIRATERONE,CYP17A1,CHEMBL3522,INHIBITOR,Cytochrome P450 17A1 inhibitor,"Abiraterone is converted by an enzyme to the more active Δ4-abiraterone (D4A). D4A inhibits 17α-hydroxylase/17,20-lyase (CYP17A1), 3β-hydroxysteroid dehydrogenase (3βHSD) and steroid-5α-reductase (SRD5A), which are required for 5α-dihydrotestosterone (DHT) synthesis. DHT promotes signaling by the androgen receptor and the development of castration-resistant prostate cancer. D4A also antagonizes the androgen receptor.",oncology_only
-CHEMBL254328,ABIRATERONE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,"Abiraterone is converted by an enzyme to the more active Δ4-abiraterone (D4A). D4A inhibits 17α-hydroxylase/17,20-lyase (CYP17A1), 3β-hydroxysteroid dehydrogenase (3βHSD) and steroid-5α-reductase (SRD5A), which are required for 5α-dihydrotestosterone (DHT) synthesis. DHT promotes signaling by the androgen receptor and the development of castration-resistant prostate cancer. D4A also antagonizes the androgen receptor.",oncology_only
-CHEMBL3286830,LORLATINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,"Active against ALK-driven tumors, inhibits ALK phosphorylation.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL3218576,COPANLISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3218576,COPANLISIB,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301574,TISAGENLECLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,T-cell immunotherapy. A patients T-cells are extracted and modified with a vector encoding an anti-CD19 chimeric antigen receptor (CAR) to eliminate CD19-expressing malignant and normal cells. The CAR is fused to intracellular signaling domains that initiate and enhance T-cell activity. ,oncology_matches_or_exceeds_max_other_phase
-CHEMBL225072,PEMETREXED,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL225072,PEMETREXED,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL225072,PEMETREXED,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL359744,DOXORUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL389621,HYDROCORTISONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL384467,DEXAMETHASONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL386630,TESTOSTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL34259,METHOTREXATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545063,OSIMERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Binds irreversibly to certain mutant forms of EGFR (T790M, L858R, and exon 19 deletion)",oncology_only
-CHEMBL3707320,ALECTINIB HYDROCHLORIDE,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_only
-CHEMBL3707320,ALECTINIB HYDROCHLORIDE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_only
-CHEMBL3786343,OLMUTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,EGFR mutant selective including both activating mutations and T790M (PMID: 26508839). Covalent binder (PMID: 27357069).,oncology_only
-CHEMBL3545311,BRIGATINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,Inhibits ALK and EGFR gatekeeper mutants. Does not inhibit wild type (native) EGFR.,oncology_only
-CHEMBL3545311,BRIGATINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Inhibits ALK and EGFR gatekeeper mutants. Does not inhibit wild type (native) EGFR.,oncology_only
-CHEMBL3301610,ABEMACICLIB,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301610,ABEMACICLIB,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3813873,PEXIDARTINIB,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,Overexpression of the CSF1R ligand promotes tumor cell proliferation which is inhibited by pexidartinib in CSF1R-dependent tumors. Pexidartinib inhibited a CSF1R dependent cell line in vivo.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3813873,PEXIDARTINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3813873,PEXIDARTINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3402762,TEPOTINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301622,GILTERITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Inhibits FLT3 signalling and proliferation and induces apoptosis in leukemia cells expressing FLT3-ITD.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301622,GILTERITINIB,AXL,CHEMBL4895,INHIBITOR,Tyrosine-protein kinase receptor UFO inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3353410,OSIMERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Binds irreversibly to certain mutant forms of EGFR (T790M, L858R, and exon 19 deletion)",oncology_only
-CHEMBL3301612,ENCORAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,Selective for mutation containing BRAF (V600E mutation) with little or no activity against wild-type BRAF.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3707227,ATEZOLIZUMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545185,SELINEXOR,XPO1,CHEMBL5661,INHIBITOR,Exportin-1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3833373,AVELUMAB,CD274,CHEMBL3580522,OTHER,Programmed cell death 1 ligand 1 other,"Avelumab binds to PD-L1 and prevents the interaction of PD-L1 with its receptor programmed cell death protein 1 (PD-1). This inhibits the activation of PD-1 and its downstream signalling pathways. This results in the activation of cytotoxic T-lymphocytes (CTLs) targeted to PD-L1-overexpressing tumor cells. In addition, avelumab induces an antibody-dependent cellular cytotoxic (ADCC) response against PD-L1-expressing tumor cells.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL3707266,RIBOCICLIB SUCCINATE,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_only
-CHEMBL3707266,RIBOCICLIB SUCCINATE,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_only
-CHEMBL3545132,MIRVETUXIMAB SORAVTANSINE,FOLR1,CHEMBL2121,BINDING AGENT,Folate receptor alpha binding agent,,oncology_only
-CHEMBL3545131,ISATUXIMAB,CD38,CHEMBL4660,INHIBITOR,Lymphocyte differentiation antigen CD38 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545262,SACITUZUMAB GOVITECAN,TACSTD2,CHEMBL3856163,BINDING AGENT,Tumor-associated calcium signal transducer 2 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3707348,ACALABRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545068,COPANLISIB HYDROCHLORIDE,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545068,COPANLISIB HYDROCHLORIDE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3301603,GILTERITINIB FUMARATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Inhibits FLT3 signalling and proliferation and induces apoptosis in leukemia cells expressing FLT3-ITD.,oncology_only
-CHEMBL3301603,GILTERITINIB FUMARATE,AXL,CHEMBL4895,INHIBITOR,Tyrosine-protein kinase receptor UFO inhibitor,,oncology_only
-CHEMBL3545262,SACITUZUMAB GOVITECAN,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,"Binds TROP-2 on cancer cells and is internalised. Hydrolysis of the linker releases SN-38, a topoisomerase I inhibitor, that causes DNA damage and cell death.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL3833384,EFLAPEGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989514,IRINOTECAN HYDROCHLORIDE,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL413,SIROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL411,DIETHYLSTILBESTROL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_only
-CHEMBL3989569,IBANDRONATE SODIUM,FDPS,CHEMBL1782,INHIBITOR,Farnesyl diphosphate synthase inhibitor,"Binds to the bone matrix (hydroxyapatite), and when the bone starts to be reabsorbed the compound is released and taken up by osteoclasts, inhibiting protein prenylation of the GTPases involved in the formation of the ruffled border",oncology_matches_or_exceeds_max_other_phase
-CHEMBL409,BICALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4208229,ASCIMINIB,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,"ABL001 binds to a pocket on the BCR-ABL kinase domain that is normally occupied by the myristoylated N-terminus of ABL1 (""ABL001, a potent allosteric inhibitor of BCR-ABL, prevents emergence of resistant disease when administered in combination with nilotinib in an in vivo murine model of chronic myeloid leukemia"". Blood. 2014;124(21) [abstract 398])",oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989868,TUCATINIB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989869,UMBRALISIB TOSYLATE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297185,DAROLUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_only
-CHEMBL3989931,ENASIDENIB MESYLATE,IDH2,CHEMBL3991501,INHIBITOR,"Isocitrate dehydrogenase [NADP], mitochondrial inhibitor",,oncology_only
-CHEMBL3989958,IVOSIDENIB,IDH1,CHEMBL2007625,INHIBITOR,Isocitrate dehydrogenase [NADP] cytoplasmic inhibitor,Inhibits isocitrate dehydrogenase 1 resulting in decreased 2-hydroxyglutarate levels and induced myloid differentiation.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,Overexpression of the CSF1R ligand promotes tumor cell proliferation which is inhibited by pexidartinib in CSF1R-dependent tumors. Pexidartinib inhibited a CSF1R dependent cell line in vivo.,oncology_only
-CHEMBL3989921,NERATINIB MALEATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only
-CHEMBL3989921,NERATINIB MALEATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only
-CHEMBL3989921,NERATINIB MALEATE,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only
-CHEMBL3989922,NIRAPARIB TOSYLATE MONOHYDRATE,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_only
-CHEMBL3989922,NIRAPARIB TOSYLATE MONOHYDRATE,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_only
-CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_only
-CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_only
-CHEMBL3936761,ZANUBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,Forms an active site covalent bond with the target kinase. Inhibition of BTK on B-cells impacts downstream signalling effects such as B-cell proliferation.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989989,AXICABTAGENE CILOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,T cell immunotherapy. A patients T cells are extracted and modified with a vector that encodes an anti-CD19 chimeric antigen receptor (CAR) to bind and eliminate CD19-expressing cancer cells and normal B cell. The CAR is fused to domains that enhance T-cell activity.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4204794,AVAPRITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,"Receptor tyrosine kinases have a role in cell proliferation and are targeted by cancer chemotherapy. Avapritinib inhibits autophosphorylation in KIT D816V and PDGFRA D842V mutants (IC50 of 4 nM and 30 nM, respectively) in vitro and was active in a mouse xenograft model.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL4204794,AVAPRITINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,"Receptor tyrosine kinases have a role in cell proliferation and are targeted by cancer chemotherapy. Avapritinib inhibits autophosphorylation in KIT D816V and PDGFRA D842V mutants (IC50 of 4 nM and 30 nM, respectively) in vitro and was active in a mouse xenograft model.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL4216467,RIPRETINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_only
-CHEMBL4216467,RIPRETINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,,oncology_only
-CHEMBL3989937,CAPMATINIB HYDROCHLORIDE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,Certain mutations in MET can lead to exon 14 skipping and reduced negative regulation of the MET kinase. Capmatinib exhibits anticancer activity in MET-driven cancer cell lines by inhibiting downstream MET signalling.,oncology_only
-CHEMBL3989931,ENASIDENIB MESYLATE,IDH2,CHEMBL3991501,INHIBITOR,"Isocitrate dehydrogenase [NADP], mitochondrial inhibitor",,oncology_only
-CHEMBL3989869,UMBRALISIB TOSYLATE,CSNK1E,CHEMBL4937,INHIBITOR,Casein kinase I epsilon inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989869,UMBRALISIB TOSYLATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989962,PEMETREXED TROMETHAMINE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only
-CHEMBL3989962,PEMETREXED TROMETHAMINE,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only
-CHEMBL4303669,ZOLEDRONIC ACID,FDPS,CHEMBL1782,INHIBITOR,Farnesyl diphosphate synthase inhibitor,"Binds to the bone matrix (hydroxyapatite), and when the bone starts to be reabsorbed the compound is released and taken up by osteoclasts, inhibiting protein prenylation of the GTPases involved in the formation of the ruffled border",oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297534,GLASDEGIB MALEATE,SMO,CHEMBL5971,ANTAGONIST,Smoothened homolog antagonist,Inhibits smoothened which is involved in hedgehog pathway signalling and inhibited tumor growth in a mouse model.,oncology_only
-CHEMBL4297573,TAGRAXOFUSP,IL3RA,CHEMBL3712987,BINDING AGENT,Interleukin-3 receptor subunit alpha binding agent,CD123 directed cytotoxin. ,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297573,TAGRAXOFUSP,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,CD123 directed cytotoxin. ,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297723,CEMIPLIMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,Binds to the T-cell PD-1 receptor preventing it's interaction with the PD-L1 and PD-L2 ligands and removing inhibition of immune response. ,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297844,TRASTUZUMAB DERUXTECAN,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,"The antibody binds to HER2-expressing tumor cells, is internalised and the small molecule DXd is released. DXd causes DNA damage and apoptotic cell death. Approval based on tumor response rate and duration of response.",oncology_only
-CHEMBL4297844,TRASTUZUMAB DERUXTECAN,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,"The antibody binds to HER2-expressing tumor cells, is internalised and the small molecule DXd is released. DXd causes DNA damage and apoptotic cell death. Approval based on tumor response rate and duration of response.",oncology_only
-CHEMBL4297522,PEMIGATINIB,FGFR2,CHEMBL4142,INHIBITOR,Fibroblast growth factor receptor 2 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297610,OLUTASIDENIB,IDH1,CHEMBL2007625,INHIBITOR,Isocitrate dehydrogenase [NADP] cytoplasmic inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298209,BELANTAMAB MAFODOTIN,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,"Binds to BCMA on normal B lymphocytes and multiple myeloma cells, is internalised and MMAF is released by proteolytic cleavage. MMAF binds microtubules leading to apoptosis.",oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298047,TAFASITAMAB,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,Antibody mediated B-cell lysis through apoptosis and immune effector mechanisms,oncology_only
-CHEMBL4297522,PEMIGATINIB,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297522,PEMIGATINIB,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297841,TISOTUMAB VEDOTIN,F3,CHEMBL4081,BINDING AGENT,Coagulation factor III binding agent,,oncology_only
-CHEMBL4298124,DOSTARLIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298037,RETIFANLIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_only
-CHEMBL4297778,LONCASTUXIMAB TESIRINE,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297843,TORIPALIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298199,IDECABTAGENE VICLEUCEL,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,T cell immunotherapy product (CAR-T),oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297990,TEBENTAFUSP,PMEL,CHEMBL3712988,BINDING AGENT,Melanocyte protein PMEL binding agent,,oncology_only
-CHEMBL4297840,TISLELIZUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297774,AMIVANTAMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL4298092,GLOFITAMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only
-CHEMBL4297774,AMIVANTAMAB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_only
-CHEMBL4297788,MOSUNETUZUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only
-CHEMBL4297809,ELRANATAMAB,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,Directs cytotoxic T-cells to tumours,oncology_only
-CHEMBL4297729,COSIBELIMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,,oncology_only
-CHEMBL4297950,EFBEMALENOGRASTIM ALFA,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298138,REPOTRECTINIB,NTRK1,CHEMBL2815,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298138,REPOTRECTINIB,NTRK2,CHEMBL4898,INHIBITOR,Neurotrophic tyrosine kinase receptor type 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298138,REPOTRECTINIB,ROS1,CHEMBL5568,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298138,REPOTRECTINIB,NTRK3,CHEMBL5608,INHIBITOR,NT-3 growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL46,ONDANSETRON,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL473417,VISMODEGIB,SMO,CHEMBL5971,INHIBITOR,Smoothened homolog inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL465,DRONABINOL,CNR1,CHEMBL218,AGONIST,Cannabinoid CB1 receptor agonist,CB1 mediates the effect in appetite stimulation,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594230,LIPEGFILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594260,TAZEMETOSTAT HYDROBROMIDE,EZH2,CHEMBL2189110,INHIBITOR,Histone-lysine N-methyltransferase EZH2 inhibitor,,oncology_only
-CHEMBL4559134,SELPERCATINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594618,BREXUCABTAGENE AUTOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,A patients T-cells are harvested and modified to express a CAR comprising an anti-CD19 fragment linked to CD28 and CD3-zeta co-stimulatory domains. Re-introduced cells recognize and eliminate CD19-expressing target cells inc. cancer cells.,oncology_only
-CHEMBL4582651,PRALSETINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,"Inhibits wild-type and oncogenic RET fusions and mutations (CCDC6-RET, RET V804L, RET V804M, RET M918T) with IC50s < 0.5 nM. Mutations can drive tumorigenesis. ",oncology_only
-CHEMBL4594292,TEPOTINIB HYDROCHLORIDE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_only
-CHEMBL4594535,SUGEMALIMAB,CD274,CHEMBL3580522,BINDING AGENT,Programmed cell death 1 ligand 1 binding agent,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650215,INAVOLISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_only
-CHEMBL4535757,SOTORASIB,KRAS,CHEMBL2189121,INHIBITOR,GTPase KRas inhibitor,Covalent inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650272,TRILACICLIB DIHYDROCHLORIDE,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,Myeloprotection therapy,oncology_only
-CHEMBL4585668,BELZUTIFAN,EPAS1,CHEMBL1744522,INHIBITOR,Endothelial PAS domain-containing protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650272,TRILACICLIB DIHYDROCHLORIDE,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,Myeloprotection therapy,oncology_only
-CHEMBL4650393,EPCORITAMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only
-CHEMBL4594350,ADAGRASIB,KRAS,CHEMBL2189121,INHIBITOR,GTPase KRas inhibitor,,oncology_only
-CHEMBL4594505,TECLISTAMAB,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,Directs cytotoxic T-cells to tumours,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650485,PIRTOBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594503,TALQUETAMAB,GPRC5D,CHEMBL4523925,BINDING AGENT,G-protein coupled receptor family C group 5 member D binding agent,Directs cytotoxic T-cells to tumours,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4802223,LEUPROLIDE MESYLATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_only
-CHEMBL4650319,MOBOCERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594406,LUTETIUM LU-177 VIPIVOTIDE TETRAXETAN,FOLH1,CHEMBL1892,BINDING AGENT,Glutamate carboxypeptidase II binding agent,,oncology_only
-CHEMBL4650256,ZANIDATAMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only
-CHEMBL4802239,MOBOCERTINIB SUCCINATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL4594293,ACALABRUTINIB MALEATE,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_only
-CHEMBL4594273,ELACESTRANT HYDROCHLORIDE,ESR1,CHEMBL206,DEGRADER,Estrogen receptor alpha degrader,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4802263,CILTACABTAGENE AUTOLEUCEL,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,"Patient derived T cells with a transgene encoding a chimeric antigen receptor (CAR) against B-cell maturation antigen (BCMA or BCM), also known as tumor necrosis factor receptor superfamily member 17 (TNFRSF17)",oncology_only
-CHEMBL4802254,AFAMITRESGENE AUTOLEUCEL,MAGEA4,CHEMBL4296022,BINDING AGENT,Melanoma-associated antigen 4 binding agent,T cell immunotherapy product consisting of genetically modified autologous CD4 and CD8 positive T cells.,oncology_only
-CHEMBL5483015,ARSENIC TRIOXIDE,TXNRD1,CHEMBL1927,INHIBITOR,Thioredoxin reductase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL488,AMINOGLUTETHIMIDE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_only
-CHEMBL688,FENTANYL CITRATE,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL596,FENTANYL,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL488,AMINOGLUTETHIMIDE,CYP11A1,CHEMBL2033,INHIBITOR,Cytochrome P450 11A1 inhibitor,,oncology_only
-CHEMBL635,PREDNISONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL691,ETHINYL ESTRADIOL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL513,CARMUSTINE,GSR,CHEMBL2755,INHIBITOR,Glutathione reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL601719,CRIZOTINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL601719,CRIZOTINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL65375,TIPIRACIL HYDROCHLORIDE,TYMP,CHEMBL3106,INHIBITOR,Thymidine phosphorylase inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL608533,MIDOSTAURIN,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL608533,MIDOSTAURIN,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL608533,MIDOSTAURIN,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase
-CHEMBL518924,MAVORIXAFOR,CXCR4,CHEMBL2107,ANTAGONIST,C-X-C chemokine receptor type 4 antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,FLT1,CHEMBL1868,INHIBITOR,Vascular endothelial growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,FLT4,CHEMBL1955,INHIBITOR,Vascular endothelial growth factor receptor 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL535,SUNITINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL5315053,PEMETREXED MONOHYDRATE,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only
-CHEMBL5315053,PEMETREXED MONOHYDRATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only
-CHEMBL5315053,PEMETREXED MONOHYDRATE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_only
-CHEMBL5315125,DUVELISIB MONOHYDRATE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_only
-CHEMBL5315125,DUVELISIB MONOHYDRATE,PIK3CG,CHEMBL3267,INHIBITOR,PI3-kinase p110-gamma subunit inhibitor,,oncology_only
-CHEMBL5095440,OBECABTAGENE AUTOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,,oncology_only
-CHEMBL6068395,REVUMENIB CITRATE,MEN1,CHEMBL1615381,INHIBITOR,Menin inhibitor,,oncology_only
-CHEMBL6068329,PEMETREXED DIPOTASSIUM,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only
-CHEMBL6068329,PEMETREXED DIPOTASSIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only
-CHEMBL6068478,LAZERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL6068478,LAZERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL5095292,TARLATAMAB,DLL3,CHEMBL4630888,BINDING AGENT,Delta-like protein 3 binding agent,,oncology_only
-CHEMBL601719,CRIZOTINIB,ROS1,CHEMBL5568,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL601719,CRIZOTINIB,MST1R,CHEMBL2689,INHIBITOR,Macrophage-stimulating protein receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL98,VORINOSTAT,HDAC1,CHEMBL325,INHIBITOR,Histone deacetylase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL98,VORINOSTAT,HDAC3,CHEMBL1829,INHIBITOR,Histone deacetylase 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL939,GEFITINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only
-CHEMBL710,FINASTERIDE,SRD5A2,CHEMBL1856,INHIBITOR,Steroid 5-alpha-reductase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL98,VORINOSTAT,HDAC6,CHEMBL1865,INHIBITOR,Histone deacetylase 6 inhibitor,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL917,FLOXURIDINE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_only
-CHEMBL786,TAMOXIFEN CITRATE,ESR1,CHEMBL206,MODULATOR,Estrogen receptor alpha modulator,Mixed agonist/antagonist. Used to treat (ERα)–positive breast carcinoma and the alpha subform is the drug target.,oncology_matches_or_exceeds_max_other_phase
-CHEMBL717,MEDROXYPROGESTERONE ACETATE,PGR,CHEMBL208,AGONIST,Progesterone receptor agonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL806,FLUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase
-CHEMBL98,VORINOSTAT,HDAC2,CHEMBL1937,INHIBITOR,Histone deacetylase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase
+Entrectinib demonstrated in vitro and in vivo inhibition of cancer cell lines harboring NTRK, ROS1, and ALK fusion genes. ",oncology_only,CHEMBL1983268,ENTRECTINIB
+CHEMBL1946170,REGORAFENIB,EPHA2,CHEMBL2068,INHIBITOR,Ephrin type-A receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL1946170,REGORAFENIB,NTRK1,CHEMBL2815,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1946170,REGORAFENIB
+CHEMBL20883,TEGAFUR,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL20883,TEGAFUR
+CHEMBL2103868,CABOZANTINIB S-MALATE,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,"Multi-kinase inhibitor; Cabozantinib (XL184) is a potent inhibitor of MET and VEGFR2 that also inhibits RET, KIT, AXL, and FLT3, all of which have been implicated in tumor pathogenesis (PMID: 21926191)",oncology_matches_or_exceeds_max_other_phase,CHEMBL2105717,CABOZANTINIB
+CHEMBL2105741,TRAMETINIB DIMETHYL SULFOXIDE,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2103875,TRAMETINIB
+CHEMBL2105741,TRAMETINIB DIMETHYL SULFOXIDE,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2103875,TRAMETINIB
+CHEMBL2103868,CABOZANTINIB S-MALATE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,"Multi-kinase inhibitor; Cabozantinib (XL184) is a potent inhibitor of MET and VEGFR2 that also inhibits RET, KIT, AXL, and FLT3, all of which have been implicated in tumor pathogenesis (PMID: 21926191)",oncology_matches_or_exceeds_max_other_phase,CHEMBL2105717,CABOZANTINIB
+CHEMBL2105729,DABRAFENIB MESYLATE,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2028663,DABRAFENIB
+CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,targets radiotherapy to cell(via tiuxetan),oncology_matches_or_exceeds_max_other_phase,CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN
+CHEMBL2105712,AFATINIB DIMALEATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only,CHEMBL1173655,AFATINIB
+CHEMBL2105712,AFATINIB DIMALEATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only,CHEMBL1173655,AFATINIB
+CHEMBL2105712,AFATINIB DIMALEATE,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,"Afatinib covalently binds to the kinase domains of EGFR (ErbB1), HER2 (ErbB2), and HER4 (ErbB4) and irreversibly inhibits tyrosine kinase autophosphorylation, resulting in downregulation of ErbB signaling",oncology_only,CHEMBL1173655,AFATINIB
+CHEMBL2107067,TESTOSTERONE UNDECANOATE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2107067,TESTOSTERONE UNDECANOATE
+CHEMBL2108738,NIVOLUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2108738,NIVOLUMAB
+CHEMBL2105719,DACOMITINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL2105719,DACOMITINIB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL2105719,DACOMITINIB,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_only,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL2108611,INOTUZUMAB OZOGAMICIN,CD22,CHEMBL3218,BINDING AGENT,CD22 binding agent,"Whenit binds to the CD22 antigen on malignant B-cells, it is internalized into the cell, where the cytotoxic agent calicheamicin is released to destroy the cell.",oncology_matches_or_exceeds_max_other_phase,CHEMBL2108611,INOTUZUMAB OZOGAMICIN
+CHEMBL2108658,TREMELIMUMAB,CTLA4,CHEMBL2364164,INHIBITOR,Cytotoxic T-lymphocyte protein 4 inhibitor,"Blocks the binding of the antigen-presenting cell ligands B7.1 and B7.2 to CTLA-4, resulting in inhibition of B7-CTLA-4-mediated downregulation of T-cell activation.",oncology_matches_or_exceeds_max_other_phase,CHEMBL2108658,TREMELIMUMAB
+CHEMBL2107354,MIFAMURTIDE,NOD2,CHEMBL1293266,OTHER,Nucleotide-binding oligomerization domain-containing protein 2 other,Immunostimulant,oncology_only,CHEMBL2111100,MIFAMURTIDE ACID
+CHEMBL2109427,ZOLBETUXIMAB,CLDN18,CHEMBL3712859,BINDING AGENT,Claudin-18 binding agent,"Antibody drug conjugates (ADCs), coupled to a cytotoxic agent.",oncology_only,CHEMBL2109427,ZOLBETUXIMAB
+CHEMBL2109036,IGOVOMAB,MUC16,CHEMBL3580482,BINDING AGENT,Mucin-16 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2109036,IGOVOMAB
+CHEMBL2110824,BUSERELIN,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,"Buserelin, a gonadotropin-releasing hormone (GnRH) agonist, is a therapeutic drug suppressing the release of Luteinizing hormone (LH) and Follicle-stimulating hormone (FSH). Initial interaction of buserelin with the GnRH receptor induces release of FSH and LH by gonadotrophes. Long-term exposure to constant levels of buserelin, rather than endogenous pulses, leads to downregulation of the GnRH receptors and subsequent suppression of the pituitary release of LH and FSH.",oncology_matches_or_exceeds_max_other_phase,CHEMBL2110824,BUSERELIN
+CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,"One way to enhance the effectiveness of monoclonal antibodies is to chelate radionuclides, such as yttrium-90 ((90)Y), to the antibody. (90)Y is a high-energy, beta-emitting radioisotope that delivers most of its radiation over a path length of 2 to 5 mm. Therefore, the antibody, Ibritumomab, binds to the CD20 antigen, found on the surface of normal and malignant B cells, and delivers or targets the radiation only to CD20+ cells, sparing normal cells (and B cell precursors) from the radiation.",oncology_matches_or_exceeds_max_other_phase,CHEMBL2108667,YTTRIUM Y 90 IBRITUMOMAB TIUXETAN
+CHEMBL2108581,CATUMAXOMAB,EPCAM,CHEMBL3580493,CROSS-LINKING AGENT,Epithelial cell adhesion molecule cross-linking agent,"Catumaxomab is a trifunctional bispecific monoclonal antibody with potential antineoplastic activity. Catumaxomab has two antigen-recognition sites: one for human CD3, a T cell surface antigen; and one for human epithelial cell adhesion molecule (EpCAM), a cell surface antigen expressed by a variety of epithelial tumor cells. In addition, the modified Fc portion of this antibody binds Fc receptors on antingen presenting cells (APCs) such as macrophages and dendritic cells (DCs). Catumaxomab brings T cells, EpCAM-expressing epithelial tumor cells and APCs together into tricellular complexes, which may result in a potent cytotoxic T-lymphocyte (CTL) response against EpCAM-expressing epithelial tumor cells. Fc-mediated binding of APCs in the tricellular complex potentiates EpCAM antigen presentation to T cells and the activation of anti-tumor cytotoxic T cell functions.",oncology_matches_or_exceeds_max_other_phase,CHEMBL2108581,CATUMAXOMAB
+CHEMBL2108253,ARCITUMOMAB,CEACAM5,CHEMBL3712881,BINDING AGENT,Carcinoembryonic antigen-related cell adhesion molecule 5 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2108253,ARCITUMOMAB
+CHEMBL2109128,LENOGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2109128,LENOGRASTIM
+CHEMBL2105756,TIVOZANIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1289494,TIVOZANIB
+CHEMBL2105756,TIVOZANIB HYDROCHLORIDE,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1289494,TIVOZANIB
+CHEMBL2105709,QUIZARTINIB DIHYDROCHLORIDE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL2368924,DOLASETRON MESYLATE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2368925,DOLASETRON
+CHEMBL289469,GRANISETRON,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL289469,GRANISETRON
+CHEMBL3186492,ONDANSETRON HYDROCHLORIDE,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL46,ONDANSETRON
+CHEMBL2360464,PEMETREXED DISODIUM,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL24828,VANDETANIB,SRC,CHEMBL267,INHIBITOR,Tyrosine-protein kinase SRC inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL24828,VANDETANIB
+CHEMBL3244648,METHOTREXATE SODIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL34259,METHOTREXATE
+CHEMBL2360464,PEMETREXED DISODIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL271227,ABIRATERONE ACETATE,CYP17A1,CHEMBL3522,INHIBITOR,Cytochrome P450 17A1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL271227,ABIRATERONE ACETATE
+CHEMBL2360464,PEMETREXED DISODIUM,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL24828,VANDETANIB,PTK6,CHEMBL4601,INHIBITOR,Tyrosine-protein kinase BRK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL24828,VANDETANIB
+CHEMBL24828,VANDETANIB,TEK,CHEMBL4128,INHIBITOR,Tyrosine-protein kinase TIE-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL24828,VANDETANIB
+CHEMBL2218896,NABILONE,CNR1,CHEMBL218,AGONIST,Cannabinoid CB1 receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2218896,NABILONE
+CHEMBL24828,VANDETANIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL24828,VANDETANIB
+CHEMBL2403108,CERITINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2403108,CERITINIB
+CHEMBL2216870,IDELALISIB,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2216870,IDELALISIB
+CHEMBL3137343,PEMBROLIZUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3137343,PEMBROLIZUMAB
+CHEMBL3137317,SONIDEGIB PHOSPHATE,SMO,CHEMBL5971,INHIBITOR,Smoothened homolog inhibitor,,oncology_only,CHEMBL2105737,SONIDEGIB
+CHEMBL2364607,COBIMETINIB FUMARATE,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Reversible inhibitor of mitogen-activated protein kinase (MAPK)/extracellular signal regulated kinase 1 (MEK1) and MEK2,oncology_only,CHEMBL2146883,COBIMETINIB
+CHEMBL2364607,COBIMETINIB FUMARATE,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Reversible inhibitor of mitogen-activated protein kinase (MAPK)/extracellular signal regulated kinase 1 (MEK1) and MEK2,oncology_only,CHEMBL2146883,COBIMETINIB
+CHEMBL2396661,ALPELISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL2396661,ALPELISIB
+CHEMBL313972,MASOPROCOL,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only,CHEMBL313972,MASOPROCOL
+CHEMBL313972,MASOPROCOL,IGF1R,CHEMBL1957,INHIBITOR,Insulin-like growth factor I receptor inhibitor,,oncology_only,CHEMBL313972,MASOPROCOL
+CHEMBL3188267,CAPMATINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,Certain mutations in MET can lead to exon 14 skipping and reduced negative regulation of the MET kinase. Capmatinib exhibits anticancer activity in MET-driven cancer cell lines by inhibiting downstream MET signalling.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3188267,CAPMATINIB
+CHEMBL3183409,APALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3183409,APALUTAMIDE
+CHEMBL3187723,BINIMETINIB,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Non-ATP-competitive allosteric inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL3187723,BINIMETINIB
+CHEMBL3187723,BINIMETINIB,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Non-ATP-competitive allosteric inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL3187723,BINIMETINIB
+CHEMBL2146883,COBIMETINIB,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Approved in Switzerland 2015 for use in combination with vemurafenib as a treatment for patients with advanced melanoma.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2146883,COBIMETINIB
+CHEMBL2146883,COBIMETINIB,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Approved in Switzerland 2015 for use in combination with vemurafenib as a treatment for patients with advanced melanoma.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2146883,COBIMETINIB
+CHEMBL3137309,VENETOCLAX,BCL2,CHEMBL4860,INHIBITOR,Apoptosis regulator Bcl-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3137309,VENETOCLAX
+CHEMBL3137318,TALAZOPARIB TOSYLATE,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_only,CHEMBL3137320,TALAZOPARIB
+CHEMBL3137318,TALAZOPARIB TOSYLATE,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_only,CHEMBL3137320,TALAZOPARIB
+CHEMBL225071,RALTITREXED,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,Also leads to an enhanced local production of antithrombotic prostaglandins. This mechanism provides potent antithrombotic action without affecting systemic haemostasis.,oncology_only,CHEMBL225071,RALTITREXED
+CHEMBL2364649,MARGETUXIMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Antibody-dependent cell-mediated cytotoxicity (ADCC).,oncology_only,CHEMBL2364649,MARGETUXIMAB
+CHEMBL3301587,DURVALUMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,Blocks PD-L1 binding to PD-1 (IC50 0.1 nM) and CD80 (IC50 0.04 nM).,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301587,DURVALUMAB
+CHEMBL3301582,POLATUZUMAB VEDOTIN,CD79B,CHEMBL3712852,BINDING AGENT,B-cell antigen receptor complex-associated protein beta chain binding agent,,oncology_only,CHEMBL3301582,POLATUZUMAB VEDOTIN
+CHEMBL254328,ABIRATERONE,CYP17A1,CHEMBL3522,INHIBITOR,Cytochrome P450 17A1 inhibitor,"Abiraterone is converted by an enzyme to the more active Δ4-abiraterone (D4A). D4A inhibits 17α-hydroxylase/17,20-lyase (CYP17A1), 3β-hydroxysteroid dehydrogenase (3βHSD) and steroid-5α-reductase (SRD5A), which are required for 5α-dihydrotestosterone (DHT) synthesis. DHT promotes signaling by the androgen receptor and the development of castration-resistant prostate cancer. D4A also antagonizes the androgen receptor.",oncology_only,CHEMBL254328,ABIRATERONE
+CHEMBL254328,ABIRATERONE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,"Abiraterone is converted by an enzyme to the more active Δ4-abiraterone (D4A). D4A inhibits 17α-hydroxylase/17,20-lyase (CYP17A1), 3β-hydroxysteroid dehydrogenase (3βHSD) and steroid-5α-reductase (SRD5A), which are required for 5α-dihydrotestosterone (DHT) synthesis. DHT promotes signaling by the androgen receptor and the development of castration-resistant prostate cancer. D4A also antagonizes the androgen receptor.",oncology_only,CHEMBL254328,ABIRATERONE
+CHEMBL3286830,LORLATINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,"Active against ALK-driven tumors, inhibits ALK phosphorylation.",oncology_matches_or_exceeds_max_other_phase,CHEMBL3286830,LORLATINIB
+CHEMBL3218576,COPANLISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3218576,COPANLISIB
+CHEMBL3218576,COPANLISIB,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3218576,COPANLISIB
+CHEMBL3301574,TISAGENLECLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,T-cell immunotherapy. A patients T-cells are extracted and modified with a vector encoding an anti-CD19 chimeric antigen receptor (CAR) to eliminate CD19-expressing malignant and normal cells. The CAR is fused to intracellular signaling domains that initiate and enhance T-cell activity. ,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301574,TISAGENLECLEUCEL
+CHEMBL225072,PEMETREXED,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL225072,PEMETREXED,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL225072,PEMETREXED,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL225072,PEMETREXED
+CHEMBL359744,DOXORUBICIN HYDROCHLORIDE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL53463,DOXORUBICIN
+CHEMBL389621,HYDROCORTISONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL389621,HYDROCORTISONE
+CHEMBL384467,DEXAMETHASONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL384467,DEXAMETHASONE
+CHEMBL386630,TESTOSTERONE,AR,CHEMBL1871,AGONIST,Androgen Receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL386630,TESTOSTERONE
+CHEMBL34259,METHOTREXATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL34259,METHOTREXATE
+CHEMBL3545063,OSIMERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Binds irreversibly to certain mutant forms of EGFR (T790M, L858R, and exon 19 deletion)",oncology_only,CHEMBL3353410,OSIMERTINIB
+CHEMBL3707320,ALECTINIB HYDROCHLORIDE,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_only,CHEMBL1738797,ALECTINIB
+CHEMBL3707320,ALECTINIB HYDROCHLORIDE,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_only,CHEMBL1738797,ALECTINIB
+CHEMBL3786343,OLMUTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,EGFR mutant selective including both activating mutations and T790M (PMID: 26508839). Covalent binder (PMID: 27357069).,oncology_only,CHEMBL3786343,OLMUTINIB
+CHEMBL3545311,BRIGATINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,Inhibits ALK and EGFR gatekeeper mutants. Does not inhibit wild type (native) EGFR.,oncology_only,CHEMBL3545311,BRIGATINIB
+CHEMBL3545311,BRIGATINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Inhibits ALK and EGFR gatekeeper mutants. Does not inhibit wild type (native) EGFR.,oncology_only,CHEMBL3545311,BRIGATINIB
+CHEMBL3301610,ABEMACICLIB,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301610,ABEMACICLIB
+CHEMBL3301610,ABEMACICLIB,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301610,ABEMACICLIB
+CHEMBL3813873,PEXIDARTINIB,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,Overexpression of the CSF1R ligand promotes tumor cell proliferation which is inhibited by pexidartinib in CSF1R-dependent tumors. Pexidartinib inhibited a CSF1R dependent cell line in vivo.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3813873,PEXIDARTINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3813873,PEXIDARTINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3402762,TEPOTINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3402762,TEPOTINIB
+CHEMBL3301622,GILTERITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Inhibits FLT3 signalling and proliferation and induces apoptosis in leukemia cells expressing FLT3-ITD.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301622,GILTERITINIB
+CHEMBL3301622,GILTERITINIB,AXL,CHEMBL4895,INHIBITOR,Tyrosine-protein kinase receptor UFO inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301622,GILTERITINIB
+CHEMBL3353410,OSIMERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,"Binds irreversibly to certain mutant forms of EGFR (T790M, L858R, and exon 19 deletion)",oncology_only,CHEMBL3353410,OSIMERTINIB
+CHEMBL3301612,ENCORAFENIB,BRAF,CHEMBL5145,INHIBITOR,Serine/threonine-protein kinase B-raf inhibitor,Selective for mutation containing BRAF (V600E mutation) with little or no activity against wild-type BRAF.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3301612,ENCORAFENIB
+CHEMBL3707227,ATEZOLIZUMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3707227,ATEZOLIZUMAB
+CHEMBL3545185,SELINEXOR,XPO1,CHEMBL5661,INHIBITOR,Exportin-1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3545185,SELINEXOR
+CHEMBL3833373,AVELUMAB,CD274,CHEMBL3580522,OTHER,Programmed cell death 1 ligand 1 other,"Avelumab binds to PD-L1 and prevents the interaction of PD-L1 with its receptor programmed cell death protein 1 (PD-1). This inhibits the activation of PD-1 and its downstream signalling pathways. This results in the activation of cytotoxic T-lymphocytes (CTLs) targeted to PD-L1-overexpressing tumor cells. In addition, avelumab induces an antibody-dependent cellular cytotoxic (ADCC) response against PD-L1-expressing tumor cells.",oncology_matches_or_exceeds_max_other_phase,CHEMBL3833373,AVELUMAB
+CHEMBL3707266,RIBOCICLIB SUCCINATE,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_only,CHEMBL3545110,RIBOCICLIB
+CHEMBL3707266,RIBOCICLIB SUCCINATE,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_only,CHEMBL3545110,RIBOCICLIB
+CHEMBL3545132,MIRVETUXIMAB SORAVTANSINE,FOLR1,CHEMBL2121,BINDING AGENT,Folate receptor alpha binding agent,,oncology_only,CHEMBL3545132,MIRVETUXIMAB SORAVTANSINE
+CHEMBL3545131,ISATUXIMAB,CD38,CHEMBL4660,INHIBITOR,Lymphocyte differentiation antigen CD38 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3545131,ISATUXIMAB
+CHEMBL3545262,SACITUZUMAB GOVITECAN,TACSTD2,CHEMBL3856163,BINDING AGENT,Tumor-associated calcium signal transducer 2 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3545262,SACITUZUMAB GOVITECAN
+CHEMBL3707348,ACALABRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3707348,ACALABRUTINIB
+CHEMBL3545068,COPANLISIB HYDROCHLORIDE,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3218576,COPANLISIB
+CHEMBL3545068,COPANLISIB HYDROCHLORIDE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3218576,COPANLISIB
+CHEMBL3301603,GILTERITINIB FUMARATE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Inhibits FLT3 signalling and proliferation and induces apoptosis in leukemia cells expressing FLT3-ITD.,oncology_only,CHEMBL3301622,GILTERITINIB
+CHEMBL3301603,GILTERITINIB FUMARATE,AXL,CHEMBL4895,INHIBITOR,Tyrosine-protein kinase receptor UFO inhibitor,,oncology_only,CHEMBL3301622,GILTERITINIB
+CHEMBL3545262,SACITUZUMAB GOVITECAN,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,"Binds TROP-2 on cancer cells and is internalised. Hydrolysis of the linker releases SN-38, a topoisomerase I inhibitor, that causes DNA damage and cell death.",oncology_matches_or_exceeds_max_other_phase,CHEMBL3545262,SACITUZUMAB GOVITECAN
+CHEMBL3833384,EFLAPEGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3833384,EFLAPEGRASTIM
+CHEMBL3989514,IRINOTECAN HYDROCHLORIDE,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL481,IRINOTECAN
+CHEMBL413,SIROLIMUS,FKBP1A,CHEMBL1902,INHIBITOR,FK506-binding protein 1A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL413,SIROLIMUS
+CHEMBL411,DIETHYLSTILBESTROL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_only,CHEMBL411,DIETHYLSTILBESTROL
+CHEMBL3989569,IBANDRONATE SODIUM,FDPS,CHEMBL1782,INHIBITOR,Farnesyl diphosphate synthase inhibitor,"Binds to the bone matrix (hydroxyapatite), and when the bone starts to be reabsorbed the compound is released and taken up by osteoclasts, inhibiting protein prenylation of the GTPases involved in the formation of the ruffled border",oncology_matches_or_exceeds_max_other_phase,CHEMBL997,IBANDRONIC ACID
+CHEMBL409,BICALUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL409,BICALUTAMIDE
+CHEMBL4208229,ASCIMINIB,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,"ABL001 binds to a pocket on the BCR-ABL kinase domain that is normally occupied by the myristoylated N-terminus of ABL1 (""ABL001, a potent allosteric inhibitor of BCR-ABL, prevents emergence of resistant disease when administered in combination with nilotinib in an in vivo murine model of chronic myeloid leukemia"". Blood. 2014;124(21) [abstract 398])",oncology_matches_or_exceeds_max_other_phase,CHEMBL4208229,ASCIMINIB
+CHEMBL3989868,TUCATINIB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3989868,TUCATINIB
+CHEMBL3989869,UMBRALISIB TOSYLATE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3948730,UMBRALISIB
+CHEMBL4297185,DAROLUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_only,CHEMBL4297185,DAROLUTAMIDE
+CHEMBL3989931,ENASIDENIB MESYLATE,IDH2,CHEMBL3991501,INHIBITOR,"Isocitrate dehydrogenase [NADP], mitochondrial inhibitor",,oncology_only,CHEMBL3989908,ENASIDENIB
+CHEMBL3989958,IVOSIDENIB,IDH1,CHEMBL2007625,INHIBITOR,Isocitrate dehydrogenase [NADP] cytoplasmic inhibitor,Inhibits isocitrate dehydrogenase 1 resulting in decreased 2-hydroxyglutarate levels and induced myloid differentiation.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3989958,IVOSIDENIB
+CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,Overexpression of the CSF1R ligand promotes tumor cell proliferation which is inhibited by pexidartinib in CSF1R-dependent tumors. Pexidartinib inhibited a CSF1R dependent cell line in vivo.,oncology_only,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3989921,NERATINIB MALEATE,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL3989921,NERATINIB MALEATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL3989921,NERATINIB MALEATE,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL3989922,NIRAPARIB TOSYLATE MONOHYDRATE,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_only,CHEMBL1094636,NIRAPARIB
+CHEMBL3989922,NIRAPARIB TOSYLATE MONOHYDRATE,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_only,CHEMBL1094636,NIRAPARIB
+CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_only,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3989973,PEXIDARTINIB HYDROCHLORIDE,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_only,CHEMBL3813873,PEXIDARTINIB
+CHEMBL3936761,ZANUBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,Forms an active site covalent bond with the target kinase. Inhibition of BTK on B-cells impacts downstream signalling effects such as B-cell proliferation.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3936761,ZANUBRUTINIB
+CHEMBL3989989,AXICABTAGENE CILOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,T cell immunotherapy. A patients T cells are extracted and modified with a vector that encodes an anti-CD19 chimeric antigen receptor (CAR) to bind and eliminate CD19-expressing cancer cells and normal B cell. The CAR is fused to domains that enhance T-cell activity.,oncology_matches_or_exceeds_max_other_phase,CHEMBL3989989,AXICABTAGENE CILOLEUCEL
+CHEMBL4204794,AVAPRITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,"Receptor tyrosine kinases have a role in cell proliferation and are targeted by cancer chemotherapy. Avapritinib inhibits autophosphorylation in KIT D816V and PDGFRA D842V mutants (IC50 of 4 nM and 30 nM, respectively) in vitro and was active in a mouse xenograft model.",oncology_matches_or_exceeds_max_other_phase,CHEMBL4204794,AVAPRITINIB
+CHEMBL4204794,AVAPRITINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,"Receptor tyrosine kinases have a role in cell proliferation and are targeted by cancer chemotherapy. Avapritinib inhibits autophosphorylation in KIT D816V and PDGFRA D842V mutants (IC50 of 4 nM and 30 nM, respectively) in vitro and was active in a mouse xenograft model.",oncology_matches_or_exceeds_max_other_phase,CHEMBL4204794,AVAPRITINIB
+CHEMBL4216467,RIPRETINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_only,CHEMBL4216467,RIPRETINIB
+CHEMBL4216467,RIPRETINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,,oncology_only,CHEMBL4216467,RIPRETINIB
+CHEMBL3989937,CAPMATINIB HYDROCHLORIDE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,Certain mutations in MET can lead to exon 14 skipping and reduced negative regulation of the MET kinase. Capmatinib exhibits anticancer activity in MET-driven cancer cell lines by inhibiting downstream MET signalling.,oncology_only,CHEMBL3188267,CAPMATINIB
+CHEMBL3989931,ENASIDENIB MESYLATE,IDH2,CHEMBL3991501,INHIBITOR,"Isocitrate dehydrogenase [NADP], mitochondrial inhibitor",,oncology_only,CHEMBL3989908,ENASIDENIB
+CHEMBL3989869,UMBRALISIB TOSYLATE,CSNK1E,CHEMBL4937,INHIBITOR,Casein kinase I epsilon inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3948730,UMBRALISIB
+CHEMBL3989869,UMBRALISIB TOSYLATE,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3948730,UMBRALISIB
+CHEMBL3989962,PEMETREXED TROMETHAMINE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL3989962,PEMETREXED TROMETHAMINE,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL4303669,ZOLEDRONIC ACID,FDPS,CHEMBL1782,INHIBITOR,Farnesyl diphosphate synthase inhibitor,"Binds to the bone matrix (hydroxyapatite), and when the bone starts to be reabsorbed the compound is released and taken up by osteoclasts, inhibiting protein prenylation of the GTPases involved in the formation of the ruffled border",oncology_matches_or_exceeds_max_other_phase,CHEMBL924,ZOLEDRONIC ACID ANHYDROUS
+CHEMBL4297534,GLASDEGIB MALEATE,SMO,CHEMBL5971,ANTAGONIST,Smoothened homolog antagonist,Inhibits smoothened which is involved in hedgehog pathway signalling and inhibited tumor growth in a mouse model.,oncology_only,CHEMBL2043437,GLASDEGIB
+CHEMBL4297573,TAGRAXOFUSP,IL3RA,CHEMBL3712987,BINDING AGENT,Interleukin-3 receptor subunit alpha binding agent,CD123 directed cytotoxin. ,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297573,TAGRAXOFUSP
+CHEMBL4297573,TAGRAXOFUSP,EEF2,CHEMBL1795108,INHIBITOR,Elongation factor 2 inhibitor,CD123 directed cytotoxin. ,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297573,TAGRAXOFUSP
+CHEMBL4297723,CEMIPLIMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,Binds to the T-cell PD-1 receptor preventing it's interaction with the PD-L1 and PD-L2 ligands and removing inhibition of immune response. ,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297723,CEMIPLIMAB
+CHEMBL4297844,TRASTUZUMAB DERUXTECAN,ERBB2,CHEMBL1824,BINDING AGENT,Receptor protein-tyrosine kinase erbB-2 binding agent,"The antibody binds to HER2-expressing tumor cells, is internalised and the small molecule DXd is released. DXd causes DNA damage and apoptotic cell death. Approval based on tumor response rate and duration of response.",oncology_only,CHEMBL4297844,TRASTUZUMAB DERUXTECAN
+CHEMBL4297844,TRASTUZUMAB DERUXTECAN,TOP1,CHEMBL1781,INHIBITOR,DNA topoisomerase I inhibitor,"The antibody binds to HER2-expressing tumor cells, is internalised and the small molecule DXd is released. DXd causes DNA damage and apoptotic cell death. Approval based on tumor response rate and duration of response.",oncology_only,CHEMBL4297844,TRASTUZUMAB DERUXTECAN
+CHEMBL4297522,PEMIGATINIB,FGFR2,CHEMBL4142,INHIBITOR,Fibroblast growth factor receptor 2 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297522,PEMIGATINIB
+CHEMBL4297610,OLUTASIDENIB,IDH1,CHEMBL2007625,INHIBITOR,Isocitrate dehydrogenase [NADP] cytoplasmic inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297610,OLUTASIDENIB
+CHEMBL4298209,BELANTAMAB MAFODOTIN,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,"Binds to BCMA on normal B lymphocytes and multiple myeloma cells, is internalised and MMAF is released by proteolytic cleavage. MMAF binds microtubules leading to apoptosis.",oncology_matches_or_exceeds_max_other_phase,CHEMBL4298209,BELANTAMAB MAFODOTIN
+CHEMBL4298047,TAFASITAMAB,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,Antibody mediated B-cell lysis through apoptosis and immune effector mechanisms,oncology_only,CHEMBL4298047,TAFASITAMAB
+CHEMBL4297522,PEMIGATINIB,FGFR3,CHEMBL2742,INHIBITOR,Fibroblast growth factor receptor 3 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297522,PEMIGATINIB
+CHEMBL4297522,PEMIGATINIB,FGFR1,CHEMBL3650,INHIBITOR,Fibroblast growth factor receptor 1 inhibitor,Inhibits FGFR1/2/3-dependent phosphorylation and signaling in cells that have activating FGFR amplifications/fusions and decreases cancer cell viability.,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297522,PEMIGATINIB
+CHEMBL4297841,TISOTUMAB VEDOTIN,F3,CHEMBL4081,BINDING AGENT,Coagulation factor III binding agent,,oncology_only,CHEMBL4297841,TISOTUMAB VEDOTIN
+CHEMBL4298124,DOSTARLIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4298124,DOSTARLIMAB
+CHEMBL4298037,RETIFANLIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_only,CHEMBL4298037,RETIFANLIMAB
+CHEMBL4297778,LONCASTUXIMAB TESIRINE,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297778,LONCASTUXIMAB TESIRINE
+CHEMBL4297843,TORIPALIMAB,PDCD1,CHEMBL3307223,ANTAGONIST,Programmed cell death protein 1 antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297843,TORIPALIMAB
+CHEMBL4298199,IDECABTAGENE VICLEUCEL,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,T cell immunotherapy product (CAR-T),oncology_matches_or_exceeds_max_other_phase,CHEMBL4298199,IDECABTAGENE VICLEUCEL
+CHEMBL4297990,TEBENTAFUSP,PMEL,CHEMBL3712988,BINDING AGENT,Melanocyte protein PMEL binding agent,,oncology_only,CHEMBL4297990,TEBENTAFUSP
+CHEMBL4297840,TISLELIZUMAB,PDCD1,CHEMBL3307223,INHIBITOR,Programmed cell death protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297840,TISLELIZUMAB
+CHEMBL4297774,AMIVANTAMAB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL4297774,AMIVANTAMAB
+CHEMBL4298092,GLOFITAMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only,CHEMBL4298092,GLOFITAMAB
+CHEMBL4297774,AMIVANTAMAB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_only,CHEMBL4297774,AMIVANTAMAB
+CHEMBL4297788,MOSUNETUZUMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only,CHEMBL4297788,MOSUNETUZUMAB
+CHEMBL4297809,ELRANATAMAB,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,Directs cytotoxic T-cells to tumours,oncology_only,CHEMBL4297809,ELRANATAMAB
+CHEMBL4297729,COSIBELIMAB,CD274,CHEMBL3580522,INHIBITOR,Programmed cell death 1 ligand 1 inhibitor,,oncology_only,CHEMBL4297729,COSIBELIMAB
+CHEMBL4297950,EFBEMALENOGRASTIM ALFA,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297950,EFBEMALENOGRASTIM ALFA
+CHEMBL4298138,REPOTRECTINIB,NTRK1,CHEMBL2815,INHIBITOR,Nerve growth factor receptor Trk-A inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4298138,REPOTRECTINIB
+CHEMBL4298138,REPOTRECTINIB,NTRK2,CHEMBL4898,INHIBITOR,Neurotrophic tyrosine kinase receptor type 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4298138,REPOTRECTINIB
+CHEMBL4298138,REPOTRECTINIB,ROS1,CHEMBL5568,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4298138,REPOTRECTINIB
+CHEMBL4298138,REPOTRECTINIB,NTRK3,CHEMBL5608,INHIBITOR,NT-3 growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4298138,REPOTRECTINIB
+CHEMBL46,ONDANSETRON,HTR3A,CHEMBL1899,ANTAGONIST,Serotonin 3a (5-HT3a) receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL46,ONDANSETRON
+CHEMBL473417,VISMODEGIB,SMO,CHEMBL5971,INHIBITOR,Smoothened homolog inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL473417,VISMODEGIB
+CHEMBL465,DRONABINOL,CNR1,CHEMBL218,AGONIST,Cannabinoid CB1 receptor agonist,CB1 mediates the effect in appetite stimulation,oncology_matches_or_exceeds_max_other_phase,CHEMBL465,DRONABINOL
+CHEMBL4594230,LIPEGFILGRASTIM,CSF3R,CHEMBL1996,AGONIST,Granulocyte colony stimulating factor receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4594230,LIPEGFILGRASTIM
+CHEMBL4594260,TAZEMETOSTAT HYDROBROMIDE,EZH2,CHEMBL2189110,INHIBITOR,Histone-lysine N-methyltransferase EZH2 inhibitor,,oncology_only,CHEMBL3414621,TAZEMETOSTAT
+CHEMBL4559134,SELPERCATINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4559134,SELPERCATINIB
+CHEMBL4594618,BREXUCABTAGENE AUTOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,A patients T-cells are harvested and modified to express a CAR comprising an anti-CD19 fragment linked to CD28 and CD3-zeta co-stimulatory domains. Re-introduced cells recognize and eliminate CD19-expressing target cells inc. cancer cells.,oncology_only,CHEMBL4594618,BREXUCABTAGENE AUTOLEUCEL
+CHEMBL4582651,PRALSETINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,"Inhibits wild-type and oncogenic RET fusions and mutations (CCDC6-RET, RET V804L, RET V804M, RET M918T) with IC50s < 0.5 nM. Mutations can drive tumorigenesis. ",oncology_only,CHEMBL4582651,PRALSETINIB
+CHEMBL4594292,TEPOTINIB HYDROCHLORIDE,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_only,CHEMBL3402762,TEPOTINIB
+CHEMBL4594535,SUGEMALIMAB,CD274,CHEMBL3580522,BINDING AGENT,Programmed cell death 1 ligand 1 binding agent,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4594535,SUGEMALIMAB
+CHEMBL4650215,INAVOLISIB,PIK3CA,CHEMBL4005,INHIBITOR,PI3-kinase p110-alpha subunit inhibitor,,oncology_only,CHEMBL4650215,INAVOLISIB
+CHEMBL4535757,SOTORASIB,KRAS,CHEMBL2189121,INHIBITOR,GTPase KRas inhibitor,Covalent inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL4535757,SOTORASIB
+CHEMBL4650272,TRILACICLIB DIHYDROCHLORIDE,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,Myeloprotection therapy,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL4585668,BELZUTIFAN,EPAS1,CHEMBL1744522,INHIBITOR,Endothelial PAS domain-containing protein 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4585668,BELZUTIFAN
+CHEMBL4650272,TRILACICLIB DIHYDROCHLORIDE,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,Myeloprotection therapy,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL4650393,EPCORITAMAB,MS4A1,CHEMBL2058,BINDING AGENT,B-lymphocyte antigen CD20 binding agent,Directs cytotoxic T-cells to tumours,oncology_only,CHEMBL4650393,EPCORITAMAB
+CHEMBL4594350,ADAGRASIB,KRAS,CHEMBL2189121,INHIBITOR,GTPase KRas inhibitor,,oncology_only,CHEMBL4594350,ADAGRASIB
+CHEMBL4594505,TECLISTAMAB,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,Directs cytotoxic T-cells to tumours,oncology_matches_or_exceeds_max_other_phase,CHEMBL4594505,TECLISTAMAB
+CHEMBL4650485,PIRTOBRUTINIB,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4650485,PIRTOBRUTINIB
+CHEMBL4594503,TALQUETAMAB,GPRC5D,CHEMBL4523925,BINDING AGENT,G-protein coupled receptor family C group 5 member D binding agent,Directs cytotoxic T-cells to tumours,oncology_matches_or_exceeds_max_other_phase,CHEMBL4594503,TALQUETAMAB
+CHEMBL4802223,LEUPROLIDE MESYLATE,GNRHR,CHEMBL1855,AGONIST,Gonadotropin-releasing hormone receptor agonist,,oncology_only,CHEMBL1201199,LEUPROLIDE
+CHEMBL4650319,MOBOCERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4650319,MOBOCERTINIB
+CHEMBL4594406,LUTETIUM LU-177 VIPIVOTIDE TETRAXETAN,FOLH1,CHEMBL1892,BINDING AGENT,Glutamate carboxypeptidase II binding agent,,oncology_only,CHEMBL4594730,VIPIVOTIDE TETRAXETAN LUTETIUM
+CHEMBL4650256,ZANIDATAMAB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,,oncology_only,CHEMBL4650256,ZANIDATAMAB
+CHEMBL4802239,MOBOCERTINIB SUCCINATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL4650319,MOBOCERTINIB
+CHEMBL4594293,ACALABRUTINIB MALEATE,BTK,CHEMBL5251,INHIBITOR,Tyrosine-protein kinase BTK inhibitor,,oncology_only,CHEMBL3707348,ACALABRUTINIB
+CHEMBL4594273,ELACESTRANT HYDROCHLORIDE,ESR1,CHEMBL206,DEGRADER,Estrogen receptor alpha degrader,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4297509,ELACESTRANT
+CHEMBL4802263,CILTACABTAGENE AUTOLEUCEL,TNFRSF17,CHEMBL4523587,BINDING AGENT,Tumor necrosis factor receptor superfamily member 17 binding agent,"Patient derived T cells with a transgene encoding a chimeric antigen receptor (CAR) against B-cell maturation antigen (BCMA or BCM), also known as tumor necrosis factor receptor superfamily member 17 (TNFRSF17)",oncology_only,CHEMBL4802263,CILTACABTAGENE AUTOLEUCEL
+CHEMBL4802254,AFAMITRESGENE AUTOLEUCEL,MAGEA4,CHEMBL4296022,BINDING AGENT,Melanoma-associated antigen 4 binding agent,T cell immunotherapy product consisting of genetically modified autologous CD4 and CD8 positive T cells.,oncology_only,CHEMBL4802254,AFAMITRESGENE AUTOLEUCEL
+CHEMBL5483015,ARSENIC TRIOXIDE,TXNRD1,CHEMBL1927,INHIBITOR,Thioredoxin reductase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL5483015,ARSENIC TRIOXIDE
+CHEMBL488,AMINOGLUTETHIMIDE,CYP19A1,CHEMBL1978,INHIBITOR,Cytochrome P450 19A1 inhibitor,,oncology_only,CHEMBL488,AMINOGLUTETHIMIDE
+CHEMBL688,FENTANYL CITRATE,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL596,FENTANYL
+CHEMBL596,FENTANYL,OPRM1,CHEMBL233,AGONIST,Mu opioid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL596,FENTANYL
+CHEMBL488,AMINOGLUTETHIMIDE,CYP11A1,CHEMBL2033,INHIBITOR,Cytochrome P450 11A1 inhibitor,,oncology_only,CHEMBL488,AMINOGLUTETHIMIDE
+CHEMBL635,PREDNISONE,NR3C1,CHEMBL2034,AGONIST,Glucocorticoid receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL635,PREDNISONE
+CHEMBL691,ETHINYL ESTRADIOL,ESR1,CHEMBL206,AGONIST,Estrogen receptor alpha agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL691,ETHINYL ESTRADIOL
+CHEMBL513,CARMUSTINE,GSR,CHEMBL2755,INHIBITOR,Glutathione reductase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL513,CARMUSTINE
+CHEMBL601719,CRIZOTINIB,MET,CHEMBL3717,INHIBITOR,Hepatocyte growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL601719,CRIZOTINIB
+CHEMBL601719,CRIZOTINIB,ALK,CHEMBL4247,INHIBITOR,ALK tyrosine kinase receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL601719,CRIZOTINIB
+CHEMBL65375,TIPIRACIL HYDROCHLORIDE,TYMP,CHEMBL3106,INHIBITOR,Thymidine phosphorylase inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL235668,TIPIRACIL
+CHEMBL608533,MIDOSTAURIN,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL608533,MIDOSTAURIN
+CHEMBL608533,MIDOSTAURIN,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL608533,MIDOSTAURIN
+CHEMBL608533,MIDOSTAURIN,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,Multi-kinase inhibitor,oncology_matches_or_exceeds_max_other_phase,CHEMBL608533,MIDOSTAURIN
+CHEMBL518924,MAVORIXAFOR,CXCR4,CHEMBL2107,ANTAGONIST,C-X-C chemokine receptor type 4 antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL518924,MAVORIXAFOR
+CHEMBL535,SUNITINIB,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,KDR,CHEMBL279,INHIBITOR,Vascular endothelial growth factor receptor 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,PDGFRB,CHEMBL1913,INHIBITOR,Platelet-derived growth factor receptor beta inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,PDGFRA,CHEMBL2007,INHIBITOR,Platelet-derived growth factor receptor alpha inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,FLT1,CHEMBL1868,INHIBITOR,Vascular endothelial growth factor receptor 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,FLT4,CHEMBL1955,INHIBITOR,Vascular endothelial growth factor receptor 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL535,SUNITINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL535,SUNITINIB
+CHEMBL5315053,PEMETREXED MONOHYDRATE,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL5315053,PEMETREXED MONOHYDRATE,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL5315053,PEMETREXED MONOHYDRATE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL5315125,DUVELISIB MONOHYDRATE,PIK3CD,CHEMBL3130,INHIBITOR,PI3-kinase p110-delta subunit inhibitor,,oncology_only,CHEMBL3039502,DUVELISIB
+CHEMBL5315125,DUVELISIB MONOHYDRATE,PIK3CG,CHEMBL3267,INHIBITOR,PI3-kinase p110-gamma subunit inhibitor,,oncology_only,CHEMBL3039502,DUVELISIB
+CHEMBL5095440,OBECABTAGENE AUTOLEUCEL,CD19,CHEMBL3390821,BINDING AGENT,B-lymphocyte antigen CD19 binding agent,,oncology_only,CHEMBL5095440,OBECABTAGENE AUTOLEUCEL
+CHEMBL6068395,REVUMENIB CITRATE,MEN1,CHEMBL1615381,INHIBITOR,Menin inhibitor,,oncology_only,CHEMBL4650827,REVUMENIB
+CHEMBL6068329,PEMETREXED DIPOTASSIUM,GART,CHEMBL3972,INHIBITOR,GAR transformylase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL6068329,PEMETREXED DIPOTASSIUM,DHFR,CHEMBL202,INHIBITOR,Dihydrofolate reductase inhibitor,,oncology_only,CHEMBL225072,PEMETREXED
+CHEMBL6068478,LAZERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL4558324,LAZERTINIB
+CHEMBL6068478,LAZERTINIB MESYLATE,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL4558324,LAZERTINIB
+CHEMBL5095292,TARLATAMAB,DLL3,CHEMBL4630888,BINDING AGENT,Delta-like protein 3 binding agent,,oncology_only,CHEMBL5095292,TARLATAMAB
+CHEMBL601719,CRIZOTINIB,ROS1,CHEMBL5568,INHIBITOR,Proto-oncogene tyrosine-protein kinase ROS inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL601719,CRIZOTINIB
+CHEMBL601719,CRIZOTINIB,MST1R,CHEMBL2689,INHIBITOR,Macrophage-stimulating protein receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL601719,CRIZOTINIB
+CHEMBL98,VORINOSTAT,HDAC1,CHEMBL325,INHIBITOR,Histone deacetylase 1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL98,VORINOSTAT
+CHEMBL98,VORINOSTAT,HDAC3,CHEMBL1829,INHIBITOR,Histone deacetylase 3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL98,VORINOSTAT
+CHEMBL939,GEFITINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_only,CHEMBL939,GEFITINIB
+CHEMBL710,FINASTERIDE,SRD5A2,CHEMBL1856,INHIBITOR,Steroid 5-alpha-reductase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL710,FINASTERIDE
+CHEMBL98,VORINOSTAT,HDAC6,CHEMBL1865,INHIBITOR,Histone deacetylase 6 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL98,VORINOSTAT
+CHEMBL917,FLOXURIDINE,TYMS,CHEMBL1952,INHIBITOR,Thymidylate synthase inhibitor,,oncology_only,CHEMBL917,FLOXURIDINE
+CHEMBL786,TAMOXIFEN CITRATE,ESR1,CHEMBL206,MODULATOR,Estrogen receptor alpha modulator,Mixed agonist/antagonist. Used to treat (ERα)–positive breast carcinoma and the alpha subform is the drug target.,oncology_matches_or_exceeds_max_other_phase,CHEMBL83,TAMOXIFEN
+CHEMBL717,MEDROXYPROGESTERONE ACETATE,PGR,CHEMBL208,AGONIST,Progesterone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL717,MEDROXYPROGESTERONE ACETATE
+CHEMBL806,FLUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL806,FLUTAMIDE
+CHEMBL98,VORINOSTAT,HDAC2,CHEMBL1937,INHIBITOR,Histone deacetylase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL98,VORINOSTAT

@@ -167,65 +167,83 @@ Run: `.venv/bin/python -m rq2.stage2_shared_target` (reads Stage 1's edge/domina
 
 **What this measures and what it doesn't.** A drug-drug graph is built where an edge weight is the number of gene targets two drugs share directly. Louvain (`igraph.community_multilevel`) and Leiden (`igraph.community_leiden`, modularity objective) are run on it, each across 5 fixed seeds (`cancer_network.communities`, which seeds `igraph`'s RNG through Python's own `random` module — confirmed directly that without this, repeated calls on an identical graph give different partitions every time). **Community co-membership here is evidence of shared-target overlap only** — not of shared mechanism of action, clinical synergy, therapeutic equivalence, or clinical efficacy. It also says nothing about Approach B's question (whether *different* targets sit close together in the PPI network) — that's Stage 3, not run here. P1 (ChEMBL-recorded regulator-approved) status is likewise not treated as proof that a molecule's recorded mechanism explains its cancer indication — every row in every output CSV carries `indication_dominance_tier` and the molecule's name so this stays visible (see the Pilocarpine discussion in "Stage 1 revision" above — the point generalizes to Stage 2, not just to how edges were built).
 
+### Parent-compound normalization
+
+ChEMBL records distinct salt/hydrate/ester forms of the same active drug as separate `molecule_chembl_id` values — e.g. OSIMERTINIB and OSIMERTINIB MESYLATE, ERLOTINIB and ERLOTINIB HYDROCHLORIDE, or PEMETREXED and its disodium/tromethamine/monohydrate/dipotassium forms (5 separate ChEMBL records for one active compound). Found by inspecting the raw community membership: a "13-drug" antifolate community turned out to contain only 8 distinct active compounds once the 5 Pemetrexed salt forms and 2 Methotrexate forms were recognized as the same drug. Left uncorrected, this inflates a community's apparent drug count and projection density for any drug marketed under multiple salt forms — which, mechanically, is correlated with being a widely-used approved drug, so the distortion is worst exactly where community size looks most informative.
+
+**The fix uses ChEMBL's own data, not a name-matching heuristic** (the user's concern about that was explicit and correct: name similarity is fragile and would risk false-merging distinct-but-related compounds). Every `drug_mechanism` record already carries `parent_molecule_chembl_id` — confirmed directly against this project's own cached data: 100% populated (no missing values) across all 666 approved + 2,146 investigational mechanism rows, and no multi-level chains (no parent ID is itself someone else's child). `cancer_network.chembl`'s fetch functions now propagate this field (plus a `parent_molecule_name` resolved for any parent not itself independently in P0) into every Stage 1 edge row, and Stage 2 (`_collapse_edges_to_parent` in `rq2/stage2_shared_target.py`) replaces each molecule's ID with its parent **after** any dominance-tier filtering (so exclusion still operates at ChEMBL's recorded molecule-record granularity) and **before** building the drug-drug projection.
+
+**Measured impact** (`results/mapping_audit.json`'s `parent_compound_normalization`, and each Stage 2 variant's `parent_compound_collapse` in `stage2_audit.json`):
+
+| Population | Molecule records | Parent compounds | Records collapsed |
+|---|---|---|---|
+| Approved (P1b) | 280 | 258 | 78 (28%) are a non-identity salt/form |
+| Investigational (P2b) | 1,022 | 1,013 | 69 (7%) are a non-identity salt/form |
+
+Approved drugs are disproportionately affected (28% vs. 7%) — consistent with marketed drugs more often having multiple registered salt forms than compounds still in trials.
+
+**Robustness check, before vs. after the fix**: every previously reported qualitative conclusion still holds. Approved communities remain essentially deterministic (Leiden self-stability ARI/NMI = 1.000 unchanged; Louvain 0.993–1.000, down negligibly from 1.000). The investigational Leiden-more-stable-than-Louvain finding not only survives but is, if anything, clearer (`investigational_primary_full` mean ARI: Leiden 1.000 vs. Louvain 0.942, compared to 0.984 vs. 0.959 pre-fix). The dominance-tier exclusion still measurably reduces both stability and modularity. The named pharmacological communities below are unchanged in identity, just more precisely sized. **The numbers in every table from here on are post-collapse.**
+
 ### Five population variants, analyzed separately
 
 Per the agreed refinements (approved/investigational never pooled; multi-protein and dominance-tier sensitivity analyses preserved, not silently dropped):
 
-| Variant | Population | Drugs | Projection edges | Isolates |
+| Variant | Population | Drugs (parent compounds) | Projection edges | Isolates |
 |---|---|---|---|---|
-| `approved_primary` | P1b (single-protein, approved) | 280 | 867 | 42 |
-| `approved_sensitivity_multiprotein` | P1b + P1b-multi | 368 | 1,359 | 42 |
-| `investigational_primary_full` | P2b (single-protein), **all** of P2 regardless of dominance tier | 1,022 | 4,962 | 177 |
-| `investigational_sensitivity_excl_dominant_other` | P2b, excluding the 281 molecules whose `indication_dominance_tier == non_oncology_indication_has_higher_phase` | 741 | 4,256 | 130 |
-| `investigational_sensitivity_multiprotein` | P2b + P2b-multi, all of P2 | 1,268 | 9,370 | 155 |
+| `approved_primary` | P1b (single-protein, approved) | 258 | 793 | 42 |
+| `approved_sensitivity_multiprotein` | P1b + P1b-multi | 337 | 1,230 | 42 |
+| `investigational_primary_full` | P2b (single-protein), **all** of P2 regardless of dominance tier | 1,013 | 4,869 | 179 |
+| `investigational_sensitivity_excl_dominant_other` | P2b, excluding the 281 molecules whose `indication_dominance_tier == non_oncology_indication_has_higher_phase` | 738 | 4,186 | 130 |
+| `investigational_sensitivity_multiprotein` | P2b + P2b-multi, all of P2 | 1,253 | 9,210 | 156 |
 
 `investigational_primary_full` is the primary RQ2b analysis; `investigational_sensitivity_excl_dominant_other` is a sensitivity check run **alongside** it, not a silent replacement — per the explicit instruction not to remove molecules with a less-confident dominance tier without reporting it. Of the 785 P2 molecules with that tier across all of P2, only 281 are actually in the P2b edge population being filtered here (the rest never had a resolvable single-protein mechanism in the first place, so they were never in this analysis to begin with).
 
-Isolates (drugs sharing no target with any other drug in the population) are kept as singleton-community vertices, not dropped: 15% of approved, 17–18% of investigational.
+Isolates (drugs sharing no target with any other drug in the population) are kept as singleton-community vertices, not dropped: ~16% of approved, ~13–18% of investigational.
 
 ### Community-detection results
 
 | Variant | Communities (Louvain/Leiden) | Modularity | Louvain self-stability (mean ARI / NMI, 5 seeds) | Leiden self-stability (mean ARI / NMI) | Louvain-vs-Leiden agreement (ARI / NMI) |
 |---|---|---|---|---|---|
-| `approved_primary` | 80 / 80 | 0.841 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
-| `approved_sensitivity_multiprotein` | 86 / 86 | 0.771 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
-| `investigational_primary_full` | ~314 / ~314 | 0.786 | 0.959 / 0.996 | **0.984 / 0.999** | 0.945 / 0.993 |
-| `investigational_sensitivity_excl_dominant_other` | ~214 / 215 | 0.730 | 0.858 / 0.982 | **0.920 / 0.990** | 0.952 / 0.993 |
-| `investigational_sensitivity_multiprotein` | 304 / 304 | 0.532 | 0.997 / 0.999 | 0.998 / 1.000 | 1.000 / 1.000 |
+| `approved_primary` | 78 / 77 | 0.836 | 0.993 / 0.998 | **1.000 / 1.000** | 1.000 / 1.000 |
+| `approved_sensitivity_multiprotein` | 85 / 85 | 0.756 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| `investigational_primary_full` | ~309 / ~309 | 0.786 / 0.788 | 0.942 / 0.994 | **1.000 / 1.000** | 0.915 / 0.992 |
+| `investigational_sensitivity_excl_dominant_other` | ~211 / ~212 | 0.734 / 0.733 | 0.863 / 0.983 | **0.915 / 0.990** | 0.948 / 0.993 |
+| `investigational_sensitivity_multiprotein` | ~300 / ~300 | 0.534 | 0.998 / 1.000 | 0.998 / 1.000 | 1.000 / 1.000 |
 
-**The approved populations' community structure is essentially deterministic** (ARI = NMI = 1.000 everywhere): with only 138–271 genes shared across 280–368 drugs, the projection is sparse enough that most components are small, unambiguous cliques (e.g., the five EGFR inhibitors always land in the same community, regardless of seed or algorithm). This is a real result, not a failure of the method — it says the approved shared-target structure is simple, not that the analysis is broken.
+**The approved populations' community structure is essentially deterministic**: with only ~138–271 genes shared across 258–337 drugs, the projection is sparse enough that most components are small, unambiguous cliques (e.g., the EGFR inhibitors always land in the same community, regardless of seed or algorithm). This is a real result, not a failure of the method — it says the approved shared-target structure is simple, not that the analysis is broken.
 
-**The investigational populations show the literature-predicted Louvain-vs-Leiden gap directly**: in both `investigational_primary_full` and the exclusion-sensitivity variant, **Leiden is consistently more self-stable across random seeds than Louvain** (0.984 vs. 0.959 mean ARI; 0.920 vs. 0.858 in the stricter sensitivity variant) — consistent with Traag, Waltman & van Eck (2019)'s finding that Louvain can produce badly-connected communities whose membership is sensitive to tie-breaking, while Leiden's connectivity guarantee makes it more reproducible. This is the first place in RQ2 where that literature motivation shows up as an empirical difference in this project's own data, not just a citation.
+**The investigational populations show the literature-predicted Louvain-vs-Leiden gap directly**: in both `investigational_primary_full` and the exclusion-sensitivity variant, **Leiden is consistently more self-stable across random seeds than Louvain** (1.000 vs. 0.942 mean ARI; 0.915 vs. 0.863 in the stricter sensitivity variant) — consistent with Traag, Waltman & van Eck (2019)'s finding that Louvain can produce badly-connected communities whose membership is sensitive to tie-breaking, while Leiden's connectivity guarantee makes it more reproducible. This is the first place in RQ2 where that literature motivation shows up as an empirical difference in this project's own data, not just a citation.
 
-**Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.959 → 0.858; Leiden 0.984 → 0.920) and modularity drops (0.786 → 0.730). This is reported as a sensitivity finding, not explained away — removing ~27% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
+**Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.942 → 0.863; Leiden 1.000 → 0.915) and modularity drops (0.786 → 0.734). This is reported as a sensitivity finding, not explained away — removing ~27% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
 
-### Community-size and shared-protein ("anchor gene") summaries
+### Community-size and within-community shared-target summaries
 
-"80 communities" alone doesn't say whether that's 80 informative clusters or mostly singletons with a couple of large ones — so every variant now also gets a size-distribution breakdown and, for every community with ≥2 drugs, the specific gene(s) that actually explain its membership (an "anchor gene": a target shared by ≥2 drugs *within that same community* — a gene one member happens to also hit, with no other member sharing it, doesn't count). Computed on the Leiden seed=0 partition (chosen over Louvain for this summary because of its connectivity guarantee, consistent with why it's the more defensible default throughout this document) via `cancer_network.communities.summarize_communities`, written to `results/stage2_community_summary_<variant>.csv` (full member lists and all anchor genes per community) and the top 10 largest per variant in `results/stage2_audit.json`.
+"~78 communities" alone doesn't say whether that's 78 informative clusters or mostly singletons with a couple of large ones — so every variant now also gets a size-distribution breakdown and, for every community with ≥2 drugs, which gene(s) its members share *within that community* (a target shared by ≥2 drugs in that same community — a gene one member happens to also hit, with no other member sharing it, doesn't count). **This is a within-community shared-target report, not a causal account of why the community-detection algorithm grouped every member together** — modularity optimization groups a drug via its aggregate similarity to the whole community, not necessarily via any single reported gene, and a drug can connect to different members through different targets. Computed on the Leiden seed=0 partition (chosen over Louvain for this summary because of its connectivity guarantee, consistent with why it's the more defensible default throughout this document) via `cancer_network.communities.summarize_communities`, written to `results/stage2_community_summary_<variant>.csv` (full member lists and all within-community shared targets per community) and the top 10 largest per variant in `results/stage2_audit.json`.
 
-**Size distribution (Leiden seed=0 partition):**
+**Size distribution (Leiden seed=0 partition, post parent-collapse):**
 
 | Variant | Singleton (1) | Small (2–5) | Medium (6–20) | Large (>20) |
 |---|---|---|---|---|
-| `approved_primary` | 42 | 23 | 13 | 2 |
-| `approved_sensitivity_multiprotein` | 42 | 28 | 13 | 3 |
-| `investigational_primary_full` | 177 | 107 | 21 | 9 |
-| `investigational_sensitivity_excl_dominant_other` | 130 | 64 | 12 | 9 |
-| `investigational_sensitivity_multiprotein` | 155 | 115 | 22 | 12 |
+| `approved_primary` | 42 | 25 | 11 | 2 |
+| `approved_sensitivity_multiprotein` | 42 | 29 | 11 | 3 |
+| `investigational_primary_full` | 179 | 105 | 21 | 9 |
+| `investigational_sensitivity_excl_dominant_other` | 130 | 65 | 13 | 8 |
+| `investigational_sensitivity_multiprotein` | 156 | 114 | 23 | 11 |
 
-Most communities are small or singleton — the handful of large communities carry most of the biological signal, which is exactly why the per-community anchor-gene detail matters more than the raw community count.
+Most communities are small or singleton — the handful of large communities carry most of the biological signal, which is exactly why the per-community shared-target detail matters more than the raw community count.
 
 **The largest communities are immediately, specifically interpretable — not a reconstruction exercise:**
 
-| Variant | Largest community | Size | Anchor genes (drugs sharing each) |
+| Variant | Largest community | Size | Within-community shared targets (drugs sharing each) |
 |---|---|---|---|
-| `approved_primary` | #7 | 31 | KIT(14), FLT3(11), RET(8), ABL1(5), BRAF(5) — multi-target kinase inhibitors (sorafenib, pazopanib, nilotinib, dasatinib, imatinib, sunitinib, ...) |
-| `approved_primary` | #0 | 28 | EGFR(17), ERBB2(12), TOP1(4), ERBB4(3) — EGFR/HER2-family inhibitors and antibodies (erlotinib, lapatinib, cetuximab, trastuzumab, osimertinib, ...) |
-| `approved_primary` | #1 | 14 | AR(13), CYP17A1(2) — androgen-axis drugs (enzalutamide, abiraterone, bicalutamide, darolutamide, apalutamide, testosterone analogs) |
-| `approved_primary` | #27 | 13 | DHFR(8), TYMS(8), GART(5) — antifolate/antimetabolite chemotherapies (methotrexate, pemetrexed, raltitrexed, capecitabine, fluorouracil) |
-| `investigational_primary_full` | #142 | 36 | PDCD1(19), CD274(8), LAG3(6), CTLA4(4), HAVCR2(3) — immune-checkpoint axis (PD-1/PD-L1/LAG-3/CTLA-4/TIM-3) |
+| `approved_primary` | #26 | 28 | KIT(12), FLT3(8), ABL1(6), RET(6), BRAF(5) — multi-target kinase inhibitors (sorafenib, pazopanib, nilotinib, dasatinib, imatinib, sunitinib, ...) |
+| `approved_primary` | #3 | 26 | EGFR(15), ERBB2(12), TOP1(4), ERBB4(3) — EGFR/HER2-family inhibitors and antibodies (erlotinib, lapatinib, cetuximab, trastuzumab, osimertinib, ...) |
+| `approved_primary` | #0 | 14 | AR(13), CYP17A1(2) — androgen-axis drugs (enzalutamide, abiraterone, bicalutamide, darolutamide, apalutamide, testosterone analogs) |
+| `investigational_primary_full` | #1 | 91 | FLT3(25), MET(25), KDR(20), KIT(18), CSF1R(11) — multi-target kinase inhibitors |
+| `investigational_primary_full` | #76 | 62 | EGFR(52), ERBB2(26), ERBB4(6), ERBB3(2) — EGFR/HER2-family inhibitors |
+| `investigational_sensitivity_excl_dominant_other` | #65 | 36 | PDCD1(19), CD274(8), LAG3(6), CTLA4(4), HAVCR2(3) — immune-checkpoint axis (PD-1/PD-L1/LAG-3/CTLA-4/TIM-3) |
 
-These are exactly the kind of recognizable pharmacological families a reader would expect (kinase inhibitors, HER-family antibodies, androgen-axis drugs, antifolates, checkpoint inhibitors) — a useful face-validity check that the projection and community detection are doing something sensible, though it is **not** itself evidence for anything beyond "these drugs share these targets," per the caveat above.
+These are exactly the kind of recognizable pharmacological families a reader would expect (kinase inhibitors, HER-family antibodies, androgen-axis drugs, checkpoint inhibitors) — a useful face-validity check that the projection and community detection are doing something sensible, though it is **not** itself evidence for anything beyond "these drugs share these targets," per the caveat above.
 
 ### Known limitations (Stage 2)
 
@@ -234,6 +252,7 @@ These are exactly the kind of recognizable pharmacological families a reader wou
 - **The multi-protein sensitivity variants merge single- and multi-protein edges into one graph for projection purposes only** — a multi-protein mechanism still contributes one edge per resolvable component gene (as in Stage 1), which can connect drugs through a shared protein-family target that isn't a literal single shared protein. This is exactly why it's a separate sensitivity variant and not folded into the primary result.
 - **This analysis cannot and does not distinguish "two drugs are in the same community because they share a biologically central target" from "two drugs are in the same community because they share an incidental, non-dominant target"** — `indication_dominance_tier` is carried on every row precisely so this question stays open for a reader to pursue, not resolved by Stage 2 itself.
 - **Excluding the 281 `non_oncology_indication_has_higher_phase` molecules does NOT produce a cancer-specific population**, and this must stay explicit in any eventual manuscript, not just in this README. `indication_dominance_tier` only flags molecules whose *overall clinical development* looks more advanced for a non-oncology use — it says nothing about whether the other three-quarters of the investigational population (`oncology_only`, 546 molecules, and `oncology_matches_or_exceeds_max_other_phase`, 195) have a resolved mechanism that is actually responsible for their cancer effect. Pilocarpine (Stage 1 revision, §1) is itself in the non-excluded `oncology_matches_or_exceeds_max_other_phase` tier, and its mechanism is for dry mouth/miosis, not an antitumor effect — the sensitivity variant reduces, but does not eliminate, this risk.
+- **Parent-compound collapsing only corrects for ChEMBL's own recorded salt/form hierarchy** — it does not and cannot catch active compounds that ChEMBL registered as entirely separate molecules without a shared parent link (e.g. a prodrug vs. its active metabolite, if ChEMBL doesn't record that relationship), so some residual over-counting of distinct "drugs" may remain.
 
 ## Planned next stages (pending review of Stage 2)
 

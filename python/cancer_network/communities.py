@@ -93,18 +93,25 @@ def summarize_communities(
     drug_gene_pairs: list[tuple[str, str]],
     molecule_names: dict[str, str | None],
 ) -> dict:
-    """Per-community size distribution and, for every non-singleton community,
-    which shared gene(s) actually explain its membership - the "anchor
-    gene(s)" a drug-count-weighted protein, not just "80 communities" with no
-    further detail. A gene only counts as an anchor for a community if >=2
-    drugs in that SAME community share it (a gene one drug in the community
-    happens to also hit, with no other member sharing it, doesn't explain why
-    the community formed).
+    """Per-community size distribution and, for every non-singleton
+    community, which gene(s) its members share WITHIN that community - not
+    just "80 communities" with no further detail. A gene only counts as a
+    within-community shared target if >=2 drugs in that SAME community share
+    it (a gene one drug in the community happens to also hit, with no other
+    member sharing it, doesn't count).
 
-    This does not itself claim biological significance for any community -
-    it only answers "which protein(s) connect these specific drugs", which is
-    exactly the shared-target-overlap-only scope of Stage 2 (see this
-    module's docstring).
+    IMPORTANT - what this is NOT: a within-community shared target is not
+    claimed to be the complete explanation for why the community-detection
+    algorithm grouped every member together. Modularity optimization can
+    group a drug into a community via its aggregate similarity to the whole
+    community, not necessarily via any single reported gene, and a drug can
+    belong to a community through a path of several different shared targets
+    with different members. This reports what IS shared within the
+    community, not a causal account of the algorithm's decision. It also
+    does not itself claim biological significance for any community - it
+    only answers "which protein(s) do these specific drugs have in common
+    here", which is exactly the shared-target-overlap-only scope of Stage 2
+    (see this module's docstring).
     """
     names = g.vs["name"]
     genes_by_drug: dict[str, set[str]] = defaultdict(set)
@@ -131,7 +138,7 @@ def summarize_communities(
         for drug in members:
             for gene in genes_by_drug[drug]:
                 gene_drug_counts[gene] += 1
-        anchor_genes = sorted(
+        shared_targets = sorted(
             ((gene, count) for gene, count in gene_drug_counts.items() if count >= 2),
             key=lambda kv: (-kv[1], kv[0]),
         )
@@ -141,7 +148,9 @@ def summarize_communities(
                 "size": len(members),
                 "members": sorted(members),
                 "member_names": [molecule_names.get(m) for m in sorted(members)],
-                "anchor_genes": [{"gene_symbol": gene, "n_drugs_sharing_it": count} for gene, count in anchor_genes],
+                "within_community_shared_targets": [
+                    {"gene_symbol": gene, "n_drugs_sharing_it": count} for gene, count in shared_targets
+                ],
             }
         )
     community_details.sort(key=lambda d: -d["size"])

@@ -369,8 +369,8 @@
       "n_distinct_molecules": 1022,
       "n_distinct_gene_symbols": 487,
       "indication_dominance_tier_counts": {
-        "non_oncology_indication_has_higher_phase": 281,
         "oncology_only": 546,
+        "non_oncology_indication_has_higher_phase": 281,
         "oncology_matches_or_exceeds_max_other_phase": 195
       }
     },
@@ -408,6 +408,19 @@
   },
   "biogrid_mapping": {
     "n_biogrid_gene_symbol_nodes": 21459
+  },
+  "parent_compound_normalization": {
+    "approved_P1b": {
+      "n_distinct_molecule_records": 280,
+      "n_distinct_parent_compounds": 258,
+      "n_molecule_records_that_are_a_non_identity_salt_or_form": 78
+    },
+    "investigational_P2b": {
+      "n_distinct_molecule_records": 1022,
+      "n_distinct_parent_compounds": 1013,
+      "n_molecule_records_that_are_a_non_identity_salt_or_form": 69
+    },
+    "note": "ChEMBL records distinct salt/hydrate/ester forms of the same active compound as separate molecule_chembl_id values (e.g. OSIMERTINIB vs. OSIMERTINIB MESYLATE, PEMETREXED vs. its disodium/tromethamine/monohydrate/dipotassium forms). Every edge row carries parent_molecule_chembl_id/parent_molecule_name (from ChEMBL's own molecule-hierarchy field on each mechanism record, confirmed 100% populated with no multi-level chains in this dataset) so downstream analyses CAN collapse to one active-compound identity - Stage 1 itself does NOT collapse anything, to keep this table at ChEMBL's own recorded granularity; see rq2/README.md for where and why Stage 2 applies this collapse before its shared-target projection."
   },
   "classify_target_fix_note": "classify_target's multi-protein branch previously fell back to ALL protein components (for symbol in human_protein_components or protein_components) when a complex/family target had zero human protein components, letting non-human complexes be misclassified as multi_protein_human. Fixed: that fallback is removed: zero human protein components now classifies as non_human_or_other with exclusion_reason='multi_protein_no_human_component'. This mapping_audit.json and all edge tables are from the corrected code - see rq2/README.md for the before/after counts and a regression test in tests/test_chembl.py.",
   "illustrative_mechanism_indication_mismatches": [

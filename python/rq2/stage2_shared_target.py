@@ -14,6 +14,17 @@ by sharing one minor target out of several, or be in different communities
 while acting on proteins that sit right next to each other in the PPI
 network - that's Approach B's question, not this one's).
 
+Before projection, every variant collapses ChEMBL molecule records to their
+PARENT active compound (cancer_network.chembl's own parent_molecule_chembl_id
+field - e.g. OSIMERTINIB and OSIMERTINIB MESYLATE, or PEMETREXED and its
+four salt/hydrate forms, collapse to one node) - see
+rq2/README.md's "Parent-compound normalization" section for why: without
+this, the same active drug recorded under multiple ChEMBL molecule IDs
+inflates both a community's apparent drug count and its projection density.
+This is applied AFTER any dominance-tier filtering (so exclusion still
+operates at ChEMBL's recorded molecule-record granularity) and BEFORE the
+drug-drug projection itself.
+
 Five population variants are analyzed separately, per the agreed refinements
 (never pooling approved/investigational; preserving multi-protein and
 dominance-tier sensitivity analyses rather than silently dropping anything):
@@ -48,6 +59,7 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
@@ -77,6 +89,43 @@ def _write_csv(rows: list[dict], path: Path, fieldnames: list[str]) -> None:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _collapse_edges_to_parent(rows: list[dict]) -> tuple[list[dict], dict[str, str]]:
+    """Replace molecule_chembl_id with parent_molecule_chembl_id on every
+    edge row (ChEMBL's own molecule-hierarchy field). Returns
+    (collapsed_rows, id_to_name) - id_to_name prefers each row's recorded
+    parent_molecule_name so a parent that was never itself independently in
+    P0 still gets a usable display name."""
+    collapsed = []
+    id_to_name: dict[str, str] = {}
+    for r in rows:
+        parent_id = r.get("parent_molecule_chembl_id") or r["molecule_chembl_id"]
+        parent_name = r.get("parent_molecule_name") or r.get("molecule_name")
+        if parent_name:
+            id_to_name.setdefault(parent_id, parent_name)
+        new_row = dict(r)
+        new_row["molecule_chembl_id"] = parent_id
+        collapsed.append(new_row)
+    return collapsed, id_to_name
+
+
+def _collapse_dominance_by_parent(rows: list[dict], dominance_by_mol: dict[str, str]) -> dict[str, str]:
+    """Per-parent indication_dominance_tier, built from the ORIGINAL
+    (pre-collapse) molecule records' own tiers. If the salts/forms collapsing
+    into one parent disagree on tier, report all distinct values joined by
+    '; ' rather than silently picking one - disagreement here is itself
+    worth seeing, not something to resolve quietly."""
+    tiers_by_parent: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        parent_id = r.get("parent_molecule_chembl_id") or r["molecule_chembl_id"]
+        tier = dominance_by_mol.get(r["molecule_chembl_id"])
+        if tier:
+            tiers_by_parent[parent_id].add(tier)
+    return {
+        parent_id: (tiers.pop() if len(tiers) == 1 else "; ".join(sorted(tiers)))
+        for parent_id, tiers in tiers_by_parent.items()
+    }
 
 
 def _pairwise_agreement(memberships: list[list[int]]) -> dict:
@@ -135,21 +184,28 @@ def analyze_population(
         ],
     )
 
-    # Community-size and shared-protein ("anchor gene") summary, computed on
+    # Community-size and within-community-shared-target summary, computed on
     # the Leiden seed=0 partition - Leiden is used here (rather than Louvain,
     # or some combination) because it's the one with igraph's own
     # well-connectedness guarantee, consistent with why it's cited as the
-    # more defensible default throughout rq2/README.md.
+    # more defensible default throughout rq2/README.md. A shared target is
+    # reported per the within-community definition in
+    # cancer_network.communities.summarize_communities's docstring - it is
+    # NOT claimed as the complete explanation for why every member landed in
+    # this community.
     summary = summarize_communities(g, leiden_memberships[0], drug_gene_pairs, molecule_names)
     summary_rows = []
     for c in summary["communities_size_2_or_more"]:
+        targets = c["within_community_shared_targets"]
         summary_rows.append(
             {
                 "community_id": c["community_id"],
                 "size": c["size"],
-                "top_anchor_gene": c["anchor_genes"][0]["gene_symbol"] if c["anchor_genes"] else None,
-                "top_anchor_gene_n_drugs": c["anchor_genes"][0]["n_drugs_sharing_it"] if c["anchor_genes"] else None,
-                "all_anchor_genes": "; ".join(f'{a["gene_symbol"]}:{a["n_drugs_sharing_it"]}' for a in c["anchor_genes"]),
+                "top_shared_target": targets[0]["gene_symbol"] if targets else None,
+                "top_shared_target_n_drugs": targets[0]["n_drugs_sharing_it"] if targets else None,
+                "all_within_community_shared_targets": "; ".join(
+                    f'{a["gene_symbol"]}:{a["n_drugs_sharing_it"]}' for a in targets
+                ),
                 "member_molecule_ids": "; ".join(c["members"]),
                 "member_molecule_names": "; ".join(n or "" for n in c["member_names"]),
             }
@@ -158,8 +214,8 @@ def analyze_population(
         summary_rows,
         RESULTS_DIR / f"stage2_community_summary_{variant_name}.csv",
         [
-            "community_id", "size", "top_anchor_gene", "top_anchor_gene_n_drugs",
-            "all_anchor_genes", "member_molecule_ids", "member_molecule_names",
+            "community_id", "size", "top_shared_target", "top_shared_target_n_drugs",
+            "all_within_community_shared_targets", "member_molecule_ids", "member_molecule_names",
         ],
     )
 
@@ -176,7 +232,7 @@ def analyze_population(
             {
                 "community_id": c["community_id"],
                 "size": c["size"],
-                "top_anchor_genes": c["anchor_genes"][:5],
+                "within_community_shared_targets": c["within_community_shared_targets"][:5],
             }
             for c in summary["communities_size_2_or_more"][:10]
         ],
@@ -211,17 +267,36 @@ def main() -> None:
           f"of those, {len(excluded_from_p2b)} are actually in the P2b single-protein primary edge population "
           f"and therefore excluded from the sensitivity variant below.")
 
-    variants = {
-        "approved_primary": build_drug_gene_pairs(approved_single),
-        "approved_sensitivity_multiprotein": build_drug_gene_pairs(approved_single + approved_multi),
-        "investigational_primary_full": build_drug_gene_pairs(investigational_single),
-        "investigational_sensitivity_excl_dominant_other": build_drug_gene_pairs(
-            [r for r in investigational_single if r["molecule_chembl_id"] not in excluded_mols]
-        ),
-        "investigational_sensitivity_multiprotein": build_drug_gene_pairs(
-            investigational_single + investigational_multi
-        ),
+    variant_rows = {
+        "approved_primary": approved_single,
+        "approved_sensitivity_multiprotein": approved_single + approved_multi,
+        "investigational_primary_full": investigational_single,
+        "investigational_sensitivity_excl_dominant_other": [
+            r for r in investigational_single if r["molecule_chembl_id"] not in excluded_mols
+        ],
+        "investigational_sensitivity_multiprotein": investigational_single + investigational_multi,
     }
+
+    # Collapse every variant to parent-compound identity (see module
+    # docstring and rq2/README.md's "Parent-compound normalization" section)
+    # AFTER any dominance-tier filtering above, so exclusion still operates
+    # at ChEMBL's recorded molecule-record granularity.
+    variants: dict[str, list[tuple[str, str]]] = {}
+    dominance_by_parent_per_variant: dict[str, dict[str, str]] = {}
+    parent_collapse_stats: dict[str, dict] = {}
+    for variant_name, rows in variant_rows.items():
+        n_records_before = len({r["molecule_chembl_id"] for r in rows})
+        collapsed_rows, parent_names = _collapse_edges_to_parent(rows)
+        for parent_id, name in parent_names.items():
+            molecule_names.setdefault(parent_id, name)
+        n_parents_after = len({r["molecule_chembl_id"] for r in collapsed_rows})
+        parent_collapse_stats[variant_name] = {
+            "n_distinct_molecule_records_before_collapse": n_records_before,
+            "n_distinct_parent_compounds_after_collapse": n_parents_after,
+        }
+        variants[variant_name] = build_drug_gene_pairs(collapsed_rows)
+        dominance_by_parent_per_variant[variant_name] = _collapse_dominance_by_parent(rows, dominance_by_mol)
+        print(f"  {variant_name}: {n_records_before} molecule records -> {n_parents_after} parent compounds")
 
     audit: dict = {
         "caveat": (
@@ -240,12 +315,20 @@ def main() -> None:
         "n_investigational_molecules_with_tier_in_all_of_P2": len(excluded_mols),
         "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": len(excluded_from_p2b),
         "seeds_used": SEEDS,
+        "parent_compound_collapse_note": (
+            "Every variant is collapsed to parent-compound identity (ChEMBL's own "
+            "parent_molecule_chembl_id) before projection - e.g. OSIMERTINIB and OSIMERTINIB "
+            "MESYLATE, or PEMETREXED and its salt/hydrate forms, become one node. See "
+            "rq2/README.md's 'Parent-compound normalization' section."
+        ),
         "variants": {},
     }
 
     for variant_name, pairs in variants.items():
         print(f"Analyzing {variant_name} ({len(pairs)} drug-gene pairs)...")
-        audit["variants"][variant_name] = analyze_population(variant_name, pairs, dominance_by_mol, molecule_names)
+        result = analyze_population(variant_name, pairs, dominance_by_parent_per_variant[variant_name], molecule_names)
+        result["parent_compound_collapse"] = parent_collapse_stats[variant_name]
+        audit["variants"][variant_name] = result
 
     audit_path = RESULTS_DIR / "stage2_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2))
