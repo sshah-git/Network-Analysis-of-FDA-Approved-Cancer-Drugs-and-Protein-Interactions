@@ -121,6 +121,77 @@ def fetch_oncology_drug_indications(force_refresh: bool = False) -> list[dict]:
     return list(seen.values())
 
 
+def fetch_all_drug_indications_for_molecules(
+    molecule_ids: list[str], cache_name: str, batch_size: int = 40, sleep: float = 0.2, force_refresh: bool = False
+) -> list[dict]:
+    """Every drug_indication row (any mesh_heading, not just oncology ones) for a
+    list of molecule_chembl_ids.
+
+    This is distinct from fetch_oncology_drug_indications, which is filtered
+    to ONCOLOGY_MESH_TERMS. This function gets a molecule's FULL indication
+    profile, needed to tell whether a molecule's cancer indication is its
+    only recorded use or one of several (see classify_cancer_relevance in
+    rq2/build_population.py) - a drug's single ChEMBL mechanism record is not
+    necessarily the mechanism responsible for whichever indication happens to
+    be the cancer one.
+    """
+
+    def _fetch() -> list[dict]:
+        all_rows: list[dict] = []
+        ids = sorted(set(molecule_ids))
+        for i in range(0, len(ids), batch_size):
+            batch = ids[i : i + batch_size]
+            offset = 0
+            limit = 1000
+            while True:
+                params = urllib.parse.urlencode(
+                    {"molecule_chembl_id__in": ",".join(batch), "limit": limit, "offset": offset}
+                )
+                url = f"{CHEMBL_BASE}/drug_indication.json?{params}"
+                data = _get_json(url)
+                all_rows.extend(data["drug_indications"])
+                if not data["page_meta"]["next"]:
+                    break
+                offset += limit
+                time.sleep(sleep)
+            time.sleep(sleep)
+        return all_rows
+
+    return _cached(cache_name, _fetch, force_refresh)
+
+
+# A documented, conservative list of matched mesh_heading values that are NOT
+# themselves malignant neoplasms - benign/low-malignant-potential tumors,
+# precancerous/precursor conditions, treatment or disease complications, or
+# (in one case) a trial-assessment methodology term rather than a disease at
+# all. Built by manually reviewing every distinct mesh_heading Stage 1
+# actually matched (see rq2/results/mapping_audit.json's
+# distinct_mesh_headings_matched), not by a keyword heuristic. This does NOT
+# remove these rows from P0/P1/P2 - see rq2/README.md's "Known limitations"
+# for why inclusion thresholds are left alone and this is reported instead.
+# Anything not listed here defaults to "malignant_neoplasm_or_cancer_related".
+NON_MALIGNANT_MESH_HEADINGS: dict[str, str] = {
+    "Response Evaluation Criteria in Solid Tumors": "non_disease_methodology_term",
+    "Pseudotumor Cerebri": "non_neoplastic_despite_name",
+    "Orbital Pseudotumor": "non_neoplastic_despite_name",
+    "Tumor Lysis Syndrome": "cancer_treatment_or_disease_complication",
+    "Carcinoid Heart Disease": "cancer_treatment_or_disease_complication",
+    "Adenomatous Polyposis Coli": "precancerous_or_precursor_condition",
+    "Smoldering Multiple Myeloma": "precancerous_or_precursor_condition",
+    "Giant Cell Tumor of Tendon Sheath": "benign_or_low_malignant_potential_neoplasm",
+    "Giant Cell Tumor of Bone": "benign_or_low_malignant_potential_neoplasm",
+    "Giant Cell Tumors": "benign_or_low_malignant_potential_neoplasm",
+    "Desmoid Tumors": "benign_or_low_malignant_potential_neoplasm",
+    "Solitary Fibrous Tumors": "benign_or_low_malignant_potential_neoplasm",
+}
+
+
+def classify_mesh_heading(heading: str) -> str:
+    """malignant_neoplasm_or_cancer_related (default) or one of the
+    NON_MALIGNANT_MESH_HEADINGS categories. See that dict's docstring."""
+    return NON_MALIGNANT_MESH_HEADINGS.get(heading, "malignant_neoplasm_or_cancer_related")
+
+
 def fetch_mechanisms_for_molecules(
     molecule_ids: list[str], cache_name: str, batch_size: int = 40, sleep: float = 0.2, force_refresh: bool = False
 ) -> list[dict]:
@@ -224,8 +295,17 @@ def classify_target(target: dict) -> dict:
 
     if target_type in {"PROTEIN FAMILY", "PROTEIN COMPLEX", "PROTEIN COMPLEX GROUP", "CHIMERIC PROTEIN"}:
         human_protein_components = [c for c in protein_components if c.get("organism") in (None, "Homo sapiens")]
+        if not human_protein_components:
+            # No fallback to non-human components here: a complex/family target
+            # with zero human protein components is not a human multi-protein
+            # mechanism, regardless of what other-species components it has.
+            return {
+                "category": "non_human_or_other",
+                "gene_symbols": [],
+                "exclusion_reason": "multi_protein_no_human_component",
+            }
         symbols: list[str] = []
-        for comp in human_protein_components or protein_components:
+        for comp in human_protein_components:
             symbols.extend(_gene_symbols(comp))
         if symbols:
             return {"category": "multi_protein_human", "gene_symbols": sorted(set(symbols))}

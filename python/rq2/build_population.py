@@ -79,12 +79,57 @@ def build_molecule_populations(indication_rows: list[dict]) -> tuple[dict[str, l
     return rows_by_molecule, p1, p2
 
 
+def classify_indication_dominance(oncology_rows: list[dict], all_rows: list[dict]) -> dict:
+    """A molecule-level proxy signal for whether its cancer indication is the
+    dominant recorded use of the compound, or one minor indication among
+    several (see rq2/README.md's "Cancer-indication relevance of mechanisms"
+    section for the full rationale and its documented limits).
+
+    ChEMBL does not link a drug_mechanism record to a specific indication, so
+    this cannot determine whether any *particular* mechanism is the one
+    responsible for the cancer effect - only whether the molecule's oncology
+    indication is at least as clinically advanced as anything else it's
+    recorded for. A molecule can still land in "oncology_matches_or_exceeds_
+    max_other_phase" and have a mechanism that is clearly for a different use
+    (see the Pilocarpine counterexample in the README) - this tier is a
+    coarse, documented heuristic signal, not a validated classifier.
+
+    tier is one of:
+      - "oncology_only": no non-oncology drug_indication row recorded at all.
+      - "oncology_matches_or_exceeds_max_other_phase": has other indications,
+        but none at a strictly higher max_phase_for_ind than the oncology one.
+      - "non_oncology_indication_has_higher_phase": at least one non-oncology
+        indication is more clinically advanced than the oncology one - the
+        molecule's single/few ChEMBL mechanism record(s) more plausibly
+        belong to that other, more-advanced use.
+    """
+    oncology_ids = {r["drugind_id"] for r in oncology_rows}
+    non_oncology_rows = [r for r in all_rows if r["drugind_id"] not in oncology_ids]
+    oncology_phase = _max_phase(oncology_rows)
+    non_oncology_phase = _max_phase(non_oncology_rows) if non_oncology_rows else None
+
+    if not non_oncology_rows:
+        tier = "oncology_only"
+    elif non_oncology_phase is not None and (oncology_phase is None or non_oncology_phase > oncology_phase):
+        tier = "non_oncology_indication_has_higher_phase"
+    else:
+        tier = "oncology_matches_or_exceeds_max_other_phase"
+
+    return {
+        "tier": tier,
+        "n_non_oncology_indications": len(non_oncology_rows),
+        "oncology_max_phase": oncology_phase,
+        "non_oncology_max_phase": non_oncology_phase,
+    }
+
+
 def build_mechanism_derived_tables(
     molecule_ids: list[str],
     molecule_names: dict[str, str | None],
     target_classifications: dict[str, dict],
     mechanisms: list[dict],
     biogrid_nodes: set[str],
+    indication_dominance: dict[str, str],
 ) -> dict:
     """For one population (P1 or P2): split mechanisms into single-protein / multi-protein /
     excluded, and tally everything the audit needs.
@@ -133,6 +178,8 @@ def build_mechanism_derived_tables(
                         "target_chembl_id": target_id,
                         "action_type": mech.get("action_type"),
                         "mechanism_of_action": mech.get("mechanism_of_action"),
+                        "mechanism_comment": mech.get("mechanism_comment"),
+                        "indication_dominance_tier": indication_dominance.get(mol_id),
                     }
                 )
             else:
@@ -158,6 +205,8 @@ def build_mechanism_derived_tables(
                         "mechanism_of_action": mech.get("mechanism_of_action"),
                         "n_components_in_mechanism": len(cls["gene_symbols"]),
                         "gene_symbol_in_biogrid": gene_symbol in biogrid_nodes,
+                        "mechanism_comment": mech.get("mechanism_comment"),
+                        "indication_dominance_tier": indication_dominance.get(mol_id),
                     }
                 )
             if not symbols_in_biogrid:
@@ -177,6 +226,10 @@ def build_mechanism_derived_tables(
         if mol_id not in molecules_with_single_protein_hit:
             molecules_with_only_multi_or_excluded.add(mol_id)
 
+    primary_edge_dominance_tier_counts = Counter(
+        indication_dominance.get(mol_id) for mol_id in molecules_with_single_protein_hit
+    )
+
     return {
         "single_protein_edges": single_protein_edges,
         "multi_protein_edges": multi_protein_edges,
@@ -186,6 +239,7 @@ def build_mechanism_derived_tables(
         "n_molecules_with_mechanism": len(molecules_with_mechanism),
         "n_molecules_with_single_protein_hit": len(molecules_with_single_protein_hit),
         "n_molecules_with_only_multi_or_excluded": len(molecules_with_only_multi_or_excluded),
+        "primary_edge_dominance_tier_counts": dict(primary_edge_dominance_tier_counts),
     }
 
 
@@ -222,6 +276,64 @@ def main(force_refresh: bool = False) -> None:
     print("Fetching molecule names...")
     molecule_names = chembl.fetch_molecule_names(p1_ids + p2_ids, cache_name="molecule_names.json", force_refresh=force_refresh)
 
+    print("Fetching FULL (non-oncology-filtered) drug_indication rows for P0 molecules...")
+    all_indication_rows = chembl.fetch_all_drug_indications_for_molecules(
+        p1_ids + p2_ids, cache_name="drug_indication_full_p0.json", force_refresh=force_refresh
+    )
+    all_rows_by_molecule: dict[str, list[dict]] = {}
+    for row in all_indication_rows:
+        all_rows_by_molecule.setdefault(row["molecule_chembl_id"], []).append(row)
+    print(f"  {len(all_indication_rows)} total indication rows across {len(all_rows_by_molecule)} molecules")
+
+    indication_dominance: dict[str, dict] = {}
+    for mol_id, oncology_rows in rows_by_molecule.items():
+        indication_dominance[mol_id] = classify_indication_dominance(
+            oncology_rows, all_rows_by_molecule.get(mol_id, oncology_rows)
+        )
+    dominance_tier_by_mol = {mol_id: info["tier"] for mol_id, info in indication_dominance.items()}
+    dominance_tier_counts = Counter(info["tier"] for info in indication_dominance.values())
+    print(f"  Indication-dominance tiers (P0): {dict(dominance_tier_counts)}")
+
+    provenance_rows = []
+    heading_category_counts: Counter[str] = Counter()
+    for mol_id, oncology_rows in rows_by_molecule.items():
+        population = "P1" if mol_id in p1_phases else "P2"
+        for row in oncology_rows:
+            heading_category = chembl.classify_mesh_heading(row.get("mesh_heading"))
+            heading_category_counts[heading_category] += 1
+            provenance_rows.append(
+                {
+                    "molecule_chembl_id": mol_id,
+                    "molecule_name": molecule_names.get(mol_id),
+                    "population": population,
+                    "drugind_id": row.get("drugind_id"),
+                    "mesh_heading": row.get("mesh_heading"),
+                    "efo_term": row.get("efo_term"),
+                    "max_phase_for_ind": row.get("max_phase_for_ind"),
+                    "heading_category": heading_category,
+                }
+            )
+
+    molecule_dominance_rows = []
+    for mol_id, info in indication_dominance.items():
+        population = "P1" if mol_id in p1_phases else "P2"
+        mol_heading_categories = {
+            chembl.classify_mesh_heading(r.get("mesh_heading")) for r in rows_by_molecule[mol_id]
+        }
+        molecule_dominance_rows.append(
+            {
+                "molecule_chembl_id": mol_id,
+                "molecule_name": molecule_names.get(mol_id),
+                "population": population,
+                "n_oncology_indications": len(rows_by_molecule[mol_id]),
+                "n_non_oncology_indications": info["n_non_oncology_indications"],
+                "oncology_max_phase": info["oncology_max_phase"],
+                "non_oncology_max_phase": info["non_oncology_max_phase"],
+                "indication_dominance_tier": info["tier"],
+                "any_malignant_oncology_heading": "malignant_neoplasm_or_cancer_related" in mol_heading_categories,
+            }
+        )
+
     print("Fetching drug_mechanism rows for P1 (approved)...")
     p1_mechanisms = chembl.fetch_mechanisms_for_molecules(p1_ids, cache_name="mechanisms_approved.json", force_refresh=force_refresh)
     print(f"  {len(p1_mechanisms)} mechanism rows")
@@ -236,25 +348,29 @@ def main(force_refresh: bool = False) -> None:
     target_classifications = {t["target_chembl_id"]: chembl.classify_target(t) for t in target_records}
 
     print("Classifying mechanisms and building edge tables (approved)...")
-    approved = build_mechanism_derived_tables(p1_ids, molecule_names, target_classifications, p1_mechanisms, biogrid_nodes)
+    approved = build_mechanism_derived_tables(
+        p1_ids, molecule_names, target_classifications, p1_mechanisms, biogrid_nodes, dominance_tier_by_mol
+    )
 
     print("Classifying mechanisms and building edge tables (investigational)...")
-    investigational = build_mechanism_derived_tables(p2_ids, molecule_names, target_classifications, p2_mechanisms, biogrid_nodes)
+    investigational = build_mechanism_derived_tables(
+        p2_ids, molecule_names, target_classifications, p2_mechanisms, biogrid_nodes, dominance_tier_by_mol
+    )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+    single_protein_fields = [
+        "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id", "action_type",
+        "mechanism_of_action", "mechanism_comment", "indication_dominance_tier",
+    ]
+    multi_protein_fields = [
+        "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id",
+        "action_type", "mechanism_of_action", "n_components_in_mechanism", "gene_symbol_in_biogrid",
+        "mechanism_comment", "indication_dominance_tier",
+    ]
+    _write_csv(approved["single_protein_edges"], RESULTS_DIR / "drug_target_edges_approved.csv", single_protein_fields)
     _write_csv(
-        approved["single_protein_edges"],
-        RESULTS_DIR / "drug_target_edges_approved.csv",
-        ["molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id", "action_type", "mechanism_of_action"],
-    )
-    _write_csv(
-        approved["multi_protein_edges"],
-        RESULTS_DIR / "drug_target_edges_approved_multiprotein.csv",
-        [
-            "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id",
-            "action_type", "mechanism_of_action", "n_components_in_mechanism", "gene_symbol_in_biogrid",
-        ],
+        approved["multi_protein_edges"], RESULTS_DIR / "drug_target_edges_approved_multiprotein.csv", multi_protein_fields
     )
     _write_csv(
         approved["excluded"],
@@ -262,22 +378,34 @@ def main(force_refresh: bool = False) -> None:
         ["molecule_chembl_id", "target_chembl_id", "gene_symbol", "exclusion_reason"],
     )
     _write_csv(
-        investigational["single_protein_edges"],
-        RESULTS_DIR / "drug_target_edges_investigational.csv",
-        ["molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id", "action_type", "mechanism_of_action"],
+        investigational["single_protein_edges"], RESULTS_DIR / "drug_target_edges_investigational.csv", single_protein_fields
     )
     _write_csv(
         investigational["multi_protein_edges"],
         RESULTS_DIR / "drug_target_edges_investigational_multiprotein.csv",
-        [
-            "molecule_chembl_id", "molecule_name", "gene_symbol", "target_chembl_id",
-            "action_type", "mechanism_of_action", "n_components_in_mechanism", "gene_symbol_in_biogrid",
-        ],
+        multi_protein_fields,
     )
     _write_csv(
         investigational["excluded"],
         RESULTS_DIR / "excluded_mechanisms_investigational.csv",
         ["molecule_chembl_id", "target_chembl_id", "gene_symbol", "exclusion_reason"],
+    )
+    _write_csv(
+        provenance_rows,
+        RESULTS_DIR / "molecule_indication_provenance.csv",
+        [
+            "molecule_chembl_id", "molecule_name", "population", "drugind_id", "mesh_heading",
+            "efo_term", "max_phase_for_ind", "heading_category",
+        ],
+    )
+    _write_csv(
+        molecule_dominance_rows,
+        RESULTS_DIR / "molecule_indication_dominance.csv",
+        [
+            "molecule_chembl_id", "molecule_name", "population", "n_oncology_indications",
+            "n_non_oncology_indications", "oncology_max_phase", "non_oncology_max_phase",
+            "indication_dominance_tier", "any_malignant_oncology_heading",
+        ],
     )
 
     target_type_counts = Counter(t.get("target_type") for t in target_records)
@@ -300,6 +428,32 @@ def main(force_refresh: bool = False) -> None:
         "P1_approved_distinct_molecules": len(p1_ids),
         "P2_investigational_distinct_molecules": len(p2_ids),
         "P2_investigational_with_no_determinable_phase": n_p2_unknown_phase,
+        "heading_category_counts": dict(heading_category_counts),
+        "heading_category_note": (
+            "Per-row classification of each P0 molecule's oncology-matched drug_indication "
+            "rows via cancer_network.chembl.classify_mesh_heading, built by manually reviewing "
+            "every distinct matched mesh_heading (not a keyword heuristic). Non-malignant "
+            "categories (benign/low-malignant-potential neoplasm, precancerous/precursor "
+            "condition, cancer-treatment-or-disease complication, non-disease methodology term) "
+            "are reported here, not excluded - inclusion thresholds were left unchanged "
+            "(see rq2/README.md). See molecule_indication_provenance.csv for the per-molecule, "
+            "per-indication-row detail."
+        ),
+        "indication_dominance_tier_counts_P0": dict(dominance_tier_counts),
+        "indication_dominance_note": (
+            "A molecule-level proxy signal (see classify_indication_dominance's docstring in "
+            "build_population.py) for whether the molecule's cancer indication is its dominant "
+            "recorded use, based on comparing max_phase_for_ind across oncology vs. non-oncology "
+            "drug_indication rows. NOT a validated classifier of 'is this mechanism "
+            "cancer-relevant' - ChEMBL does not link mechanism records to specific indications, "
+            "so this is the closest available proxy, and it is imperfect (see the Pilocarpine "
+            "counterexample in rq2/README.md, where oncology and non-oncology phases tie, but "
+            "the recorded mechanism_comment makes clear the mechanism is for the non-oncology "
+            "use). Preserved for every record, not used to drop anything - see "
+            "molecule_indication_dominance.csv for the full per-molecule table and each edge "
+            "table's indication_dominance_tier / mechanism_comment columns for the underlying "
+            "evidence."
+        ),
         "population_split_note": (
             "P1 (approved) = reached max_phase_for_ind==4 for >=1 oncology indication. "
             "P2 (investigational) = every other P0 molecule, including those with no "
@@ -319,6 +473,7 @@ def main(force_refresh: bool = False) -> None:
                 "n_edges": len(approved["single_protein_edges"]),
                 "n_distinct_molecules": len({e["molecule_chembl_id"] for e in approved["single_protein_edges"]}),
                 "n_distinct_gene_symbols": _distinct_genes(approved["single_protein_edges"]),
+                "indication_dominance_tier_counts": approved["primary_edge_dominance_tier_counts"],
             },
             "multiprotein_sensitivity_table": {
                 "n_edges": len(approved["multi_protein_edges"]),
@@ -339,6 +494,7 @@ def main(force_refresh: bool = False) -> None:
                 "n_edges": len(investigational["single_protein_edges"]),
                 "n_distinct_molecules": len({e["molecule_chembl_id"] for e in investigational["single_protein_edges"]}),
                 "n_distinct_gene_symbols": _distinct_genes(investigational["single_protein_edges"]),
+                "indication_dominance_tier_counts": investigational["primary_edge_dominance_tier_counts"],
             },
             "multiprotein_sensitivity_table": {
                 "n_edges": len(investigational["multi_protein_edges"]),
@@ -354,6 +510,92 @@ def main(force_refresh: bool = False) -> None:
         "biogrid_mapping": {
             "n_biogrid_gene_symbol_nodes": len(biogrid_nodes),
         },
+        "classify_target_fix_note": (
+            "classify_target's multi-protein branch previously fell back to ALL protein "
+            "components (for symbol in human_protein_components or protein_components) when "
+            "a complex/family target had zero human protein components, letting non-human "
+            "complexes be misclassified as multi_protein_human. Fixed: that fallback is "
+            "removed: zero human protein components now classifies as non_human_or_other "
+            "with exclusion_reason='multi_protein_no_human_component'. This mapping_audit.json "
+            "and all edge tables are from the corrected code - see rq2/README.md for the "
+            "before/after counts and a regression test in tests/test_chembl.py."
+        ),
+        "illustrative_mechanism_indication_mismatches": [
+            {
+                "molecule_chembl_id": "CHEMBL1133",
+                "molecule_name": "OXYBUTYNIN CHLORIDE",
+                "oncology_indication": "Prostatic Neoplasms (phase 2.0)",
+                "higher_phase_non_oncology_indications": "Urinary Bladder, Overactive (4.0); Urinary Incontinence, Urge (4.0)",
+                "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+                "mechanism_comment": "Indicated for overactive bladder, M3/M2 likely responsible",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL1231",
+                "molecule_name": "OXYBUTYNIN",
+                "oncology_indication": "Breast Neoplasms (phase 3.0)",
+                "higher_phase_non_oncology_indications": "Urinary Incontinence (4.0); Urinary Bladder, Overactive (4.0); Polyuria (4.0)",
+                "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+                "mechanism_comment": "Indicated for overactive bladder, M3/M2 likely responsible",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL126",
+                "molecule_name": "LINEZOLID",
+                "oncology_indication": "Hematologic Neoplasms (phase 2.0)",
+                "higher_phase_non_oncology_indications": "Infections, Pneumonia, Bacteremia, Osteomyelitis, Bacterial Infections (all 4.0)",
+                "mechanism_of_action": "Bacterial 70S ribosome inhibitor",
+                "mechanism_comment": "Indicated for Staphylococcus aureus, Streptococcus pneumoniae, Streptococcus pyogenes, Streptococcus agalactiae, Enterococcus faecium",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL1569",
+                "molecule_name": "AMANTADINE HYDROCHLORIDE",
+                "oncology_indication": "Neoplasms (phase 2.0)",
+                "higher_phase_non_oncology_indications": "Parkinson Disease, Influenza (both 4.0)",
+                "mechanism_of_action": "Glutamate [NMDA] receptor antagonist",
+                "mechanism_comment": "Indicated for Parkinson's disease",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL3545181",
+                "molecule_name": "TIOTROPIUM BROMIDE",
+                "oncology_indication": "Neoplasms (phase 2.0)",
+                "higher_phase_non_oncology_indications": "Pulmonary Disease Chronic Obstructive, Asthma, Emphysema (all 4.0)",
+                "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+                "mechanism_comment": "Indicated for COPD, M3 likely responsible",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL517712",
+                "molecule_name": "ATROPINE",
+                "oncology_indication": "Breast Neoplasms (phase 2.0)",
+                "higher_phase_non_oncology_indications": "Mydriasis, Digestive System Diseases, Poisoning (all 4.0)",
+                "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+                "mechanism_comment": "Indicated for mydriasis/bradycardia (M3 in iris, M2 in heart)",
+            },
+            {
+                "molecule_chembl_id": "CHEMBL1200330",
+                "molecule_name": "PILOCARPINE HYDROCHLORIDE",
+                "oncology_indication": "Head and Neck Neoplasms (phase 3.0)",
+                "higher_phase_non_oncology_indications": "none at a strictly higher phase - ties at phase 3.0 with Presbyopia",
+                "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M1 agonist",
+                "mechanism_comment": "Indicated for miosis (M3, main form in iris) / dry mouth (M1)",
+                "note": (
+                    "Counterexample showing indication_dominance_tier's limits: this molecule "
+                    "lands in 'oncology_matches_or_exceeds_max_other_phase' (the phases tie), "
+                    "yet mechanism_comment makes clear the recorded mechanism is for miosis/dry "
+                    "mouth, not an antitumor effect - the head-and-neck-cancer indication is "
+                    "almost certainly radiation-induced xerostomia (supportive care), not a "
+                    "cytotoxic/antitumor use of the drug itself."
+                ),
+            },
+        ],
+        "illustrative_mismatches_note": (
+            "Found by manually inspecting the subset (~29% of approved, ~27% of investigational) "
+            "of drug_mechanism rows with a non-null mechanism_comment, searching for explicit "
+            "'indicated for <non-oncology context>' language. This is NOT an exhaustive "
+            "automated sweep - it demonstrates the refinement #1 risk (a molecule's recorded "
+            "mechanism is not necessarily the mechanism responsible for its cancer indication) "
+            "is real and present in this dataset, not hypothetical. No rows were dropped because "
+            "of this - every edge carries its mechanism_comment and indication_dominance_tier "
+            "so a reader can apply their own relevance judgment."
+        ),
     }
 
     audit_path = RESULTS_DIR / "mapping_audit.json"

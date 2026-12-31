@@ -281,6 +281,21 @@
   "P1_approved_distinct_molecules": 499,
   "P2_investigational_distinct_molecules": 3442,
   "P2_investigational_with_no_determinable_phase": 0,
+  "heading_category_counts": {
+    "malignant_neoplasm_or_cancer_related": 22799,
+    "benign_or_low_malignant_potential_neoplasm": 29,
+    "precancerous_or_precursor_condition": 48,
+    "cancer_treatment_or_disease_complication": 5,
+    "non_neoplastic_despite_name": 6,
+    "non_disease_methodology_term": 1
+  },
+  "heading_category_note": "Per-row classification of each P0 molecule's oncology-matched drug_indication rows via cancer_network.chembl.classify_mesh_heading, built by manually reviewing every distinct matched mesh_heading (not a keyword heuristic). Non-malignant categories (benign/low-malignant-potential neoplasm, precancerous/precursor condition, cancer-treatment-or-disease complication, non-disease methodology term) are reported here, not excluded - inclusion thresholds were left unchanged (see rq2/README.md). See molecule_indication_provenance.csv for the per-molecule, per-indication-row detail.",
+  "indication_dominance_tier_counts_P0": {
+    "oncology_matches_or_exceeds_max_other_phase": 967,
+    "oncology_only": 2189,
+    "non_oncology_indication_has_higher_phase": 785
+  },
+  "indication_dominance_note": "A molecule-level proxy signal (see classify_indication_dominance's docstring in build_population.py) for whether the molecule's cancer indication is its dominant recorded use, based on comparing max_phase_for_ind across oncology vs. non-oncology drug_indication rows. NOT a validated classifier of 'is this mechanism cancer-relevant' - ChEMBL does not link mechanism records to specific indications, so this is the closest available proxy, and it is imperfect (see the Pilocarpine counterexample in rq2/README.md, where oncology and non-oncology phases tie, but the recorded mechanism_comment makes clear the mechanism is for the non-oncology use). Preserved for every record, not used to drop anything - see molecule_indication_dominance.csv for the full per-molecule table and each edge table's indication_dominance_tier / mechanism_comment columns for the underlying evidence.",
   "population_split_note": "P1 (approved) = reached max_phase_for_ind==4 for >=1 oncology indication. P2 (investigational) = every other P0 molecule, including those with no determinable phase (flagged, not dropped). P1 and P2 partition P0 exactly and are analyzed separately throughout RQ2, never pooled - see rq2/README.md.",
   "approved": {
     "P1_distinct_molecules": 499,
@@ -306,7 +321,11 @@
     "primary_edge_table": {
       "n_edges": 401,
       "n_distinct_molecules": 280,
-      "n_distinct_gene_symbols": 138
+      "n_distinct_gene_symbols": 138,
+      "indication_dominance_tier_counts": {
+        "oncology_matches_or_exceeds_max_other_phase": 197,
+        "oncology_only": 83
+      }
     },
     "multiprotein_sensitivity_table": {
       "n_edges": 915,
@@ -345,7 +364,12 @@
     "primary_edge_table": {
       "n_edges": 1406,
       "n_distinct_molecules": 1022,
-      "n_distinct_gene_symbols": 487
+      "n_distinct_gene_symbols": 487,
+      "indication_dominance_tier_counts": {
+        "oncology_only": 546,
+        "oncology_matches_or_exceeds_max_other_phase": 195,
+        "non_oncology_indication_has_higher_phase": 281
+      }
     },
     "multiprotein_sensitivity_table": {
       "n_edges": 2533,
@@ -381,5 +405,66 @@
   },
   "biogrid_mapping": {
     "n_biogrid_gene_symbol_nodes": 21459
-  }
+  },
+  "classify_target_fix_note": "classify_target's multi-protein branch previously fell back to ALL protein components (for symbol in human_protein_components or protein_components) when a complex/family target had zero human protein components, letting non-human complexes be misclassified as multi_protein_human. Fixed: that fallback is removed: zero human protein components now classifies as non_human_or_other with exclusion_reason='multi_protein_no_human_component'. This mapping_audit.json and all edge tables are from the corrected code - see rq2/README.md for the before/after counts and a regression test in tests/test_chembl.py.",
+  "illustrative_mechanism_indication_mismatches": [
+    {
+      "molecule_chembl_id": "CHEMBL1133",
+      "molecule_name": "OXYBUTYNIN CHLORIDE",
+      "oncology_indication": "Prostatic Neoplasms (phase 2.0)",
+      "higher_phase_non_oncology_indications": "Urinary Bladder, Overactive (4.0); Urinary Incontinence, Urge (4.0)",
+      "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+      "mechanism_comment": "Indicated for overactive bladder, M3/M2 likely responsible"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL1231",
+      "molecule_name": "OXYBUTYNIN",
+      "oncology_indication": "Breast Neoplasms (phase 3.0)",
+      "higher_phase_non_oncology_indications": "Urinary Incontinence (4.0); Urinary Bladder, Overactive (4.0); Polyuria (4.0)",
+      "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+      "mechanism_comment": "Indicated for overactive bladder, M3/M2 likely responsible"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL126",
+      "molecule_name": "LINEZOLID",
+      "oncology_indication": "Hematologic Neoplasms (phase 2.0)",
+      "higher_phase_non_oncology_indications": "Infections, Pneumonia, Bacteremia, Osteomyelitis, Bacterial Infections (all 4.0)",
+      "mechanism_of_action": "Bacterial 70S ribosome inhibitor",
+      "mechanism_comment": "Indicated for Staphylococcus aureus, Streptococcus pneumoniae, Streptococcus pyogenes, Streptococcus agalactiae, Enterococcus faecium"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL1569",
+      "molecule_name": "AMANTADINE HYDROCHLORIDE",
+      "oncology_indication": "Neoplasms (phase 2.0)",
+      "higher_phase_non_oncology_indications": "Parkinson Disease, Influenza (both 4.0)",
+      "mechanism_of_action": "Glutamate [NMDA] receptor antagonist",
+      "mechanism_comment": "Indicated for Parkinson's disease"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL3545181",
+      "molecule_name": "TIOTROPIUM BROMIDE",
+      "oncology_indication": "Neoplasms (phase 2.0)",
+      "higher_phase_non_oncology_indications": "Pulmonary Disease Chronic Obstructive, Asthma, Emphysema (all 4.0)",
+      "mechanism_of_action": "Muscarinic acetylcholine receptor M3 antagonist",
+      "mechanism_comment": "Indicated for COPD, M3 likely responsible"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL517712",
+      "molecule_name": "ATROPINE",
+      "oncology_indication": "Breast Neoplasms (phase 2.0)",
+      "higher_phase_non_oncology_indications": "Mydriasis, Digestive System Diseases, Poisoning (all 4.0)",
+      "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M2 antagonist",
+      "mechanism_comment": "Indicated for mydriasis/bradycardia (M3 in iris, M2 in heart)"
+    },
+    {
+      "molecule_chembl_id": "CHEMBL1200330",
+      "molecule_name": "PILOCARPINE HYDROCHLORIDE",
+      "oncology_indication": "Head and Neck Neoplasms (phase 3.0)",
+      "higher_phase_non_oncology_indications": "none at a strictly higher phase - ties at phase 3.0 with Presbyopia",
+      "mechanism_of_action": "Muscarinic acetylcholine receptor M3/M1 agonist",
+      "mechanism_comment": "Indicated for miosis (M3, main form in iris) / dry mouth (M1)",
+      "note": "Counterexample showing indication_dominance_tier's limits: this molecule lands in 'oncology_matches_or_exceeds_max_other_phase' (the phases tie), yet mechanism_comment makes clear the recorded mechanism is for miosis/dry mouth, not an antitumor effect - the head-and-neck-cancer indication is almost certainly radiation-induced xerostomia (supportive care), not a cytotoxic/antitumor use of the drug itself."
+    }
+  ],
+  "illustrative_mismatches_note": "Found by manually inspecting the subset (~29% of approved, ~27% of investigational) of drug_mechanism rows with a non-null mechanism_comment, searching for explicit 'indicated for <non-oncology context>' language. This is NOT an exhaustive automated sweep - it demonstrates the refinement #1 risk (a molecule's recorded mechanism is not necessarily the mechanism responsible for its cancer indication) is real and present in this dataset, not hypothetical. No rows were dropped because of this - every edge carries its mechanism_comment and indication_dominance_tier so a reader can apply their own relevance judgment."
 }
