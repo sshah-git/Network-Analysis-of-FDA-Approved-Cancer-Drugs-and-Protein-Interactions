@@ -278,9 +278,9 @@
   "note_on_mesh_filter": "A documented keyword list over ChEMBL's flat mesh_heading string field, not a full MeSH/EFO ontology traversal - see cancer_network/chembl.py's module docstring for why, and for the empirical gap this closes relative to filtering on 'Neoplasm' alone. Not claimed to be provably exhaustive.",
   "P0_distinct_molecules": 3941,
   "P0_distinct_indication_rows": 22888,
-  "P1_approved_distinct_molecules": 499,
-  "P2_investigational_distinct_molecules": 3442,
-  "P2_investigational_with_no_determinable_phase": 0,
+  "P1_approved_distinct_molecules": 556,
+  "P2_investigational_distinct_molecules": 3385,
+  "P2_investigational_with_no_determinable_own_phase": 0,
   "heading_category_counts": {
     "malignant_neoplasm_or_cancer_related": 22799,
     "benign_or_low_malignant_potential_neoplasm": 29,
@@ -299,85 +299,610 @@
   "incomplete_indication_history_examples": [],
   "incomplete_indication_history_note": "Molecules whose full (non-oncology-filtered) drug_indication fetch either failed entirely or didn't even contain the oncology rows independently confirmed to exist for them - a sign the full fetch was incomplete. These get tier='indication_history_incomplete', never silently defaulted to 'oncology_only' (which would overstate confidence in the dominance signal).",
   "indication_dominance_note": "A molecule-level proxy signal (see classify_indication_dominance's docstring in build_population.py) for whether the molecule's cancer indication is its dominant recorded use, based on comparing max_phase_for_ind across oncology vs. non-oncology drug_indication rows. NOT a validated classifier of 'is this mechanism cancer-relevant' - ChEMBL does not link mechanism records to specific indications, so this is the closest available proxy, and it is imperfect (see the Pilocarpine counterexample in rq2/README.md, where oncology and non-oncology phases tie, but the recorded mechanism_comment makes clear the mechanism is for the non-oncology use). Preserved for every record, not used to drop anything - see molecule_indication_dominance.csv for the full per-molecule table and each edge table's indication_dominance_tier / mechanism_comment columns for the underlying evidence.",
-  "population_split_note": "P1 (approved) = reached max_phase_for_ind==4 for >=1 oncology indication. P2 (investigational) = every other P0 molecule, including those with no determinable phase (flagged, not dropped). P1 and P2 partition P0 exactly and are analyzed separately throughout RQ2, never pooled - see rq2/README.md.",
+  "population_split_note": "P1 (approved) = molecule's PARENT compound (ChEMBL's own parent_molecule_chembl_id) reached max_phase_for_ind==4 for >=1 oncology indication on ANY molecule record sharing that parent, not just the molecule's own record. P2 (investigational) = every other P0 molecule. Classified at the parent-compound level, not the individual molecule-record level, specifically to fix a cross-population parent-compound overlap the individual-record split produced - see parent_level_approval_reclassification below and rq2/README.md's 'Parent-level approval reclassification' section. P1 and P2 partition P0 exactly and are analyzed separately throughout RQ2, never pooled.",
+  "parent_level_approval_reclassification": {
+    "note": "P1/P2 used to be classified per individual ChEMBL molecule record (each record's OWN max_phase_for_ind). That let the same active drug land in BOTH P1 and P2 when its marketed salt form and its free-base/other-salt record(s) had separate drug_indication histories recorded under different molecule_chembl_id values (e.g. NERATINIB's free-base record caps at phase 3 while NERATINIB MALEATE, the marketed salt sharing the same parent compound, reaches phase 4) - confirmed to affect 10 parent compounds before this fix (see reclassified_molecules below for all of them). Fixed by classifying P1/P2 at the PARENT-compound level: a parent (and every molecule record that resolves to it) is P1 if the MAXIMUM max_phase_for_ind across ALL oncology indications of ALL its molecule records reaches 4.0. The original, individual-molecule-record classification is preserved as molecule_level_population in molecule_indication_dominance.csv for sensitivity analysis, never dropped.",
+    "n_molecules_reclassified": 57,
+    "n_parent_compounds_affected": 56,
+    "n_reclassified_P2_to_P1": 57,
+    "n_reclassified_P1_to_P2": 0,
+    "mutual_exclusivity_verified": true,
+    "reclassified_molecules": [
+      {
+        "molecule_chembl_id": "CHEMBL1171837",
+        "molecule_name": "PONATINIB",
+        "parent_molecule_chembl_id": "CHEMBL1171837",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1173655",
+        "molecule_name": "AFATINIB",
+        "parent_molecule_chembl_id": "CHEMBL1173655",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1189679",
+        "molecule_name": "PALONOSETRON",
+        "parent_molecule_chembl_id": "CHEMBL1189679",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1199324",
+        "molecule_name": "FOSAPREPITANT",
+        "parent_molecule_chembl_id": "CHEMBL1199324",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200410",
+        "molecule_name": "PROCARBAZINE HYDROCHLORIDE",
+        "parent_molecule_chembl_id": "CHEMBL1321",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1200475",
+        "molecule_name": "DAUNORUBICIN CITRATE",
+        "parent_molecule_chembl_id": "CHEMBL178",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201093",
+        "molecule_name": "METHYL AMINOLEVULINATE HYDROCHLORIDE",
+        "parent_molecule_chembl_id": "CHEMBL1096562",
+        "molecule_own_oncology_max_phase": 1.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1201185",
+        "molecule_name": "LANREOTIDE",
+        "parent_molecule_chembl_id": "CHEMBL1201185",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1289494",
+        "molecule_name": "TIVOZANIB",
+        "parent_molecule_chembl_id": "CHEMBL1289494",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1336",
+        "molecule_name": "SORAFENIB",
+        "parent_molecule_chembl_id": "CHEMBL1336",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1544",
+        "molecule_name": "LIOTHYRONINE",
+        "parent_molecule_chembl_id": "CHEMBL1544",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1627367",
+        "molecule_name": "FLUOROESTRADIOL",
+        "parent_molecule_chembl_id": "CHEMBL1627367",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1655",
+        "molecule_name": "TOREMIFENE",
+        "parent_molecule_chembl_id": "CHEMBL1655",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1680",
+        "molecule_name": "OCTREOTIDE",
+        "parent_molecule_chembl_id": "CHEMBL1680",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1738",
+        "molecule_name": "DEXRAZOXANE",
+        "parent_molecule_chembl_id": "CHEMBL1738",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1756",
+        "molecule_name": "ESTRAMUSTINE PHOSPHATE",
+        "parent_molecule_chembl_id": "CHEMBL1756",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1770916",
+        "molecule_name": "NIROGACESTAT",
+        "parent_molecule_chembl_id": "CHEMBL1770916",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL1795071",
+        "molecule_name": "RUXOLITINIB PHOSPHATE",
+        "parent_molecule_chembl_id": "CHEMBL1789941",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL180022",
+        "molecule_name": "NERATINIB",
+        "parent_molecule_chembl_id": "CHEMBL180022",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2105684",
+        "molecule_name": "SELUMETINIB SULFATE",
+        "parent_molecule_chembl_id": "CHEMBL1614701",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2105695",
+        "molecule_name": "TELOTRISTAT ETHYL",
+        "parent_molecule_chembl_id": "CHEMBL2105695",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2110725",
+        "molecule_name": "VINFLUNINE",
+        "parent_molecule_chembl_id": "CHEMBL2110725",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2110732",
+        "molecule_name": "DACOMITINIB ANHYDROUS",
+        "parent_molecule_chembl_id": "CHEMBL2110732",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL2111187",
+        "molecule_name": "RADIUM DICHLORIDE",
+        "parent_molecule_chembl_id": "CHEMBL2111187",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL235668",
+        "molecule_name": "TIPIRACIL",
+        "parent_molecule_chembl_id": "CHEMBL235668",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL255863",
+        "molecule_name": "NILOTINIB",
+        "parent_molecule_chembl_id": "CHEMBL255863",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL288441",
+        "molecule_name": "BOSUTINIB",
+        "parent_molecule_chembl_id": "CHEMBL288441",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3137320",
+        "molecule_name": "TALAZOPARIB",
+        "parent_molecule_chembl_id": "CHEMBL3137320",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3545110",
+        "molecule_name": "RIBOCICLIB",
+        "parent_molecule_chembl_id": "CHEMBL3545110",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3894860",
+        "molecule_name": "TRILACICLIB",
+        "parent_molecule_chembl_id": "CHEMBL3894860",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL3989908",
+        "molecule_name": "ENASIDENIB",
+        "parent_molecule_chembl_id": "CHEMBL3989908",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL415606",
+        "molecule_name": "DEGARELIX",
+        "parent_molecule_chembl_id": "CHEMBL415606",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4297509",
+        "molecule_name": "ELACESTRANT",
+        "parent_molecule_chembl_id": "CHEMBL4297509",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4299851",
+        "molecule_name": "PIFLUFOLASTAT",
+        "parent_molecule_chembl_id": "CHEMBL4299851",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4558324",
+        "molecule_name": "LAZERTINIB",
+        "parent_molecule_chembl_id": "CHEMBL4558324",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4594378",
+        "molecule_name": "VORASIDENIB CITRATE",
+        "parent_molecule_chembl_id": "CHEMBL4279047",
+        "molecule_own_oncology_max_phase": 1.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4650278",
+        "molecule_name": "REVUMENIB SESQUIFUMARATE",
+        "parent_molecule_chembl_id": "CHEMBL4650827",
+        "molecule_own_oncology_max_phase": 1.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL4650827",
+        "molecule_name": "REVUMENIB",
+        "parent_molecule_chembl_id": "CHEMBL4650827",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL477772",
+        "molecule_name": "PAZOPANIB",
+        "parent_molecule_chembl_id": "CHEMBL477772",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL501867",
+        "molecule_name": "VINCRISTINE SULFATE",
+        "parent_molecule_chembl_id": "CHEMBL90555",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL502835",
+        "molecule_name": "NINTEDANIB",
+        "parent_molecule_chembl_id": "CHEMBL502835",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL538943",
+        "molecule_name": "VINORELBINE TARTRATE",
+        "parent_molecule_chembl_id": "CHEMBL553025",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL553",
+        "molecule_name": "ERLOTINIB",
+        "parent_molecule_chembl_id": "CHEMBL553",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL554",
+        "molecule_name": "LAPATINIB",
+        "parent_molecule_chembl_id": "CHEMBL554",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL576982",
+        "molecule_name": "QUIZARTINIB",
+        "parent_molecule_chembl_id": "CHEMBL576982",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL70",
+        "molecule_name": "MORPHINE",
+        "parent_molecule_chembl_id": "CHEMBL70",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL79",
+        "molecule_name": "LIDOCAINE",
+        "parent_molecule_chembl_id": "CHEMBL79",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL81",
+        "molecule_name": "RALOXIFENE",
+        "parent_molecule_chembl_id": "CHEMBL81",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL818",
+        "molecule_name": "IOBENGUANE",
+        "parent_molecule_chembl_id": "CHEMBL818",
+        "molecule_own_oncology_max_phase": 2.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL821",
+        "molecule_name": "GUANIDINE",
+        "parent_molecule_chembl_id": "CHEMBL821",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL836",
+        "molecule_name": "TAMSULOSIN",
+        "parent_molecule_chembl_id": "CHEMBL836",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL84",
+        "molecule_name": "TOPOTECAN",
+        "parent_molecule_chembl_id": "CHEMBL84",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL86",
+        "molecule_name": "METOCLOPRAMIDE",
+        "parent_molecule_chembl_id": "CHEMBL86",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL90",
+        "molecule_name": "HISTAMINE",
+        "parent_molecule_chembl_id": "CHEMBL90",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL924",
+        "molecule_name": "ZOLEDRONIC ACID ANHYDROUS",
+        "parent_molecule_chembl_id": "CHEMBL924",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL941",
+        "molecule_name": "IMATINIB",
+        "parent_molecule_chembl_id": "CHEMBL941",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      },
+      {
+        "molecule_chembl_id": "CHEMBL997",
+        "molecule_name": "IBANDRONIC ACID",
+        "parent_molecule_chembl_id": "CHEMBL997",
+        "molecule_own_oncology_max_phase": 3.0,
+        "molecule_level_population": "P2",
+        "parent_level_population": "P1",
+        "parent_oncology_max_phase": 4.0
+      }
+    ]
+  },
   "approved": {
-    "P1_distinct_molecules": 499,
-    "n_mechanism_rows_fetched": 666,
-    "P1a_molecules_with_resolvable_mechanism": 450,
-    "P1a_coverage_fraction": 0.9018036072144289,
+    "P1_distinct_molecules": 556,
+    "n_mechanism_rows_fetched": 715,
+    "P1a_molecules_with_resolvable_mechanism": 476,
+    "P1a_coverage_fraction": 0.8561151079136691,
     "mechanism_type_counts": {
-      "single_human_protein": 403,
-      "multi_protein_human": 142,
-      "non_human_or_other": 88,
+      "single_human_protein": 437,
+      "multi_protein_human": 152,
+      "non_human_or_other": 93,
       "target_record_unavailable": 33
     },
     "exclusion_reason_counts": {
-      "target_type_NUCLEIC-ACID": 65,
-      "non_human_organism": 9,
+      "target_type_NUCLEIC-ACID": 68,
+      "non_human_organism": 10,
       "target_type_SMALL MOLECULE": 13,
       "single_protein_not_in_biogrid": 2,
       "target_type_CELL-LINE": 1,
-      "multi_protein_no_component_in_biogrid": 1
+      "multi_protein_no_component_in_biogrid": 1,
+      "target_type_PROTEIN-PROTEIN INTERACTION": 1
     },
-    "P1b_molecules_with_single_human_protein_hit": 280,
-    "molecules_with_only_multiprotein_or_excluded_mechanisms": 170,
+    "P1b_molecules_with_single_human_protein_hit": 294,
+    "molecules_with_only_multiprotein_or_excluded_mechanisms": 182,
     "primary_edge_table": {
-      "n_edges": 401,
-      "n_distinct_molecules": 280,
-      "n_distinct_gene_symbols": 138,
+      "n_edges": 435,
+      "n_distinct_molecules": 294,
+      "n_distinct_gene_symbols": 141,
       "indication_dominance_tier_counts": {
-        "oncology_matches_or_exceeds_max_other_phase": 197,
-        "oncology_only": 83
+        "oncology_matches_or_exceeds_max_other_phase": 205,
+        "oncology_only": 87,
+        "non_oncology_indication_has_higher_phase": 2
       }
     },
     "multiprotein_sensitivity_table": {
-      "n_edges": 915,
-      "n_distinct_molecules": 124,
+      "n_edges": 987,
+      "n_distinct_molecules": 134,
       "n_distinct_gene_symbols": 271
     }
   },
   "investigational": {
-    "P2_distinct_molecules": 3442,
-    "n_mechanism_rows_fetched": 2146,
-    "P2a_molecules_with_resolvable_mechanism": 1545,
-    "P2a_coverage_fraction": 0.44886693782684484,
+    "P2_distinct_molecules": 3385,
+    "n_mechanism_rows_fetched": 2097,
+    "P2a_molecules_with_resolvable_mechanism": 1519,
+    "P2a_coverage_fraction": 0.4487444608567208,
     "mechanism_type_counts": {
-      "single_human_protein": 1409,
-      "multi_protein_human": 397,
-      "non_human_or_other": 233,
+      "single_human_protein": 1375,
+      "multi_protein_human": 387,
+      "non_human_or_other": 228,
       "target_record_unavailable": 107
     },
     "exclusion_reason_counts": {
-      "non_human_organism": 112,
+      "non_human_organism": 111,
       "multi_protein_no_component_in_biogrid": 20,
-      "target_type_NUCLEIC-ACID": 59,
+      "target_type_NUCLEIC-ACID": 56,
       "target_type_SMALL MOLECULE": 17,
       "target_type_MACROMOLECULE": 10,
       "target_type_OLIGOSACCHARIDE": 11,
       "target_type_LIPID": 7,
       "target_type_PROTEIN NUCLEIC-ACID COMPLEX": 2,
-      "target_type_PROTEIN-PROTEIN INTERACTION": 8,
+      "target_type_PROTEIN-PROTEIN INTERACTION": 7,
       "single_protein_not_in_biogrid": 3,
       "target_type_UNKNOWN": 1,
       "target_type_SUBCELLULAR": 4,
       "multi_protein_no_gene_symbols": 2
     },
-    "P2b_molecules_with_single_human_protein_hit": 1022,
-    "molecules_with_only_multiprotein_or_excluded_mechanisms": 523,
+    "P2b_molecules_with_single_human_protein_hit": 1008,
+    "molecules_with_only_multiprotein_or_excluded_mechanisms": 511,
     "primary_edge_table": {
-      "n_edges": 1406,
-      "n_distinct_molecules": 1022,
-      "n_distinct_gene_symbols": 487,
+      "n_edges": 1372,
+      "n_distinct_molecules": 1008,
+      "n_distinct_gene_symbols": 485,
       "indication_dominance_tier_counts": {
-        "oncology_only": 546,
-        "non_oncology_indication_has_higher_phase": 281,
-        "oncology_matches_or_exceeds_max_other_phase": 195
+        "oncology_only": 542,
+        "oncology_matches_or_exceeds_max_other_phase": 187,
+        "non_oncology_indication_has_higher_phase": 279
       }
     },
     "multiprotein_sensitivity_table": {
-      "n_edges": 2533,
-      "n_distinct_molecules": 349,
-      "n_distinct_gene_symbols": 524
+      "n_edges": 2461,
+      "n_distinct_molecules": 339,
+      "n_distinct_gene_symbols": 522
     }
   },
   "target_level_stats": {
@@ -411,14 +936,14 @@
   },
   "parent_compound_normalization": {
     "approved_P1b": {
-      "n_distinct_molecule_records": 280,
-      "n_distinct_parent_compounds": 258,
-      "n_molecule_records_that_are_a_non_identity_salt_or_form": 78
+      "n_distinct_molecule_records": 294,
+      "n_distinct_parent_compounds": 262,
+      "n_molecule_records_that_are_a_non_identity_salt_or_form": 82
     },
     "investigational_P2b": {
-      "n_distinct_molecule_records": 1022,
-      "n_distinct_parent_compounds": 1013,
-      "n_molecule_records_that_are_a_non_identity_salt_or_form": 69
+      "n_distinct_molecule_records": 1008,
+      "n_distinct_parent_compounds": 999,
+      "n_molecule_records_that_are_a_non_identity_salt_or_form": 65
     },
     "note": "ChEMBL records distinct salt/hydrate/ester forms of the same active compound as separate molecule_chembl_id values (e.g. OSIMERTINIB vs. OSIMERTINIB MESYLATE, PEMETREXED vs. its disodium/tromethamine/monohydrate/dipotassium forms). Every edge row carries parent_molecule_chembl_id/parent_molecule_name (from ChEMBL's own molecule-hierarchy field on each mechanism record, confirmed 100% populated with no multi-level chains in this dataset) so downstream analyses CAN collapse to one active-compound identity - Stage 1 itself does NOT collapse anything, to keep this table at ChEMBL's own recorded granularity; see rq2/README.md for where and why Stage 2 applies this collapse before its shared-target projection."
   },

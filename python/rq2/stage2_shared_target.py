@@ -309,6 +309,20 @@ def build_variants() -> tuple[
         dominance_by_parent_per_variant[variant_name] = _collapse_dominance_by_parent(rows, dominance_by_mol)
         print(f"  {variant_name}: {n_records_before} molecule records -> {n_parents_after} parent compounds")
 
+    # Integrity assertion (defense in depth on top of Stage 1's own check in
+    # rq2.build_population.main): the approved and investigational PRIMARY
+    # populations must never share a parent compound. This used to fail for
+    # 10 parent compounds before Stage 1's parent-level approval
+    # reclassification fix (see rq2/README.md's "Parent-level approval
+    # reclassification" section) - asserted here too, on Stage 2's own
+    # parent-collapsed node sets, rather than only trusted from Stage 1.
+    approved_parents = {parent_id for parent_id, _ in variants["approved_primary"]}
+    investigational_parents = {parent_id for parent_id, _ in variants["investigational_primary_full"]}
+    overlap = approved_parents & investigational_parents
+    assert not overlap, (
+        f"approved_primary and investigational_primary_full share parent compound(s): {sorted(overlap)}"
+    )
+
     return (
         variants, dominance_by_parent_per_variant, molecule_names, parent_collapse_stats,
         len(excluded_mols), len(excluded_from_p2b),
@@ -343,6 +357,14 @@ def main() -> None:
             "parent_molecule_chembl_id) before projection - e.g. OSIMERTINIB and OSIMERTINIB "
             "MESYLATE, or PEMETREXED and its salt/hydrate forms, become one node. See "
             "rq2/README.md's 'Parent-compound normalization' section."
+        ),
+        "approved_investigational_primary_mutual_exclusivity_note": (
+            "approved_primary and investigational_primary_full are asserted (in build_variants, "
+            "which raises if this ever fails) to share zero parent compounds - see "
+            "rq2/build_population.py's parent-level approval reclassification "
+            "(rq2/README.md's 'Parent-level approval reclassification' section), which fixed 10 "
+            "parent compounds that used to violate this before P1/P2 was classified at the "
+            "parent-compound level."
         ),
         "variants": {},
     }

@@ -7,8 +7,6 @@ CHEMBL1170047,,,target_record_unavailable
 CHEMBL1130,CHEMBL2311221,,target_type_NUCLEIC-ACID
 CHEMBL1130,CHEMBL2311222,,target_type_NUCLEIC-ACID
 CHEMBL1200380,CHEMBL1872,,non_human_organism
-CHEMBL1200410,CHEMBL2311221,,target_type_NUCLEIC-ACID
-CHEMBL1200475,CHEMBL2311221,,target_type_NUCLEIC-ACID
 CHEMBL1200391,,,target_record_unavailable
 CHEMBL1200358,CHEMBL2366039,,target_type_SMALL MOLECULE
 CHEMBL1200660,,,target_record_unavailable
@@ -25,7 +23,6 @@ CHEMBL1200881,CHEMBL2363135,,non_human_organism
 CHEMBL1201073,CHEMBL2364029,,non_human_organism
 CHEMBL1200869,CHEMBL2364041,,non_human_organism
 CHEMBL1200711,,,target_record_unavailable
-CHEMBL1201093,CHEMBL2311221,,target_type_NUCLEIC-ACID
 CHEMBL1201301,,,target_record_unavailable
 CHEMBL1200731,,,target_record_unavailable
 CHEMBL1200823,,,target_record_unavailable
@@ -89,7 +86,6 @@ CHEMBL1690,CHEMBL613897,,non_human_organism
 CHEMBL1735,CHEMBL243,,non_human_organism
 CHEMBL1741,CHEMBL2363135,,non_human_organism
 CHEMBL1697733,,,target_record_unavailable
-CHEMBL1738,CHEMBL2363058,,non_human_organism
 CHEMBL1735,CHEMBL243,,non_human_organism
 CHEMBL1743009,CHEMBL3580503,,non_human_organism
 CHEMBL1742989,CHEMBL3833422,,target_type_LIPID
@@ -282,7 +278,6 @@ CHEMBL4594383,,,target_record_unavailable
 CHEMBL4594345,,,target_record_unavailable
 CHEMBL4594562,CHEMBL4627244,,target_type_NUCLEIC-ACID
 CHEMBL460026,,,target_record_unavailable
-CHEMBL4650278,CHEMBL2093861,,target_type_PROTEIN-PROTEIN INTERACTION
 CHEMBL4650376,,,target_record_unavailable
 CHEMBL4650424,CHEMBL4662943,,non_human_organism
 CHEMBL4650429,CHEMBL4662936,,non_human_organism

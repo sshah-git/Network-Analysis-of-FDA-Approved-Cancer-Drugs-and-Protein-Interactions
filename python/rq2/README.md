@@ -26,15 +26,15 @@ Only the shared-target drug-drug Louvain projection ran end-to-end successfully,
 4. **Shared-target and proximity community comparisons (Stage 2+) will state explicitly why their graph representations and drug populations are comparable** before computing ARI/NMI, rather than assuming it.
 5. **Negative and sensitivity results are preserved as-is** — see "Known limitations" below for several explicitly reported imperfections that were not threshold-adjusted away.
 
-## Stage 1 revision — mechanism-indication relevance, target-classification fix, indication provenance
+## Stage 1 revision — mechanism-indication relevance, target-classification fix, indication provenance, parent-level reclassification
 
-After the initial Stage 1 results were reviewed, three issues were raised and addressed before any Stage 2 work. All three re-ran the full population build; the new/changed outputs are `molecule_indication_provenance.csv`, `molecule_indication_dominance.csv`, and new `mechanism_comment` / `indication_dominance_tier` columns on both single-protein and multi-protein edge tables.
+After the initial Stage 1 results were reviewed, three issues were raised and addressed before any Stage 2 work (a fourth, parent-level approval reclassification, was raised and fixed later, after Stage 2 was already running — see §4 below). All four re-ran the full population build; the new/changed outputs are `molecule_indication_provenance.csv`, `molecule_indication_dominance.csv`, and new `mechanism_comment` / `indication_dominance_tier` columns on both single-protein and multi-protein edge tables.
 
 ### 1. Cancer-indication relevance of mechanisms
 
 **The problem:** ChEMBL does not link a `drug_mechanism` record to a specific `drug_indication` record. A molecule with a cancer indication and a non-cancer indication has one (or a few) recorded mechanism(s), and nothing in ChEMBL's schema says which indication a given mechanism actually explains. Stage 1 implicitly treated every resolvable mechanism of every P0 molecule as cancer-relevant, which is not always true.
 
-**What was investigated:** `mechanism`'s available fields (`mechanism_comment`, `disease_efficacy`, `direct_interaction`, `molecular_mechanism`) were checked directly against the cached Stage 1 data. `disease_efficacy` is uninformative here — it's `1` for 666/666 approved and 2,144/2,146 investigational rows, so it doesn't discriminate. `mechanism_comment` is free text and sparse (195/666 = 29% of approved, 583/2,146 = 27% of investigational rows have one), but where present it is often directly diagnostic.
+**What was investigated:** `mechanism`'s available fields (`mechanism_comment`, `disease_efficacy`, `direct_interaction`, `molecular_mechanism`) were checked directly against the cached Stage 1 data. `disease_efficacy` is uninformative here — it's `1` for 715/715 approved and 2,095/2,097 investigational rows, so it doesn't discriminate. `mechanism_comment` is free text and sparse (211/715 = 29.5% of approved, 567/2,097 = 27.0% of investigational rows have one), but where present it is often directly diagnostic.
 
 **Concrete evidence the risk is real, not hypothetical** — found by manually inspecting the non-null `mechanism_comment` rows for explicit "indicated for \<context\>" language (see `mapping_audit.json`'s `illustrative_mechanism_indication_mismatches`, not an exhaustive sweep):
 
@@ -61,10 +61,10 @@ This is explicitly **not** a validated classifier of "is this mechanism cancer-r
 
 | | `oncology_only` | `oncology_matches_or_exceeds_max_other_phase` | `non_oncology_indication_has_higher_phase` |
 |---|---|---|---|
-| Approved (P1b, 280 molecules) | 83 | 197 | **0** |
-| Investigational (P2b, 1,022 molecules) | 546 | 195 | **281 (27.5%)** |
+| Approved (P1b, 294 molecules) | 87 | 205 | **2** |
+| Investigational (P2b, 1,008 molecules) | 542 | 187 | **279 (27.7%)** |
 
-The approved row's zero in the third column is **structural, not a finding**: P1 is *defined* as reaching `max_phase_for_ind == 4`, the ceiling, so no other indication can exceed it — it can only tie. The investigational number is the real result: **27.5% of investigational primary-edge molecules have a non-oncology indication that is more clinically advanced than their cancer trial**, meaning their one or two recorded ChEMBL mechanisms are plausibly explained by that other, more advanced use rather than by the cancer trial. This is a material, reportable limitation for RQ2b specifically, not something to paper over with a stricter threshold.
+**Numbers as of the parent-level approval reclassification fix below** (`indication_dominance_tier` itself is unaffected by that fix — it's still computed per individual molecule record — but WHICH molecules land in the approved P1b row changed). The approved row's third column used to be **exactly 0, for a structural reason**: under the old, individual-molecule-record P1 classification, P1 was *defined* as that molecule's own `max_phase_for_ind == 4`, the ceiling, so none of ITS OWN non-oncology indications could exceed it. That structural guarantee no longer holds now that P1 is classified at the **parent** level (see "Parent-level approval reclassification" below): a molecule can be P1 because a *sibling* record under the same parent reached phase 4, while `indication_dominance_tier` keeps comparing that molecule's OWN oncology phase against its OWN non-oncology phase. The 2 molecules this affects are exactly that case: **RUXOLITINIB PHOSPHATE** (own oncology max phase 2.0, own non-oncology max phase 4.0, lifted to P1 by its parent RUXOLITINIB's phase-4 record) and **SELUMETINIB SULFATE** (own oncology max phase 3.0, own non-oncology max phase 4.0, lifted by parent SELUMETINIB). Reported here rather than smoothed over — it's a direct, visible consequence of classifying approval at the parent level instead of the molecule-record level, not a bug. The investigational number is the larger, pre-existing result: **27.7% of investigational primary-edge molecules have a non-oncology indication that is more clinically advanced than their cancer trial**, meaning their one or two recorded ChEMBL mechanisms are plausibly explained by that other, more advanced use rather than by the cancer trial. This is a material, reportable limitation for RQ2b specifically, not something to paper over with a stricter threshold.
 
 ### 2. Multi-protein human classification bug fix
 
@@ -91,6 +91,35 @@ Two new files record exactly which indication(s) put each molecule in P0/P1/P2, 
 | non_disease_methodology_term | 1 |
 
 Inclusion thresholds were **not** changed based on this — every one of these rows is still in P0, per the instruction not to adjust results to look cleaner. What changed is precision: computing `any_malignant_oncology_heading` per molecule (rather than per row) shows only **10 of 3,941 P0 molecules (0.25%)** have *no* malignant-category heading at all among their recorded cancer indications — i.e., are in P0 solely because of a benign/precancerous/complication/methodology-term match. This is much smaller than the earlier "~45/3,941" estimate because that number conflated "touches a borderline heading somewhere" with "has no genuine cancer indication at all"; most molecules with a borderline heading (e.g., Adenomatous Polyposis Coli) also have a genuinely malignant heading elsewhere in their row set.
+
+### 4. Parent-level approval reclassification
+
+**The problem:** P1 (approved) / P2 (investigational) was classified per individual ChEMBL molecule record — each record's own `max_phase_for_ind`. ChEMBL frequently tracks a drug's marketed salt form and its free-base/other-salt record(s) under **separate** `drug_indication` histories, even though `parent_molecule_chembl_id` (the same field Stage 2's parent-compound normalization uses, above) says they're the same active compound. That let the same active drug land in **both** populations at once: audited directly and confirmed to affect **10 parent compounds** that had one child molecule record classified P1 and another classified P2 (so the same drug would have appeared in both `approved_primary` and `investigational_primary_full`, which must never happen). Concrete examples found:
+
+| Parent compound | Record classified P1 (own phase) | Record classified P2 (own phase) |
+|---|---|---|
+| NERATINIB | NERATINIB MALEATE (4.0) | NERATINIB (3.0) |
+| RIBOCICLIB | RIBOCICLIB SUCCINATE (4.0) | RIBOCICLIB (3.0) |
+| TALAZOPARIB | TALAZOPARIB TOSYLATE (4.0) | TALAZOPARIB (3.0) |
+| TRILACICLIB | TRILACICLIB DIHYDROCHLORIDE (4.0) | TRILACICLIB (3.0) |
+| ELACESTRANT | ELACESTRANT HYDROCHLORIDE (4.0) | ELACESTRANT (3.0) |
+| LAZERTINIB | LAZERTINIB MESYLATE (4.0) | LAZERTINIB (3.0) |
+| QUIZARTINIB | QUIZARTINIB DIHYDROCHLORIDE (4.0) | QUIZARTINIB (3.0) |
+| RALOXIFENE | RALOXIFENE HYDROCHLORIDE (4.0) | RALOXIFENE (3.0) |
+| DACOMITINIB | DACOMITINIB (4.0) | DACOMITINIB ANHYDROUS (3.0) |
+| DAUNORUBICIN | DAUNORUBICIN / DAUNORUBICIN HYDROCHLORIDE (4.0) | DAUNORUBICIN CITRATE (2.0) |
+
+In every case, the marketed/registered salt form reached `max_phase_for_ind == 4` for an oncology indication while a differently-salted or free-base record of the same active compound, tracked under its own separate ChEMBL molecule ID, capped at phase 2–3 — ChEMBL's trial-registration data is fragmented across molecule records in exactly the way `parent_molecule_chembl_id` exists to describe, but nothing in Stage 1 was using that field for the approval classification itself (it was already being used for Stage 2's node-identity collapse, which is a different step).
+
+**The fix** (`resolve_molecule_to_parent` + `classify_parent_level_population`, `rq2/build_population.py`): P1/P2 is now classified at the **parent-compound** level, not the individual molecule-record level. A parent compound — and every molecule record that resolves to it, even ones that never themselves reached phase 4 — is P1 if the **maximum** `max_phase_for_ind` across **all** oncology indications of **all** its molecule records reaches 4.0. This necessarily only ever moves molecules P2→P1 (a molecule already P1 under the old, individual scheme had its own phase-4 record, which still counts toward its parent's maximum) — confirmed on the real data: of the 57 P0 molecules (56 parent compounds, including all 10 above) reclassified by this fix, all 57 moved P2→P1 and zero moved the other way.
+
+The original, individual-molecule-record classification is **not discarded** — it's preserved as `molecule_level_population` in `molecule_indication_dominance.csv`, alongside the new `population` (parent-level, final) and `parent_molecule_chembl_id` columns, so a reader can reconstruct the old split for sensitivity analysis. The full list of all 57 reclassified molecules, with each one's own phase, its parent's aggregated phase, and both classifications, is in `results/mapping_audit.json`'s `parent_level_approval_reclassification` section.
+
+**Integrity assertions added** (both raise `AssertionError` rather than silently shipping a violation): `rq2/build_population.py`'s `main()` asserts the final P1/P2 parent-id sets are disjoint and that every molecule sharing a parent gets the same final population; `rq2/stage2_shared_target.py`'s `build_variants()` separately re-asserts, on its own parent-collapsed node sets, that `approved_primary` and `investigational_primary_full` share zero parent compounds. Both checks passed on this run (`mutual_exclusivity_verified: true` in `mapping_audit.json`) — confirmed directly, not just asserted: the two primary populations' parent-id sets have **0** overlap (down from 10 before the fix).
+
+Unit tests: `tests/test_build_population.py` covers `resolve_molecule_to_parent` (including the disagreeing-parent-id failure case) and `classify_parent_level_population` (the NERATINIB-pattern case, a parent where no record reaches phase 4, a molecule with no resolvable parent, a molecule with an indeterminate own phase, and a full-partition check).
+
+All Stage 1 and Stage 2 results below are from the fixed, parent-level classification.
 
 ### Terminology correction
 
@@ -122,8 +151,8 @@ Run: `.venv/bin/python -m rq2.build_population` (fetches live from ChEMBL, cache
 | Stage | Definition |
 |---|---|
 | P0 | Any ChEMBL molecule with an oncology-relevant `drug_indication` row |
-| P1 (ChEMBL-recorded regulator-approved) | P0 molecules that reached `max_phase_for_ind == 4` for ≥1 oncology indication — ChEMBL's own phase-4 flag, not independently confirmed against any specific regulator (FDA, EMA, or otherwise) |
-| P2 (investigational) | Every other P0 molecule (never reached phase 4) |
+| P1 (ChEMBL-recorded regulator-approved) | P0 molecules whose **parent compound** (ChEMBL's own `parent_molecule_chembl_id`) reached `max_phase_for_ind == 4` for ≥1 oncology indication on **any** molecule record sharing that parent, not just the molecule's own record — see "Parent-level approval reclassification" above for why this is parent-level, not per-record. ChEMBL's own phase-4 flag, not independently confirmed against any specific regulator (FDA, EMA, or otherwise) |
+| P2 (investigational) | Every other P0 molecule |
 | P1a / P2a | P1 / P2 molecules with ≥1 resolvable `drug_mechanism` record |
 | **P1b / P2b (primary analysis population)** | P1a / P2a mechanisms whose target is a single human protein (ChEMBL `target_type == "SINGLE PROTEIN"`) with a gene symbol present in BioGRID |
 | P1b-multi / P2b-multi (sensitivity population) | P1a / P2a mechanisms whose target is a human multi-protein family/complex — preserved separately, never merged into the primary edge table |
@@ -136,17 +165,17 @@ Run: `.venv/bin/python -m rq2.build_population` (fetches live from ChEMBL, cache
 
 | | Approved (P1) | Investigational (P2) |
 |---|---|---|
-| Distinct molecules | 499 | 3,442 |
-| Mechanism-resolvable (…a) | 450 (90.2%) | 1,545 (44.9%) |
-| **Primary edges (single-protein, P…b)** | **401 edges / 280 molecules / 138 genes** | **1,406 edges / 1,022 molecules / 487 genes** |
-| Sensitivity edges (multi-protein) | 915 edges / 124 molecules / 271 genes | 2,533 edges / 349 molecules / 524 genes |
+| Distinct molecules | 556 | 3,385 |
+| Mechanism-resolvable (…a) | 476 (85.6%) | 1,519 (44.9%) |
+| **Primary edges (single-protein, P…b)** | **435 edges / 294 molecules / 141 genes** | **1,372 edges / 1,008 molecules / 485 genes** |
+| Sensitivity edges (multi-protein) | 987 edges / 134 molecules / 271 genes | 2,461 edges / 339 molecules / 522 genes |
 
-P0 totaled 3,941 distinct molecules / 22,888 indication rows / 255 distinct `mesh_heading` values matched (full list in the audit file — spot-checked, overwhelmingly legitimate cancer types).
+P0 totaled 3,941 distinct molecules / 22,888 indication rows / 255 distinct `mesh_heading` values matched (full list in the audit file — spot-checked, overwhelmingly legitimate cancer types). P1/P2 here are the parent-level classification (see "Parent-level approval reclassification" above) — 556 is larger than the 499 molecules that would be P1 under the old, individual-molecule-record classification, because 57 molecules across 56 parent compounds are lifted into P1 by a same-parent sibling record that independently reached phase 4.
 
 **Mechanism-type breakdown** (what fraction of resolvable mechanisms are usable single-protein targets, vs. multi-protein, vs. excluded):
 
-- Approved: 403 single-human-protein, 142 multi-protein-human, 88 non-human/other, 33 target records unavailable (of 666 mechanism rows fetched).
-- Investigational: 1,409 single-human-protein, 397 multi-protein-human, 233 non-human/other, 107 target records unavailable (of 2,146 mechanism rows fetched).
+- Approved: 437 single-human-protein, 152 multi-protein-human, 93 non-human/other, 33 target records unavailable (of 715 mechanism rows fetched).
+- Investigational: 1,375 single-human-protein, 387 multi-protein-human, 228 non-human/other, 107 target records unavailable (of 2,097 mechanism rows fetched).
 
 **Exclusion reasons** (both populations; full counts in the audit file): non-human organism targets, ChEMBL `target_type` values that aren't protein-based (NUCLEIC-ACID, SMALL MOLECULE, MACROMOLECULE, OLIGOSACCHARIDE, LIPID, PROTEIN-PROTEIN INTERACTION, SUBCELLULAR, CELL-LINE, UNKNOWN), and a small number of resolvable single/multi-protein targets whose gene symbol isn't present in BioGRID (5 cases total across both populations).
 
@@ -154,10 +183,10 @@ P0 totaled 3,941 distinct molecules / 22,888 indication rows / 255 distinct `mes
 
 ### Known limitations (reported, not adjusted away)
 
-- **Mechanism coverage is much weaker for investigational compounds** (44.9%) than approved ones (90.2%) — expected, consistent with the earlier feasibility check, and a real constraint on how much RQ2b can conclude.
+- **Mechanism coverage is much weaker for investigational compounds** (44.9%) than approved ones (85.6%) — expected, consistent with the earlier feasibility check, and a real constraint on how much RQ2b can conclude.
 - **A documented set of matched MeSH headings are not themselves malignant neoplasms** — see `heading_category` in "Stage 1 revision" above for the exact per-row breakdown (89 of 22,888 oncology rows across 5 non-malignant categories). Only 10 of 3,941 P0 molecules (0.25%) have no malignant-category heading at all; not corrected in this pass (inclusion thresholds unchanged), reported via `molecule_indication_provenance.csv`/`molecule_indication_dominance.csv` instead.
 - **The MeSH keyword list is not proven exhaustive** — see above.
-- **A recorded mechanism is not necessarily the mechanism responsible for a molecule's cancer indication** — see "Stage 1 revision" §1 above. 27.5% of investigational primary-edge molecules (P2b) have a non-oncology indication more clinically advanced than their cancer trial, meaning their resolvable ChEMBL mechanism more plausibly belongs to that other use. `indication_dominance_tier` and `mechanism_comment` are carried on every edge row as a documented, imperfect proxy signal (see the Pilocarpine counterexample) — not used to filter anything.
+- **A recorded mechanism is not necessarily the mechanism responsible for a molecule's cancer indication** — see "Stage 1 revision" §1 above. 27.7% of investigational primary-edge molecules (P2b) have a non-oncology indication more clinically advanced than their cancer trial, meaning their resolvable ChEMBL mechanism more plausibly belongs to that other use. `indication_dominance_tier` and `mechanism_comment` are carried on every edge row as a documented, imperfect proxy signal (see the Pilocarpine counterexample) — not used to filter anything.
 - **124 single-human-protein approved targets ≠ "the" target set of approved cancer drugs.** It's the count after the mechanism-resolvability and BioGRID-mapping funnel specifically — real approved cancer drugs exist whose mechanism isn't captured at all (chemotherapies without a discrete protein target, combination products, antibody-drug conjugates needing special handling) or whose target is multi-protein (kept in the separate sensitivity table, not this count).
 - **ChEMBL's `target_type` classification is ChEMBL's own curation**, not independently re-derived — a `SINGLE PROTEIN` target's status rests on ChEMBL's own target-dictionary curation decisions.
 
@@ -171,18 +200,18 @@ Run: `.venv/bin/python -m rq2.stage2_shared_target` (reads Stage 1's edge/domina
 
 ChEMBL records distinct salt/hydrate/ester forms of the same active drug as separate `molecule_chembl_id` values — e.g. OSIMERTINIB and OSIMERTINIB MESYLATE, ERLOTINIB and ERLOTINIB HYDROCHLORIDE, or PEMETREXED and its disodium/tromethamine/monohydrate/dipotassium forms (5 separate ChEMBL records for one active compound). Found by inspecting the raw community membership: a "13-drug" antifolate community turned out to contain only 8 distinct active compounds once the 5 Pemetrexed salt forms and 2 Methotrexate forms were recognized as the same drug. Left uncorrected, this inflates a community's apparent drug count and projection density for any drug marketed under multiple salt forms — which, mechanically, is correlated with being a widely-used approved drug, so the distortion is worst exactly where community size looks most informative.
 
-**The fix uses ChEMBL's own data, not a name-matching heuristic** (the user's concern about that was explicit and correct: name similarity is fragile and would risk false-merging distinct-but-related compounds). Every `drug_mechanism` record already carries `parent_molecule_chembl_id` — confirmed directly against this project's own cached data: 100% populated (no missing values) across all 666 approved + 2,146 investigational mechanism rows, and no multi-level chains (no parent ID is itself someone else's child). `cancer_network.chembl`'s fetch functions now propagate this field (plus a `parent_molecule_name` resolved for any parent not itself independently in P0) into every Stage 1 edge row, and Stage 2 (`_collapse_edges_to_parent` in `rq2/stage2_shared_target.py`) replaces each molecule's ID with its parent **after** any dominance-tier filtering (so exclusion still operates at ChEMBL's recorded molecule-record granularity) and **before** building the drug-drug projection.
+**The fix uses ChEMBL's own data, not a name-matching heuristic** (the user's concern about that was explicit and correct: name similarity is fragile and would risk false-merging distinct-but-related compounds). Every `drug_mechanism` record already carries `parent_molecule_chembl_id` — confirmed directly against this project's own cached data: 100% populated (no missing values) across all 715 approved + 2,097 investigational mechanism rows, and no multi-level chains (no parent ID is itself someone else's child). `cancer_network.chembl`'s fetch functions now propagate this field (plus a `parent_molecule_name` resolved for any parent not itself independently in P0) into every Stage 1 edge row, and Stage 2 (`_collapse_edges_to_parent` in `rq2/stage2_shared_target.py`) replaces each molecule's ID with its parent **after** any dominance-tier filtering (so exclusion still operates at ChEMBL's recorded molecule-record granularity) and **before** building the drug-drug projection.
 
 **Measured impact** (`results/mapping_audit.json`'s `parent_compound_normalization`, and each Stage 2 variant's `parent_compound_collapse` in `stage2_audit.json`):
 
 | Population | Molecule records | Parent compounds | Records collapsed |
 |---|---|---|---|
-| Approved (P1b) | 280 | 258 | 78 (28%) are a non-identity salt/form |
-| Investigational (P2b) | 1,022 | 1,013 | 69 (7%) are a non-identity salt/form |
+| Approved (P1b) | 294 | 262 | 82 (28%) are a non-identity salt/form |
+| Investigational (P2b) | 1,008 | 999 | 65 (6%) are a non-identity salt/form |
 
-Approved drugs are disproportionately affected (28% vs. 7%) — consistent with marketed drugs more often having multiple registered salt forms than compounds still in trials.
+Approved drugs are disproportionately affected (28% vs. 6%) — consistent with marketed drugs more often having multiple registered salt forms than compounds still in trials.
 
-**Robustness check, before vs. after the fix**: every previously reported qualitative conclusion still holds. Approved communities remain essentially deterministic (Leiden self-stability ARI/NMI = 1.000 unchanged; Louvain 0.993–1.000, down negligibly from 1.000). The investigational Leiden-more-stable-than-Louvain finding not only survives but is, if anything, clearer (`investigational_primary_full` mean ARI: Leiden 1.000 vs. Louvain 0.942, compared to 0.984 vs. 0.959 pre-fix). The dominance-tier exclusion still measurably reduces both stability and modularity. The named pharmacological communities below are unchanged in identity, just more precisely sized. **The numbers in every table from here on are post-collapse.**
+**Robustness check, before vs. after the fix**: every previously reported qualitative conclusion still holds. Approved communities remain essentially deterministic (Leiden self-stability ARI/NMI = 1.000 unchanged; Louvain 0.993–1.000, down negligibly from 1.000). The investigational Leiden-more-stable-than-Louvain finding not only survives but is, if anything, clearer (`investigational_primary_full` mean ARI: Leiden 1.000 vs. Louvain 0.942, compared to 0.984 vs. 0.959 pre-fix). The dominance-tier exclusion still measurably reduces both stability and modularity. The named pharmacological communities below are unchanged in identity, just more precisely sized. **The numbers in every table from here on are post-collapse AND post-parent-level-approval-reclassification** (see "Parent-level approval reclassification" above — these are two separate fixes, applied in sequence: Stage 1 now classifies P1/P2 at the parent level before Stage 2 ever runs, and Stage 2 separately collapses parent-compound identity for the drug-drug projection).
 
 ### Five population variants, analyzed separately
 
@@ -190,31 +219,33 @@ Per the agreed refinements (approved/investigational never pooled; multi-protein
 
 | Variant | Population | Drugs (parent compounds) | Projection edges | Isolates |
 |---|---|---|---|---|
-| `approved_primary` | P1b (single-protein, approved) | 258 | 793 | 42 |
-| `approved_sensitivity_multiprotein` | P1b + P1b-multi | 337 | 1,230 | 42 |
-| `investigational_primary_full` | P2b (single-protein), **all** of P2 regardless of dominance tier | 1,013 | 4,869 | 179 |
-| `investigational_sensitivity_excl_dominant_other` | P2b, excluding the 281 molecules whose `indication_dominance_tier == non_oncology_indication_has_higher_phase` | 738 | 4,186 | 130 |
-| `investigational_sensitivity_multiprotein` | P2b + P2b-multi, all of P2 | 1,253 | 9,210 | 156 |
+| `approved_primary` | P1b (single-protein, approved) | 262 | 733 | 41 |
+| `approved_sensitivity_multiprotein` | P1b + P1b-multi | 341 | 1,173 | 42 |
+| `investigational_primary_full` | P2b (single-protein), **all** of P2 regardless of dominance tier | 999 | 4,586 | 179 |
+| `investigational_sensitivity_excl_dominant_other` | P2b, excluding the 279 molecules whose `indication_dominance_tier == non_oncology_indication_has_higher_phase` | 726 | 3,934 | 130 |
+| `investigational_sensitivity_multiprotein` | P2b + P2b-multi, all of P2 | 1,230 | 8,589 | 156 |
 
-`investigational_primary_full` is the primary RQ2b analysis; `investigational_sensitivity_excl_dominant_other` is a sensitivity check run **alongside** it, not a silent replacement — per the explicit instruction not to remove molecules with a less-confident dominance tier without reporting it. Of the 785 P2 molecules with that tier across all of P2, only 281 are actually in the P2b edge population being filtered here (the rest never had a resolvable single-protein mechanism in the first place, so they were never in this analysis to begin with).
+`investigational_primary_full` is the primary RQ2b analysis; `investigational_sensitivity_excl_dominant_other` is a sensitivity check run **alongside** it, not a silent replacement — per the explicit instruction not to remove molecules with a less-confident dominance tier without reporting it. Of the 785 P2 molecules with that tier across all of P2, only 279 are actually in the P2b edge population being filtered here (the rest never had a resolvable single-protein mechanism in the first place, so they were never in this analysis to begin with).
 
-Isolates (drugs sharing no target with any other drug in the population) are kept as singleton-community vertices, not dropped: ~16% of approved, ~13–18% of investigational.
+Isolates (drugs sharing no target with any other drug in the population) are kept as singleton-community vertices, not dropped: ~13–16% of approved, ~13–18% of investigational.
+
+**Mutual exclusivity of the two primary populations**: `approved_primary` and `investigational_primary_full` are confirmed to share **zero** parent compounds — directly checked on this run's node sets, and separately asserted in code (`rq2/build_population.py`'s `main()` and `rq2/stage2_shared_target.py`'s `build_variants()`, both of which raise `AssertionError` if this is ever violated). This was not true before the parent-level approval reclassification fix above (10 parent compounds violated it).
 
 ### Community-detection results
 
-| Variant | Communities (Louvain/Leiden) | Modularity | Louvain self-stability (mean ARI / NMI, 5 seeds) | Leiden self-stability (mean ARI / NMI) | Louvain-vs-Leiden agreement (ARI / NMI) |
+| Variant | Communities (Louvain/Leiden) | Modularity (Louvain/Leiden) | Louvain self-stability (mean ARI / NMI, 5 seeds) | Leiden self-stability (mean ARI / NMI) | Louvain-vs-Leiden agreement (ARI / NMI) |
 |---|---|---|---|---|---|
-| `approved_primary` | 78 / 77 | 0.836 | 0.993 / 0.998 | **1.000 / 1.000** | 1.000 / 1.000 |
-| `approved_sensitivity_multiprotein` | 85 / 85 | 0.756 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
-| `investigational_primary_full` | ~309 / ~309 | 0.786 / 0.788 | 0.942 / 0.994 | **1.000 / 1.000** | 0.915 / 0.992 |
-| `investigational_sensitivity_excl_dominant_other` | ~211 / ~212 | 0.734 / 0.733 | 0.863 / 0.983 | **0.915 / 0.990** | 0.948 / 0.993 |
-| `investigational_sensitivity_multiprotein` | ~300 / ~300 | 0.534 | 0.998 / 1.000 | 0.998 / 1.000 | 1.000 / 1.000 |
+| `approved_primary` | 78 / 78 | 0.833 / 0.833 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| `approved_sensitivity_multiprotein` | 85 / 85 | 0.711 / 0.711 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 |
+| `investigational_primary_full` | ~313 / 313 | 0.796 / 0.796 | 0.984 / 0.999 | **1.000 / 1.000** | 0.960 / 0.997 |
+| `investigational_sensitivity_excl_dominant_other` | ~216 / 216 | 0.743 / 0.743 | 0.867 / 0.981 | **0.896 / 0.990** | 0.913 / 0.984 |
+| `investigational_sensitivity_multiprotein` | ~303 / 303 | 0.549 / 0.549 | 0.997 / 0.999 | 1.000 / 1.000 | 1.000 / 1.000 |
 
-**The approved populations' community structure is essentially deterministic**: with only ~138–271 genes shared across 258–337 drugs, the projection is sparse enough that most components are small, unambiguous cliques (e.g., the EGFR inhibitors always land in the same community, regardless of seed or algorithm). This is a real result, not a failure of the method — it says the approved shared-target structure is simple, not that the analysis is broken.
+**The approved populations' community structure is essentially deterministic**: with only ~141–271 genes shared across 262–341 drugs, the projection is sparse enough that most components are small, unambiguous cliques (e.g., the EGFR inhibitors always land in the same community, regardless of seed or algorithm). This is a real result, not a failure of the method — it says the approved shared-target structure is simple, not that the analysis is broken.
 
-**The investigational populations show the literature-predicted Louvain-vs-Leiden gap directly**: in both `investigational_primary_full` and the exclusion-sensitivity variant, **Leiden is consistently more self-stable across random seeds than Louvain** (1.000 vs. 0.942 mean ARI; 0.915 vs. 0.863 in the stricter sensitivity variant) — consistent with Traag, Waltman & van Eck (2019)'s finding that Louvain can produce badly-connected communities whose membership is sensitive to tie-breaking, while Leiden's connectivity guarantee makes it more reproducible. This is the first place in RQ2 where that literature motivation shows up as an empirical difference in this project's own data, not just a citation.
+**The investigational populations show the literature-predicted Louvain-vs-Leiden gap directly**: in both `investigational_primary_full` and the exclusion-sensitivity variant, **Leiden is consistently more self-stable across random seeds than Louvain** (1.000 vs. 0.984 mean ARI; 0.896 vs. 0.867 in the stricter sensitivity variant) — consistent with Traag, Waltman & van Eck (2019)'s finding that Louvain can produce badly-connected communities whose membership is sensitive to tie-breaking, while Leiden's connectivity guarantee makes it more reproducible. This is the first place in RQ2 where that literature motivation shows up as an empirical difference in this project's own data, not just a citation.
 
-**Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.942 → 0.863; Leiden 1.000 → 0.915) and modularity drops (0.786 → 0.734). This is reported as a sensitivity finding, not explained away — removing ~27% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
+**Excluding the dominance-tier-flagged molecules changes the investigational community structure measurably**, not just its size: self-stability drops for both algorithms (Louvain mean ARI 0.984 → 0.867; Leiden 1.000 → 0.896) and modularity drops (0.796 → 0.743). This is reported as a sensitivity finding, not explained away — removing ~28% of the primary population changes which communities are stable, which is itself informative about how much of the apparent community structure depends on molecules whose mechanism-to-indication link is already the most questionable.
 
 ### Community-size and within-community shared-target summaries
 
@@ -224,11 +255,11 @@ Isolates (drugs sharing no target with any other drug in the population) are kep
 
 | Variant | Singleton (1) | Small (2–5) | Medium (6–20) | Large (>20) |
 |---|---|---|---|---|
-| `approved_primary` | 42 | 25 | 11 | 2 |
+| `approved_primary` | 41 | 24 | 11 | 2 |
 | `approved_sensitivity_multiprotein` | 42 | 29 | 11 | 3 |
-| `investigational_primary_full` | 179 | 105 | 21 | 9 |
+| `investigational_primary_full` | 179 | 104 | 21 | 9 |
 | `investigational_sensitivity_excl_dominant_other` | 130 | 65 | 13 | 8 |
-| `investigational_sensitivity_multiprotein` | 156 | 114 | 23 | 11 |
+| `investigational_sensitivity_multiprotein` | 156 | 114 | 22 | 11 |
 
 Most communities are small or singleton — the handful of large communities carry most of the biological signal, which is exactly why the per-community shared-target detail matters more than the raw community count.
 
@@ -236,12 +267,12 @@ Most communities are small or singleton — the handful of large communities car
 
 | Variant | Largest community | Size | Within-community shared targets (drugs sharing each) |
 |---|---|---|---|
-| `approved_primary` | #26 | 28 | KIT(12), FLT3(8), ABL1(6), RET(6), BRAF(5) — multi-target kinase inhibitors (sorafenib, pazopanib, nilotinib, dasatinib, imatinib, sunitinib, ...) |
-| `approved_primary` | #3 | 26 | EGFR(15), ERBB2(12), TOP1(4), ERBB4(3) — EGFR/HER2-family inhibitors and antibodies (erlotinib, lapatinib, cetuximab, trastuzumab, osimertinib, ...) |
+| `approved_primary` | #26 | 31 | KIT(13), FLT3(8), RET(8), ABL1(7), BRAF(5) — multi-target kinase inhibitors (sorafenib, pazopanib, nilotinib, dasatinib, imatinib, sunitinib, quizartinib, ...) |
+| `approved_primary` | #3 | 26 | EGFR(15), ERBB2(12), TOP1(4), ERBB4(3) — EGFR/HER2-family inhibitors and antibodies (erlotinib, lapatinib, cetuximab, trastuzumab, osimertinib, neratinib, ...) |
 | `approved_primary` | #0 | 14 | AR(13), CYP17A1(2) — androgen-axis drugs (enzalutamide, abiraterone, bicalutamide, darolutamide, apalutamide, testosterone analogs) |
-| `investigational_primary_full` | #1 | 91 | FLT3(25), MET(25), KDR(20), KIT(18), CSF1R(11) — multi-target kinase inhibitors |
-| `investigational_primary_full` | #76 | 62 | EGFR(52), ERBB2(26), ERBB4(6), ERBB3(2) — EGFR/HER2-family inhibitors |
-| `investigational_sensitivity_excl_dominant_other` | #65 | 36 | PDCD1(19), CD274(8), LAG3(6), CTLA4(4), HAVCR2(3) — immune-checkpoint axis (PD-1/PD-L1/LAG-3/CTLA-4/TIM-3) |
+| `investigational_primary_full` | #1 | 90 | MET(25), FLT3(24), KDR(20), KIT(17), AURKA(10) — multi-target kinase inhibitors |
+| `investigational_primary_full` | #27 | 62 | EGFR(49), ERBB2(24), ERBB4(4), TOP2A(4), ERBB3(2) — EGFR/HER2-family inhibitors |
+| `investigational_sensitivity_excl_dominant_other` | #66 | 36 | PDCD1(19), CD274(8), LAG3(6), CTLA4(4), HAVCR2(3) — immune-checkpoint axis (PD-1/PD-L1/LAG-3/CTLA-4/TIM-3) |
 
 These are exactly the kind of recognizable pharmacological families a reader would expect (kinase inhibitors, HER-family antibodies, androgen-axis drugs, checkpoint inhibitors) — a useful face-validity check that the projection and community detection are doing something sensible, though it is **not** itself evidence for anything beyond "these drugs share these targets," per the caveat above.
 
@@ -251,7 +282,7 @@ These are exactly the kind of recognizable pharmacological families a reader wou
 - **Modularity is reported per run here, without a null-model comparison in this section specifically.** Whether 0.53–0.84 modularity is more structure than a random graph with the same degree sequence would show is answered in the "Stage 3" section below, not here.
 - **The multi-protein sensitivity variants merge single- and multi-protein edges into one graph for projection purposes only** — a multi-protein mechanism still contributes one edge per resolvable component gene (as in Stage 1), which can connect drugs through a shared protein-family target that isn't a literal single shared protein. This is exactly why it's a separate sensitivity variant and not folded into the primary result.
 - **This analysis cannot and does not distinguish "two drugs are in the same community because they share a biologically central target" from "two drugs are in the same community because they share an incidental, non-dominant target"** — `indication_dominance_tier` is carried on every row precisely so this question stays open for a reader to pursue, not resolved by Stage 2 itself.
-- **Excluding the 281 `non_oncology_indication_has_higher_phase` molecules does NOT produce a cancer-specific population**, and this must stay explicit in any eventual manuscript, not just in this README. `indication_dominance_tier` only flags molecules whose *overall clinical development* looks more advanced for a non-oncology use — it says nothing about whether the other three-quarters of the investigational population (`oncology_only`, 546 molecules, and `oncology_matches_or_exceeds_max_other_phase`, 195) have a resolved mechanism that is actually responsible for their cancer effect. Pilocarpine (Stage 1 revision, §1) is itself in the non-excluded `oncology_matches_or_exceeds_max_other_phase` tier, and its mechanism is for dry mouth/miosis, not an antitumor effect — the sensitivity variant reduces, but does not eliminate, this risk.
+- **Excluding the 279 `non_oncology_indication_has_higher_phase` molecules does NOT produce a cancer-specific population**, and this must stay explicit in any eventual manuscript, not just in this README. `indication_dominance_tier` only flags molecules whose *overall clinical development* looks more advanced for a non-oncology use — it says nothing about whether the other roughly three-quarters of the investigational population (`oncology_only`, 542 molecules, and `oncology_matches_or_exceeds_max_other_phase`, 187) have a resolved mechanism that is actually responsible for their cancer effect. Pilocarpine (Stage 1 revision, §1) is itself in the non-excluded `oncology_matches_or_exceeds_max_other_phase` tier, and its mechanism is for dry mouth/miosis, not an antitumor effect — the sensitivity variant reduces, but does not eliminate, this risk.
 - **Parent-compound collapsing only corrects for ChEMBL's own recorded salt/form hierarchy** — it does not and cannot catch active compounds that ChEMBL registered as entirely separate molecules without a shared parent link (e.g. a prodrug vs. its active metabolite, if ChEMBL doesn't record that relationship), so some residual over-counting of distinct "drugs" may remain.
 
 ## Stage 3 — network-proximity metrics and degree-preserving null models (Approach B)
@@ -266,29 +297,29 @@ Stage 2 left two questions explicitly open (see its "Known limitations" above): 
 
 | Variant | Leiden modularity (observed) | Null mean (1,000 rewired draws) | z-score | p-value |
 |---|---|---|---|---|
-| `approved_primary` | 0.836 | 0.383 | 72.6 | <1e-300 |
-| `approved_sensitivity_multiprotein` | 0.756 | 0.609 | 15.0 | 2.1e-51 |
-| `investigational_primary_full` | 0.788 | 0.261 | 203.3 | <1e-300 |
-| `investigational_sensitivity_excl_dominant_other` | 0.733 | 0.233 | 175.8 | <1e-300 |
-| `investigational_sensitivity_multiprotein` | 0.534 | 0.354 | 48.8 | <1e-300 |
+| `approved_primary` | 0.833 | 0.382 | 71.0 | <1e-300 |
+| `approved_sensitivity_multiprotein` | 0.711 | 0.602 | 10.0 | 9.1e-24 |
+| `investigational_primary_full` | 0.796 | 0.268 | 200.0 | <1e-300 |
+| `investigational_sensitivity_excl_dominant_other` | 0.743 | 0.239 | 177.5 | <1e-300 |
+| `investigational_sensitivity_multiprotein` | 0.549 | 0.366 | 46.2 | <1e-300 |
 
-Louvain gives essentially the same picture (z of 73.2, 15.2, 207.9, 189.8, 49.6 respectively — all within a few percent of Leiden's). **Every variant's modularity is far beyond what a degree-preserving random graph would produce** — this isn't a borderline result in any variant, including the lowest-modularity one (`investigational_sensitivity_multiprotein` at 0.534, still z≈49). The shared-target community structure Stage 2 found is real structure, not an artifact of the degree sequence alone.
+Louvain gives essentially the same picture (z of 71.0, 10.1, 214.2, 182.1, 47.7 respectively — all within a few percent of Leiden's). **Every variant's modularity is far beyond what a degree-preserving random graph would produce** — this isn't a borderline result in any variant, including the lowest-modularity one (`investigational_sensitivity_multiprotein` at 0.549, still z≈46). The shared-target community structure Stage 2 found is real structure, not an artifact of the degree sequence alone.
 
 ### Network proximity: do target-disjoint drug pairs sit closer than chance?
 
 | Variant | Target-disjoint pairs tested | Significant (q<0.05) | Significant (q<0.10) | Median z-score |
 |---|---|---|---|---|
-| `approved_primary` | 29,540 | 10 (0.03%) | 17 (0.06%) | 0.20 |
-| `approved_sensitivity_multiprotein` | 52,275 | 281 (0.54%) | 352 (0.67%) | 0.20 |
-| `investigational_primary_full` | 463,796 | 185 (0.04%) | 400 (0.09%) | 0.14 |
-| `investigational_sensitivity_excl_dominant_other` | 244,924 | 75 (0.03%) | 141 (0.06%) | 0.14 |
-| `investigational_sensitivity_multiprotein` | 718,510 | 796 (0.11%) | 1,099 (0.15%) | 0.14 |
+| `approved_primary` | 30,543 | 10 (0.03%) | 17 (0.06%) | 0.20 |
+| `approved_sensitivity_multiprotein` | 53,598 | 281 (0.52%) | 353 (0.66%) | 0.19 |
+| `investigational_primary_full` | 450,631 | 185 (0.04%) | 400 (0.09%) | 0.14 |
+| `investigational_sensitivity_excl_dominant_other` | 236,748 | 75 (0.03%) | 141 (0.06%) | 0.14 |
+| `investigational_sensitivity_multiprotein` | 691,603 | 772 (0.11%) | 1,073 (0.16%) | 0.14 |
 
-**The honest headline here is a small, non-overclaiming result, not a sweeping one.** The median target-disjoint pair sits almost exactly where a degree-preserving random network would predict (median z around 0.14–0.20, i.e., a fraction of a standard deviation from the null mean) — most drug pairs with no shared target are, in this specific topological sense, unremarkable. Only a small minority (0.03%–0.54% depending on variant) are significantly closer than chance after Benjamini-Hochberg FDR correction. This is the expected, defensible shape for this result: if a third to a half of all pairs had come back "significant," that would be a red flag for a null-model or multiple-testing problem, not evidence of some genuinely interesting phenomenon everywhere in the network.
+**The honest headline here is a small, non-overclaiming result, not a sweeping one.** The median target-disjoint pair sits almost exactly where a degree-preserving random network would predict (median z around 0.14–0.20, i.e., a fraction of a standard deviation from the null mean) — most drug pairs with no shared target are, in this specific topological sense, unremarkable. Only a small minority (0.03%–0.52% depending on variant) are significantly closer than chance after Benjamini-Hochberg FDR correction. This is the expected, defensible shape for this result: if a third to a half of all pairs had come back "significant," that would be a red flag for a null-model or multiple-testing problem, not evidence of some genuinely interesting phenomenon everywhere in the network.
 
-Gene-to-PPI mapping coverage was high in every variant (0 genes dropped in 3 of 5 variants; 9/366 and 30/902 dropped in the two multi-protein sensitivity variants — see `n_target_genes_dropped_not_in_ppi` per variant in `stage3_audit.json`), and the real PPI graph had zero disconnected gene pairs among any variant's target-gene universe (no `inf` distances to handle).
+Gene-to-PPI mapping coverage was high in every variant (0 genes dropped in 3 of 5 variants; 9/367 and 30/899 dropped in the two multi-protein sensitivity variants — see `n_target_genes_dropped_not_in_ppi` per variant in `stage3_audit.json`), and the real PPI graph had zero disconnected gene pairs among any variant's target-gene universe (no `inf` distances to handle).
 
-**A concrete, honest look at the top hits** (`results/stage3_proximity_top_pairs_<variant>.csv`, sorted by p-value, top 25 per variant) surfaces a real limitation worth stating plainly: **many of the most "significant" pairs are not independent findings.** For example, `approved_primary`'s most significant pairs include ABARELIX-ZOLBETUXIMAB, ZOLBETUXIMAB-BUSERELIN, ZOLBETUXIMAB-HISTRELIN, and ZOLBETUXIMAB-LEUPROLIDE, all at the *exact same* z-score (-6.93) and closest distance (2.0) — because `d_c` for drugs with small target-gene sets often reduces to the shortest-path distance between a single pair of genes, and that same gene-pair distance recurs across every drug-pair combination that happens to share those two specific genes. **The count of "significant pairs" should be read as evidence about a smaller number of underlying gene-pair proximities, not as that many independent discoveries** — a reader drawing a biological conclusion from this table should look at the underlying target genes (in `drug_target_edges_<variant>.csv`), not just the drug-pair count.
+**A concrete, honest look at the top hits** (`results/stage3_proximity_top_pairs_<variant>.csv`, sorted by p-value, top 25 per variant) surfaces a real limitation worth stating plainly: **many of the most "significant" pairs are not independent findings.** For example, `approved_primary`'s most significant pairs include ZOLBETUXIMAB-BUSERELIN, RELUGOLIX-ZOLBETUXIMAB, TRIPTORELIN-ZOLBETUXIMAB, HISTRELIN-ZOLBETUXIMAB, and ABARELIX-ZOLBETUXIMAB, all at the *exact same* z-score (-6.93) and closest distance (2.0) — because `d_c` for drugs with small target-gene sets often reduces to the shortest-path distance between a single pair of genes, and that same gene-pair distance recurs across every drug-pair combination that happens to share those two specific genes. **The count of "significant pairs" should be read as evidence about a smaller number of underlying gene-pair proximities, not as that many independent discoveries** — a reader drawing a biological conclusion from this table should look at the underlying target genes (in `drug_target_edges_<variant>.csv`), not just the drug-pair count.
 
 ### Known limitations (Stage 3)
 

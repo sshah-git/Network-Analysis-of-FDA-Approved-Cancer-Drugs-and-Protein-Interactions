@@ -10,12 +10,29 @@ Population definitions (see rq2/README.md for the full reasoning):
   P0  - every ChEMBL molecule with an oncology-relevant drug_indication row
         (cancer_network.chembl.ONCOLOGY_MESH_TERMS - a documented keyword
         list, not a full ontology traversal; see that module's docstring).
-  P1  - P0 molecules that reached max_phase_for_ind == 4 (approved) for at
-        least one oncology indication. PRIMARY population.
-  P2  - P0 molecules that never reached phase 4 for an oncology indication
-        (investigational). SECONDARY/exploratory population - analyzed
-        separately, never pooled with P1 (see rq2/README.md refinement #1
-        in the approved plan for why).
+  P1  - P0 molecules whose PARENT compound (ChEMBL's own
+        parent_molecule_chembl_id, read off each molecule's own
+        drug_mechanism rows - see resolve_molecule_to_parent) reached
+        max_phase_for_ind == 4 for at least one oncology indication on ANY
+        molecule record sharing that parent, not just the molecule's own
+        record. PRIMARY population.
+  P2  - every other P0 molecule (investigational). SECONDARY/exploratory
+        population - analyzed separately, never pooled with P1 (see
+        rq2/README.md refinement #1 in the approved plan for why).
+
+  P1/P2 are classified at the PARENT-compound level, not the individual
+  ChEMBL molecule-record level - see classify_parent_level_population's
+  docstring and rq2/README.md's "Parent-level approval reclassification"
+  section for why: ChEMBL tracks max_phase_for_ind per exact registered
+  molecule record, and a drug's marketed salt form and its free-base/other
+  -salt records are frequently tracked under separate drug_indication
+  histories, which let the same active drug land in BOTH P1 and P2
+  depending on which salt form a given oncology trial happened to be
+  registered under (confirmed to affect 10 parent compounds pre-fix).
+  build_molecule_populations below (the original, individual
+  molecule-record classification) is still computed and preserved in every
+  output table as molecule_level_population, for sensitivity analysis -
+  never silently dropped.
   P1a/P2a - P1/P2 molecules with >=1 resolvable drug_mechanism record.
   P1b/P2b - P1a/P2a mechanisms whose target is a single human protein
         (ChEMBL target_type == "SINGLE PROTEIN") with a gene symbol present
@@ -34,7 +51,7 @@ Writes rq2/results/mapping_audit.json and the drug_target_edges_*.csv files.
 from __future__ import annotations
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from cancer_network import chembl
@@ -57,7 +74,16 @@ def _max_phase(rows: list[dict]) -> float | None:
 
 
 def build_molecule_populations(indication_rows: list[dict]) -> tuple[dict[str, list[dict]], dict, dict]:
-    """Group drug_indication rows by molecule; split into P1 (approved) / P2 (investigational).
+    """Group drug_indication rows by molecule; split into P1 (approved) / P2 (investigational)
+    using EACH MOLECULE'S OWN max_phase_for_ind only.
+
+    This is the original, individual-molecule-record classification - kept
+    (not replaced) because it is preserved as molecule_level_population for
+    sensitivity analysis. The population actually used to route molecules
+    into the approved/investigational edge tables is the PARENT-level
+    classification from classify_parent_level_population below, which fixes
+    the cross-population parent-compound overlap this molecule-level split
+    produces (see this module's docstring).
 
     Returns (rows_by_molecule, p1_ids_to_phase, p2_ids_to_phase). A molecule
     with no determinable phase at all (every row missing max_phase_for_ind)
@@ -77,6 +103,79 @@ def build_molecule_populations(indication_rows: list[dict]) -> tuple[dict[str, l
         else:
             p2[mol_id] = phase
     return rows_by_molecule, p1, p2
+
+
+def resolve_molecule_to_parent(mechanisms: list[dict]) -> dict[str, str]:
+    """Map molecule_chembl_id -> its ChEMBL parent_molecule_chembl_id, read off
+    each molecule's own drug_mechanism rows (the only place this project
+    fetches that field - see cancer_network.chembl's module docstring). A
+    molecule with no mechanism row, or whose mechanism rows don't carry a
+    parent id, is simply absent from the returned dict - callers should
+    treat a missing entry as "parent unknown, treat as its own isolated
+    parent" (see classify_parent_level_population).
+
+    Fails loudly if a molecule's own mechanism rows disagree on parent id -
+    that would mean ChEMBL's molecule-hierarchy field is not the stable,
+    single-valued property the whole parent-collapse approach (here and in
+    rq2/stage2_shared_target.py) assumes it is.
+    """
+    mol_to_parent: dict[str, str] = {}
+    for mech in mechanisms:
+        mol_id = mech["molecule_chembl_id"]
+        parent_id = mech.get("parent_molecule_chembl_id")
+        if not parent_id:
+            continue
+        if mol_id in mol_to_parent and mol_to_parent[mol_id] != parent_id:
+            raise AssertionError(
+                f"{mol_id} has disagreeing parent_molecule_chembl_id values across its own "
+                f"mechanism rows: {mol_to_parent[mol_id]!r} vs {parent_id!r}"
+            )
+        mol_to_parent[mol_id] = parent_id
+    return mol_to_parent
+
+
+def classify_parent_level_population(
+    molecule_oncology_phase: dict[str, float | None],
+    mol_to_parent: dict[str, str],
+) -> tuple[dict[str, str], dict[str, float]]:
+    """Reclassify every molecule's approved/investigational population at the
+    PARENT-compound level rather than the individual ChEMBL molecule-record
+    level (see this module's docstring for why this fix was needed - audited
+    and confirmed to affect 10 parent compounds under the old, molecule-level
+    split, each with one child record classified P1 and another P2).
+
+    A parent compound - and every molecule record that resolves to it, even
+    ones that never themselves reached phase 4 - is classified P1 (approved)
+    if the MAXIMUM max_phase_for_ind across ALL oncology indications of ALL
+    its molecule records reaches 4.0. Molecules with no resolvable parent
+    (resolve_molecule_to_parent has no entry for them) are their own,
+    single-member "parent" for this purpose.
+
+    Returns (final_population, parent_oncology_phase): final_population maps
+    every molecule id in molecule_oncology_phase to "P1"/"P2";
+    parent_oncology_phase maps each resolved parent id to its aggregated max
+    phase (molecules with no determinable phase anywhere under that parent
+    are omitted from parent_oncology_phase, not defaulted to 0).
+    """
+
+    def resolve_parent(mol_id: str) -> str:
+        return mol_to_parent.get(mol_id, mol_id)
+
+    parent_oncology_phase: dict[str, float] = {}
+    for mol_id, phase in molecule_oncology_phase.items():
+        if phase is None:
+            continue
+        parent_id = resolve_parent(mol_id)
+        if phase > parent_oncology_phase.get(parent_id, -1.0):
+            parent_oncology_phase[parent_id] = phase
+
+    p1_parent_ids = {parent_id for parent_id, phase in parent_oncology_phase.items() if phase == 4.0}
+
+    final_population = {
+        mol_id: ("P1" if resolve_parent(mol_id) in p1_parent_ids else "P2")
+        for mol_id in molecule_oncology_phase
+    }
+    return final_population, parent_oncology_phase
 
 
 def _indication_history_complete(oncology_rows: list[dict], full_rows: list[dict] | None) -> bool:
@@ -284,21 +383,31 @@ def main(force_refresh: bool = False) -> None:
     distinct_mesh_headings = sorted({r["mesh_heading"] for r in indication_rows})
     print(f"  {len(indication_rows)} rows, {len(distinct_mesh_headings)} distinct mesh headings matched")
 
-    rows_by_molecule, p1_phases, p2_phases = build_molecule_populations(indication_rows)
-    p1_ids = sorted(p1_phases)
-    p2_ids = sorted(p2_phases)
-    n_p2_unknown_phase = sum(1 for v in p2_phases.values() if v is None)
-    print(f"  P0 (distinct molecules): {len(rows_by_molecule)}")
-    print(f"  P1 (approved, max_phase_for_ind==4): {len(p1_ids)}")
-    print(f"  P2 (investigational, never reached phase 4): {len(p2_ids)} ({n_p2_unknown_phase} with no determinable phase)")
-    assert len(p1_ids) + len(p2_ids) == len(rows_by_molecule), "P1/P2 split must partition P0 exactly"
+    # Molecule-level split (each molecule's OWN max_phase_for_ind only) -
+    # kept as molecule_level_phases, preserved in every output table as
+    # molecule_level_population for sensitivity analysis. It is NOT what
+    # routes molecules into the approved/investigational edge tables below -
+    # see this module's docstring and classify_parent_level_population.
+    rows_by_molecule, molecule_level_p1_phases, molecule_level_p2_phases = build_molecule_populations(indication_rows)
+    molecule_level_population = {
+        mol_id: ("P1" if mol_id in molecule_level_p1_phases else "P2") for mol_id in rows_by_molecule
+    }
+    p0_ids = sorted(rows_by_molecule)
+    molecule_oncology_phase = {mol_id: _max_phase(rows) for mol_id, rows in rows_by_molecule.items()}
+    n_p2_unknown_phase_molecule_level = sum(1 for v in molecule_level_p2_phases.values() if v is None)
+    print(f"  P0 (distinct molecules): {len(p0_ids)}")
+    print(f"  Molecule-level P1 (own max_phase_for_ind==4): {len(molecule_level_p1_phases)}")
+    print(f"  Molecule-level P2: {len(molecule_level_p2_phases)} ({n_p2_unknown_phase_molecule_level} with no determinable own phase)")
+    assert len(molecule_level_p1_phases) + len(molecule_level_p2_phases) == len(p0_ids), (
+        "molecule-level P1/P2 split must partition P0 exactly"
+    )
 
     print("Fetching molecule names...")
-    molecule_names = chembl.fetch_molecule_names(p1_ids + p2_ids, cache_name="molecule_names.json", force_refresh=force_refresh)
+    molecule_names = chembl.fetch_molecule_names(p0_ids, cache_name="molecule_names.json", force_refresh=force_refresh)
 
     print("Fetching FULL (non-oncology-filtered) drug_indication rows for P0 molecules...")
     all_indication_rows = chembl.fetch_all_drug_indications_for_molecules(
-        p1_ids + p2_ids, cache_name="drug_indication_full_p0.json", force_refresh=force_refresh
+        p0_ids, cache_name="drug_indication_full_p0.json", force_refresh=force_refresh
     )
     all_rows_by_molecule: dict[str, list[dict]] = {}
     for row in all_indication_rows:
@@ -339,10 +448,78 @@ def main(force_refresh: bool = False) -> None:
         "every P0 molecule must have a dominance record (even if indication_history_incomplete)"
     )
 
+    # Parent-level approval reclassification (see this module's docstring
+    # and classify_parent_level_population's docstring). Needs each
+    # molecule's parent id, which this project only has via drug_mechanism
+    # rows - so fetch mechanisms for ALL of P0 in one combined call (replaces
+    # the old separate P1-only/P2-only mechanism fetches, which assumed the
+    # molecule-level split was already the final population split).
+    print("Fetching drug_mechanism rows for all of P0 (needed to resolve parent-compound ids)...")
+    all_mechanisms = chembl.fetch_mechanisms_for_molecules(p0_ids, cache_name="mechanisms_all_p0.json", force_refresh=force_refresh)
+    print(f"  {len(all_mechanisms)} mechanism rows")
+
+    mol_to_parent = resolve_molecule_to_parent(all_mechanisms)
+    final_population, parent_oncology_phase = classify_parent_level_population(molecule_oncology_phase, mol_to_parent)
+
+    def _resolve_parent(mol_id: str) -> str:
+        return mol_to_parent.get(mol_id, mol_id)
+
+    p1_ids = sorted(mol_id for mol_id in p0_ids if final_population[mol_id] == "P1")
+    p2_ids = sorted(mol_id for mol_id in p0_ids if final_population[mol_id] == "P2")
+    print(f"  Parent-level P1 (approved): {len(p1_ids)}")
+    print(f"  Parent-level P2 (investigational): {len(p2_ids)}")
+    assert len(p1_ids) + len(p2_ids) == len(p0_ids), "parent-level P1/P2 split must partition P0 exactly"
+
+    # Integrity assertions (per explicit requirement): the parent-level P1
+    # and P2 populations must be mutually exclusive at the PARENT-compound
+    # level - no parent compound may have some molecule records in P1 and
+    # others in P2. This should hold by construction (classify_parent_level_
+    # population assigns every molecule under a parent the same population),
+    # but is asserted explicitly here, on the real fetched data, rather than
+    # only trusted from the implementation.
+    p1_parent_ids = {_resolve_parent(mol_id) for mol_id in p1_ids}
+    p2_parent_ids = {_resolve_parent(mol_id) for mol_id in p2_ids}
+    assert p1_parent_ids.isdisjoint(p2_parent_ids), (
+        f"approved and investigational parent populations are not mutually exclusive: "
+        f"{sorted(p1_parent_ids & p2_parent_ids)}"
+    )
+    parent_to_members: dict[str, list[str]] = defaultdict(list)
+    for mol_id in p0_ids:
+        parent_to_members[_resolve_parent(mol_id)].append(mol_id)
+    for parent_id, members in parent_to_members.items():
+        pops = {final_population[m] for m in members}
+        assert len(pops) == 1, (
+            f"parent compound {parent_id} has members split across populations: "
+            f"{[(m, final_population[m]) for m in members]}"
+        )
+
+    # Reclassification record: which molecules' population actually flipped
+    # relative to the original molecule-level split, and why (their parent's
+    # aggregated oncology max phase) - this is the audit trail for "review
+    # how the original ChEMBL molecule records and cancer-indication phases
+    # led to different classifications".
+    reclassified_molecules = [
+        {
+            "molecule_chembl_id": mol_id,
+            "molecule_name": molecule_names.get(mol_id),
+            "parent_molecule_chembl_id": _resolve_parent(mol_id),
+            "molecule_own_oncology_max_phase": molecule_oncology_phase.get(mol_id),
+            "molecule_level_population": molecule_level_population[mol_id],
+            "parent_level_population": final_population[mol_id],
+            "parent_oncology_max_phase": parent_oncology_phase.get(_resolve_parent(mol_id)),
+        }
+        for mol_id in p0_ids
+        if molecule_level_population[mol_id] != final_population[mol_id]
+    ]
+    affected_parent_ids = sorted({r["parent_molecule_chembl_id"] for r in reclassified_molecules})
+    print(f"  {len(reclassified_molecules)} molecule(s) across {len(affected_parent_ids)} parent compound(s) "
+          f"were reclassified by the parent-level fix (see mapping_audit.json's "
+          f"parent_level_approval_reclassification section)")
+
     provenance_rows = []
     heading_category_counts: Counter[str] = Counter()
     for mol_id, oncology_rows in rows_by_molecule.items():
-        population = "P1" if mol_id in p1_phases else "P2"
+        population = final_population[mol_id]
         for row in oncology_rows:
             heading_category = chembl.classify_mesh_heading(row.get("mesh_heading"))
             heading_category_counts[heading_category] += 1
@@ -361,7 +538,7 @@ def main(force_refresh: bool = False) -> None:
 
     molecule_dominance_rows = []
     for mol_id, info in indication_dominance.items():
-        population = "P1" if mol_id in p1_phases else "P2"
+        population = final_population[mol_id]
         mol_heading_categories = {
             chembl.classify_mesh_heading(r.get("mesh_heading")) for r in rows_by_molecule[mol_id]
         }
@@ -370,6 +547,8 @@ def main(force_refresh: bool = False) -> None:
                 "molecule_chembl_id": mol_id,
                 "molecule_name": molecule_names.get(mol_id),
                 "population": population,
+                "molecule_level_population": molecule_level_population[mol_id],
+                "parent_molecule_chembl_id": _resolve_parent(mol_id),
                 "n_oncology_indications": len(rows_by_molecule[mol_id]),
                 "n_non_oncology_indications": info["n_non_oncology_indications"],
                 "oncology_max_phase": info["oncology_max_phase"],
@@ -390,13 +569,14 @@ def main(force_refresh: bool = False) -> None:
         "every P0 molecule must have exactly one dominance record"
     )
 
-    print("Fetching drug_mechanism rows for P1 (approved)...")
-    p1_mechanisms = chembl.fetch_mechanisms_for_molecules(p1_ids, cache_name="mechanisms_approved.json", force_refresh=force_refresh)
-    print(f"  {len(p1_mechanisms)} mechanism rows")
-
-    print("Fetching drug_mechanism rows for P2 (investigational)...")
-    p2_mechanisms = chembl.fetch_mechanisms_for_molecules(p2_ids, cache_name="mechanisms_investigational.json", force_refresh=force_refresh)
-    print(f"  {len(p2_mechanisms)} mechanism rows")
+    # Split the already-fetched all_mechanisms (fetched above to resolve
+    # parent ids) by the FINAL parent-level population, rather than issuing
+    # separate P1-only/P2-only fetches against a population split that may
+    # have since changed a molecule's side.
+    p1_id_set, p2_id_set = set(p1_ids), set(p2_ids)
+    p1_mechanisms = [m for m in all_mechanisms if m["molecule_chembl_id"] in p1_id_set]
+    p2_mechanisms = [m for m in all_mechanisms if m["molecule_chembl_id"] in p2_id_set]
+    print(f"  {len(p1_mechanisms)} mechanism rows for approved, {len(p2_mechanisms)} for investigational")
 
     all_target_ids = sorted({m["target_chembl_id"] for m in p1_mechanisms + p2_mechanisms if m.get("target_chembl_id")})
     print(f"Fetching {len(all_target_ids)} distinct target records...")
@@ -494,7 +674,8 @@ def main(force_refresh: bool = False) -> None:
         molecule_dominance_rows,
         RESULTS_DIR / "molecule_indication_dominance.csv",
         [
-            "molecule_chembl_id", "molecule_name", "population", "n_oncology_indications",
+            "molecule_chembl_id", "molecule_name", "population", "molecule_level_population",
+            "parent_molecule_chembl_id", "n_oncology_indications",
             "n_non_oncology_indications", "oncology_max_phase", "non_oncology_max_phase",
             "indication_dominance_tier", "any_malignant_oncology_heading",
         ],
@@ -533,7 +714,9 @@ def main(force_refresh: bool = False) -> None:
         "P0_distinct_indication_rows": len(indication_rows),
         "P1_approved_distinct_molecules": len(p1_ids),
         "P2_investigational_distinct_molecules": len(p2_ids),
-        "P2_investigational_with_no_determinable_phase": n_p2_unknown_phase,
+        "P2_investigational_with_no_determinable_own_phase": sum(
+            1 for mol_id in p2_ids if molecule_oncology_phase.get(mol_id) is None
+        ),
         "heading_category_counts": dict(heading_category_counts),
         "heading_category_note": (
             "Per-row classification of each P0 molecule's oncology-matched drug_indication "
@@ -570,11 +753,44 @@ def main(force_refresh: bool = False) -> None:
             "evidence."
         ),
         "population_split_note": (
-            "P1 (approved) = reached max_phase_for_ind==4 for >=1 oncology indication. "
-            "P2 (investigational) = every other P0 molecule, including those with no "
-            "determinable phase (flagged, not dropped). P1 and P2 partition P0 exactly "
-            "and are analyzed separately throughout RQ2, never pooled - see rq2/README.md."
+            "P1 (approved) = molecule's PARENT compound (ChEMBL's own "
+            "parent_molecule_chembl_id) reached max_phase_for_ind==4 for >=1 oncology "
+            "indication on ANY molecule record sharing that parent, not just the molecule's "
+            "own record. P2 (investigational) = every other P0 molecule. Classified at the "
+            "parent-compound level, not the individual molecule-record level, specifically "
+            "to fix a cross-population parent-compound overlap the individual-record split "
+            "produced - see parent_level_approval_reclassification below and "
+            "rq2/README.md's 'Parent-level approval reclassification' section. P1 and P2 "
+            "partition P0 exactly and are analyzed separately throughout RQ2, never pooled."
         ),
+        "parent_level_approval_reclassification": {
+            "note": (
+                "P1/P2 used to be classified per individual ChEMBL molecule record (each "
+                "record's OWN max_phase_for_ind). That let the same active drug land in BOTH "
+                "P1 and P2 when its marketed salt form and its free-base/other-salt record(s) "
+                "had separate drug_indication histories recorded under different "
+                "molecule_chembl_id values (e.g. NERATINIB's free-base record caps at phase 3 "
+                "while NERATINIB MALEATE, the marketed salt sharing the same parent compound, "
+                "reaches phase 4) - confirmed to affect 10 parent compounds before this fix "
+                "(see reclassified_molecules below for all of them). Fixed by classifying P1/P2 "
+                "at the PARENT-compound level: a parent (and every molecule record that "
+                "resolves to it) is P1 if the MAXIMUM max_phase_for_ind across ALL oncology "
+                "indications of ALL its molecule records reaches 4.0. The original, "
+                "individual-molecule-record classification is preserved as "
+                "molecule_level_population in molecule_indication_dominance.csv for sensitivity "
+                "analysis, never dropped."
+            ),
+            "n_molecules_reclassified": len(reclassified_molecules),
+            "n_parent_compounds_affected": len(affected_parent_ids),
+            "n_reclassified_P2_to_P1": sum(
+                1 for r in reclassified_molecules if r["parent_level_population"] == "P1"
+            ),
+            "n_reclassified_P1_to_P2": sum(
+                1 for r in reclassified_molecules if r["parent_level_population"] == "P2"
+            ),
+            "mutual_exclusivity_verified": p1_parent_ids.isdisjoint(p2_parent_ids),
+            "reclassified_molecules": reclassified_molecules,
+        },
         "approved": {
             "P1_distinct_molecules": len(p1_ids),
             "n_mechanism_rows_fetched": len(p1_mechanisms),

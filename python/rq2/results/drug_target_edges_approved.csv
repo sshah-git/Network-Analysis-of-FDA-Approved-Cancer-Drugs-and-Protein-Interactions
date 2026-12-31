@@ -402,3 +402,37 @@ CHEMBL786,TAMOXIFEN CITRATE,ESR1,CHEMBL206,MODULATOR,Estrogen receptor alpha mod
 CHEMBL717,MEDROXYPROGESTERONE ACETATE,PGR,CHEMBL208,AGONIST,Progesterone receptor agonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL717,MEDROXYPROGESTERONE ACETATE
 CHEMBL806,FLUTAMIDE,AR,CHEMBL1871,ANTAGONIST,Androgen Receptor antagonist,,oncology_matches_or_exceeds_max_other_phase,CHEMBL806,FLUTAMIDE
 CHEMBL98,VORINOSTAT,HDAC2,CHEMBL1937,INHIBITOR,Histone deacetylase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL98,VORINOSTAT
+CHEMBL1200475,DAUNORUBICIN CITRATE,TOP2A,CHEMBL1806,INHIBITOR,DNA topoisomerase II alpha inhibitor,,oncology_only,CHEMBL178,DAUNORUBICIN
+CHEMBL1795071,RUXOLITINIB PHOSPHATE,JAK1,CHEMBL2835,INHIBITOR,Tyrosine-protein kinase JAK1 inhibitor,,non_oncology_indication_has_higher_phase,CHEMBL1789941,RUXOLITINIB
+CHEMBL1795071,RUXOLITINIB PHOSPHATE,JAK2,CHEMBL2971,INHIBITOR,Tyrosine-protein kinase JAK2 inhibitor,,non_oncology_indication_has_higher_phase,CHEMBL1789941,RUXOLITINIB
+CHEMBL180022,NERATINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL180022,NERATINIB,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL180022,NERATINIB,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Neratinib is an irreversible pan-HER tyrosine kinase inhibitor.,oncology_only,CHEMBL180022,NERATINIB
+CHEMBL2105684,SELUMETINIB SULFATE,MAP2K1,CHEMBL3587,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 1 inhibitor,Non-adenosine-5'-triphosphate (ATP) competitive inhibitor,non_oncology_indication_has_higher_phase,CHEMBL1614701,SELUMETINIB
+CHEMBL2105684,SELUMETINIB SULFATE,MAP2K2,CHEMBL2964,INHIBITOR,Dual specificity mitogen-activated protein kinase kinase 2 inhibitor,Non-adenosine-5'-triphosphate (ATP) competitive inhibitor,non_oncology_indication_has_higher_phase,CHEMBL1614701,SELUMETINIB
+CHEMBL2110732,DACOMITINIB ANHYDROUS,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL2110732,DACOMITINIB ANHYDROUS,ERBB2,CHEMBL1824,INHIBITOR,Receptor protein-tyrosine kinase erbB-2 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL2110732,DACOMITINIB ANHYDROUS,ERBB4,CHEMBL3009,INHIBITOR,Receptor protein-tyrosine kinase erbB-4 inhibitor,Dacomitinib is an irreversible pan-ERBB inhibitor.,oncology_matches_or_exceeds_max_other_phase,CHEMBL2110732,DACOMITINIB ANHYDROUS
+CHEMBL288441,BOSUTINIB,ABL1,CHEMBL1862,INHIBITOR,Tyrosine-protein kinase ABL inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL288441,BOSUTINIB
+CHEMBL288441,BOSUTINIB,SRC,CHEMBL267,INHIBITOR,Tyrosine-protein kinase SRC inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL288441,BOSUTINIB
+CHEMBL288441,BOSUTINIB,HCK,CHEMBL3234,INHIBITOR,Tyrosine-protein kinase HCK inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL288441,BOSUTINIB
+CHEMBL288441,BOSUTINIB,LYN,CHEMBL3905,INHIBITOR,Tyrosine-protein kinase Lyn inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL288441,BOSUTINIB
+CHEMBL3137320,TALAZOPARIB,PARP1,CHEMBL3105,INHIBITOR,Poly [ADP-ribose] polymerase-1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3137320,TALAZOPARIB
+CHEMBL3137320,TALAZOPARIB,PARP2,CHEMBL5366,INHIBITOR,Poly [ADP-ribose] polymerase 2 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3137320,TALAZOPARIB
+CHEMBL3545110,RIBOCICLIB,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3545110,RIBOCICLIB
+CHEMBL3545110,RIBOCICLIB,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL3545110,RIBOCICLIB
+CHEMBL3894860,TRILACICLIB,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL3894860,TRILACICLIB,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL3894860,TRILACICLIB,CDK4,CHEMBL331,INHIBITOR,Cyclin-dependent kinase 4 inhibitor,Myeloprotection therapy,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL3894860,TRILACICLIB,CDK6,CHEMBL2508,INHIBITOR,Cyclin-dependent kinase 6 inhibitor,Myeloprotection therapy,oncology_only,CHEMBL3894860,TRILACICLIB
+CHEMBL4297509,ELACESTRANT,ESR1,CHEMBL206,DEGRADER,Estrogen receptor alpha degrader,FDA accepted IND-application in December 2014. Is a SERM (selective estrogen receptor modulator) and SERD (selective estrogen receptor down-regulator/degrader),oncology_matches_or_exceeds_max_other_phase,CHEMBL4297509,ELACESTRANT
+CHEMBL4558324,LAZERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4558324,LAZERTINIB
+CHEMBL4558324,LAZERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4558324,LAZERTINIB
+CHEMBL4558324,LAZERTINIB,EGFR,CHEMBL203,INHIBITOR,Epidermal growth factor receptor erbB1 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL4558324,LAZERTINIB
+CHEMBL4594378,VORASIDENIB CITRATE,IDH2,CHEMBL3991501,INHIBITOR,"Isocitrate dehydrogenase [NADP], mitochondrial inhibitor",,oncology_only,CHEMBL4279047,VORASIDENIB
+CHEMBL4594378,VORASIDENIB CITRATE,IDH1,CHEMBL2007625,INHIBITOR,Isocitrate dehydrogenase [NADP] cytoplasmic inhibitor,,oncology_only,CHEMBL4279047,VORASIDENIB
+CHEMBL576982,QUIZARTINIB,CSF1R,CHEMBL1844,INHIBITOR,Macrophage colony stimulating factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL576982,QUIZARTINIB,FLT3,CHEMBL1974,INHIBITOR,Tyrosine-protein kinase receptor FLT3 inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL576982,QUIZARTINIB,KIT,CHEMBL1936,INHIBITOR,Stem cell growth factor receptor inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL576982,QUIZARTINIB,RET,CHEMBL2041,INHIBITOR,Tyrosine-protein kinase receptor RET inhibitor,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL81,RALOXIFENE,ESR1,CHEMBL206,MODULATOR,Estrogen receptor modulator,,oncology_matches_or_exceeds_max_other_phase,CHEMBL81,RALOXIFENE

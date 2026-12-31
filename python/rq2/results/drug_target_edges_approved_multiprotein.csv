@@ -917,3 +917,75 @@ CHEMBL92,DOCETAXEL ANHYDROUS,TUBB4A,CHEMBL2095182,STABILISER,Tubulin stabiliser,
 CHEMBL92,DOCETAXEL ANHYDROUS,TUBB4B,CHEMBL2095182,STABILISER,Tubulin stabiliser,15,True,,oncology_only,CHEMBL92,DOCETAXEL ANHYDROUS
 CHEMBL92,DOCETAXEL ANHYDROUS,TUBB6,CHEMBL2095182,STABILISER,Tubulin stabiliser,15,True,,oncology_only,CHEMBL92,DOCETAXEL ANHYDROUS
 CHEMBL92,DOCETAXEL ANHYDROUS,TUBB8,CHEMBL2095182,STABILISER,Tubulin stabiliser,15,True,,oncology_only,CHEMBL92,DOCETAXEL ANHYDROUS
+CHEMBL1289494,TIVOZANIB,FLT1,CHEMBL2095227,INHIBITOR,Vascular endothelial growth factor receptor inhibitor,3,True,,oncology_only,CHEMBL1289494,TIVOZANIB
+CHEMBL1289494,TIVOZANIB,FLT4,CHEMBL2095227,INHIBITOR,Vascular endothelial growth factor receptor inhibitor,3,True,,oncology_only,CHEMBL1289494,TIVOZANIB
+CHEMBL1289494,TIVOZANIB,KDR,CHEMBL2095227,INHIBITOR,Vascular endothelial growth factor receptor inhibitor,3,True,,oncology_only,CHEMBL1289494,TIVOZANIB
+CHEMBL1544,LIOTHYRONINE,THRA,CHEMBL2111462,AGONIST,Thyroid hormone receptor agonist,2,True,,non_oncology_indication_has_higher_phase,CHEMBL1544,LIOTHYRONINE
+CHEMBL1544,LIOTHYRONINE,THRB,CHEMBL2111462,AGONIST,Thyroid hormone receptor agonist,2,True,,non_oncology_indication_has_higher_phase,CHEMBL1544,LIOTHYRONINE
+CHEMBL1738,DEXRAZOXANE,TOP2A,CHEMBL2094255,INHIBITOR,DNA topoisomerase II inhibitor,2,True,Detoxifying agents for antineoplastic agents. Chelation of iron by the hydrolysis products of dexrazoxane is thought to be the primary mechanism (PMID: 17652819).,oncology_matches_or_exceeds_max_other_phase,CHEMBL1738,DEXRAZOXANE
+CHEMBL1738,DEXRAZOXANE,TOP2B,CHEMBL2094255,INHIBITOR,DNA topoisomerase II inhibitor,2,True,Detoxifying agents for antineoplastic agents. Chelation of iron by the hydrolysis products of dexrazoxane is thought to be the primary mechanism (PMID: 17652819).,oncology_matches_or_exceeds_max_other_phase,CHEMBL1738,DEXRAZOXANE
+CHEMBL1770916,NIROGACESTAT,APH1A,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL1770916,NIROGACESTAT,APH1B,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL1770916,NIROGACESTAT,NCSTN,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL1770916,NIROGACESTAT,PSEN1,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL1770916,NIROGACESTAT,PSEN2,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL1770916,NIROGACESTAT,PSENEN,CHEMBL2094135,INHIBITOR,Gamma-secretase inhibitor,6,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL1770916,NIROGACESTAT
+CHEMBL2105695,TELOTRISTAT ETHYL,TPH1,CHEMBL3831287,INHIBITOR,Tryptophan 5-hydroxylase inhibitor,2,True,"Prodrug, in vitro inhibitory potency of telotristat towards tryptophan hydroxylase is 29 times higher than that of telotristat ethyl",oncology_matches_or_exceeds_max_other_phase,CHEMBL2105695,TELOTRISTAT ETHYL
+CHEMBL2105695,TELOTRISTAT ETHYL,TPH2,CHEMBL3831287,INHIBITOR,Tryptophan 5-hydroxylase inhibitor,2,True,"Prodrug, in vitro inhibitory potency of telotristat towards tryptophan hydroxylase is 29 times higher than that of telotristat ethyl",oncology_matches_or_exceeds_max_other_phase,CHEMBL2105695,TELOTRISTAT ETHYL
+CHEMBL2110725,VINFLUNINE,TUBA1A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBA1B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBA1C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBA3C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBA3E,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBA4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB1,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB2A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB2B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB3,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB4B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB6,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL2110725,VINFLUNINE,TUBB8,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,VFL bound to tubulin induces structural changes favoring an inhibition of GTP hydrolysis and inhibition of microtubule assembly,oncology_only,CHEMBL2110725,VINFLUNINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA1A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA1B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA1C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA3C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA3E,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBA4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB1,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB2A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB2B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB3,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB4B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB6,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL501867,VINCRISTINE SULFATE,TUBB8,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL90555,VINCRISTINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA1A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA1B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA1C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA3C,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA3E,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBA4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB1,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB2A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB2B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB3,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB4A,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB4B,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB6,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL538943,VINORELBINE TARTRATE,TUBB8,CHEMBL2095182,INHIBITOR,Tubulin inhibitor,15,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL553025,VINORELBINE
+CHEMBL576982,QUIZARTINIB,PDGFRA,CHEMBL2095189,INHIBITOR,Platelet-derived growth factor receptor inhibitor,2,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL576982,QUIZARTINIB,PDGFRB,CHEMBL2095189,INHIBITOR,Platelet-derived growth factor receptor inhibitor,2,True,,oncology_matches_or_exceeds_max_other_phase,CHEMBL576982,QUIZARTINIB
+CHEMBL79,LIDOCAINE,SCN10A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN11A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN1A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN2A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN3A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN4A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN5A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN7A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN8A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE
+CHEMBL79,LIDOCAINE,SCN9A,CHEMBL2331043,BLOCKER,Sodium channel alpha subunit blocker,10,True,,non_oncology_indication_has_higher_phase,CHEMBL79,LIDOCAINE

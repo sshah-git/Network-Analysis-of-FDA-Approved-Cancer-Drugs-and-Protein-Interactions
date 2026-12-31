@@ -2,7 +2,7 @@
   "caveat": "Community co-membership in these results reflects shared-target overlap ONLY. It is NOT evidence of shared mechanism of action, clinical synergy, therapeutic equivalence, or clinical efficacy - two drugs can co-occur in a community by sharing one minor target among several, while two drugs with zero shared targets whose proteins sit adjacent in the PPI network (Approach B / Stage 3, not run here) are not distinguished from truly unrelated drugs by this analysis at all. P1 (approved)/phase-4 status is also NOT treated as proof that a molecule's recorded mechanism explains its cancer indication - every row below carries its indication_dominance_tier so this is visible, not assumed away (see rq2/README.md's Pilocarpine discussion).",
   "excluded_dominance_tier_for_sensitivity_variant": "non_oncology_indication_has_higher_phase",
   "n_investigational_molecules_with_tier_in_all_of_P2": 785,
-  "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": 281,
+  "n_investigational_molecules_excluded_from_P2b_sensitivity_variant": 279,
   "seeds_used": [
     0,
     1,
@@ -11,65 +11,66 @@
     4
   ],
   "parent_compound_collapse_note": "Every variant is collapsed to parent-compound identity (ChEMBL's own parent_molecule_chembl_id) before projection - e.g. OSIMERTINIB and OSIMERTINIB MESYLATE, or PEMETREXED and its salt/hydrate forms, become one node. See rq2/README.md's 'Parent-compound normalization' section.",
+  "approved_investigational_primary_mutual_exclusivity_note": "approved_primary and investigational_primary_full are asserted (in build_variants, which raises if this ever fails) to share zero parent compounds - see rq2/build_population.py's parent-level approval reclassification (rq2/README.md's 'Parent-level approval reclassification' section), which fixed 10 parent compounds that used to violate this before P1/P2 was classified at the parent-compound level.",
   "variants": {
     "approved_primary": {
-      "n_drugs": 258,
-      "n_projection_edges": 699,
-      "n_isolates": 42,
+      "n_drugs": 262,
+      "n_projection_edges": 733,
+      "n_isolates": 41,
       "louvain_n_communities_per_seed": [
-        80,
-        80,
-        80,
-        80,
-        80
+        78,
+        78,
+        78,
+        78,
+        78
       ],
       "leiden_n_communities_per_seed": [
-        80,
-        80,
-        80,
-        80,
-        80
+        78,
+        78,
+        78,
+        78,
+        78
       ],
       "louvain_modularity_per_seed": [
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8355133546774268
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228
       ],
       "leiden_modularity_per_seed": [
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8357686066400601,
-        0.8357686066400601
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228,
+        0.8332061056834228
       ],
       "leiden_seed0_community_size_distribution": {
-        "singleton_1": 42,
-        "small_2_to_5": 25,
+        "singleton_1": 41,
+        "small_2_to_5": 24,
         "medium_6_to_20": 11,
         "large_over_20": 2
       },
       "leiden_seed0_largest_communities": [
         {
           "community_id": 26,
-          "size": 28,
+          "size": 31,
           "within_community_shared_targets": [
             {
               "gene_symbol": "KIT",
-              "n_drugs_sharing_it": 12
+              "n_drugs_sharing_it": 13
             },
             {
               "gene_symbol": "FLT3",
               "n_drugs_sharing_it": 8
             },
             {
-              "gene_symbol": "ABL1",
-              "n_drugs_sharing_it": 6
+              "gene_symbol": "RET",
+              "n_drugs_sharing_it": 8
             },
             {
-              "gene_symbol": "RET",
-              "n_drugs_sharing_it": 6
+              "gene_symbol": "ABL1",
+              "n_drugs_sharing_it": 7
             },
             {
               "gene_symbol": "BRAF",
@@ -124,20 +125,16 @@
           ]
         },
         {
-          "community_id": 32,
+          "community_id": 15,
           "size": 9,
           "within_community_shared_targets": [
             {
-              "gene_symbol": "ALK",
-              "n_drugs_sharing_it": 5
+              "gene_symbol": "ESR1",
+              "n_drugs_sharing_it": 8
             },
             {
-              "gene_symbol": "MET",
-              "n_drugs_sharing_it": 4
-            },
-            {
-              "gene_symbol": "ROS1",
-              "n_drugs_sharing_it": 3
+              "gene_symbol": "ESR2",
+              "n_drugs_sharing_it": 2
             }
           ]
         },
@@ -166,12 +163,20 @@
           ]
         },
         {
-          "community_id": 15,
-          "size": 7,
+          "community_id": 42,
+          "size": 8,
           "within_community_shared_targets": [
             {
-              "gene_symbol": "ESR1",
-              "n_drugs_sharing_it": 7
+              "gene_symbol": "ALK",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "ROS1",
+              "n_drugs_sharing_it": 3
             }
           ]
         },
@@ -197,10 +202,10 @@
         }
       ],
       "louvain_stability_across_seeds": {
-        "mean_ari": 0.9934758755237099,
-        "min_ari": 0.9836896888092747,
-        "mean_nmi": 0.9984733124604583,
-        "min_nmi": 0.9961832811511458,
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
         "n_pairs": 10
       },
       "leiden_stability_across_seeds": {
@@ -215,13 +220,13 @@
         "nmi": 1.0
       },
       "parent_compound_collapse": {
-        "n_distinct_molecule_records_before_collapse": 280,
-        "n_distinct_parent_compounds_after_collapse": 258
+        "n_distinct_molecule_records_before_collapse": 294,
+        "n_distinct_parent_compounds_after_collapse": 262
       }
     },
     "approved_sensitivity_multiprotein": {
-      "n_drugs": 337,
-      "n_projection_edges": 1117,
+      "n_drugs": 341,
+      "n_projection_edges": 1173,
       "n_isolates": 42,
       "louvain_n_communities_per_seed": [
         85,
@@ -238,18 +243,18 @@
         85
       ],
       "louvain_modularity_per_seed": [
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978
       ],
       "leiden_modularity_per_seed": [
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122,
-        0.7561345217997122
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978,
+        0.7109217207991978
       ],
       "leiden_seed0_community_size_distribution": {
         "singleton_1": 42,
@@ -260,7 +265,7 @@
       "leiden_seed0_largest_communities": [
         {
           "community_id": 5,
-          "size": 44,
+          "size": 45,
           "within_community_shared_targets": [
             {
               "gene_symbol": "KDR",
@@ -268,7 +273,11 @@
             },
             {
               "gene_symbol": "KIT",
-              "n_drugs_sharing_it": 12
+              "n_drugs_sharing_it": 13
+            },
+            {
+              "gene_symbol": "PDGFRB",
+              "n_drugs_sharing_it": 11
             },
             {
               "gene_symbol": "FLT1",
@@ -276,10 +285,6 @@
             },
             {
               "gene_symbol": "FLT4",
-              "n_drugs_sharing_it": 10
-            },
-            {
-              "gene_symbol": "PDGFRB",
               "n_drugs_sharing_it": 10
             }
           ]
@@ -364,27 +369,27 @@
         },
         {
           "community_id": 32,
-          "size": 14,
+          "size": 16,
           "within_community_shared_targets": [
             {
               "gene_symbol": "TUBA1A",
-              "n_drugs_sharing_it": 14
+              "n_drugs_sharing_it": 16
             },
             {
               "gene_symbol": "TUBA1B",
-              "n_drugs_sharing_it": 14
+              "n_drugs_sharing_it": 16
             },
             {
               "gene_symbol": "TUBA1C",
-              "n_drugs_sharing_it": 14
+              "n_drugs_sharing_it": 16
             },
             {
               "gene_symbol": "TUBA3C",
-              "n_drugs_sharing_it": 14
+              "n_drugs_sharing_it": 16
             },
             {
               "gene_symbol": "TUBA3E",
-              "n_drugs_sharing_it": 14
+              "n_drugs_sharing_it": 16
             }
           ]
         },
@@ -394,7 +399,7 @@
           "within_community_shared_targets": [
             {
               "gene_symbol": "ESR1",
-              "n_drugs_sharing_it": 11
+              "n_drugs_sharing_it": 12
             },
             {
               "gene_symbol": "ESR2",
@@ -470,60 +475,60 @@
         "nmi": 1.0
       },
       "parent_compound_collapse": {
-        "n_distinct_molecule_records_before_collapse": 368,
-        "n_distinct_parent_compounds_after_collapse": 337
+        "n_distinct_molecule_records_before_collapse": 391,
+        "n_distinct_parent_compounds_after_collapse": 341
       }
     },
     "investigational_primary_full": {
-      "n_drugs": 1013,
-      "n_projection_edges": 4869,
+      "n_drugs": 999,
+      "n_projection_edges": 4586,
       "n_isolates": 179,
       "louvain_n_communities_per_seed": [
+        312,
         313,
         313,
         313,
-        314,
         313
       ],
       "leiden_n_communities_per_seed": [
-        314,
-        314,
-        314,
-        314,
-        314
+        313,
+        313,
+        313,
+        313,
+        313
       ],
       "louvain_modularity_per_seed": [
-        0.785640116658946,
-        0.7877794244603901,
-        0.7874752059639054,
-        0.7860794378545862,
-        0.7877794244603901
+        0.7958249806917145,
+        0.7962294765106646,
+        0.7962294765106646,
+        0.7962294765106646,
+        0.7962294765106646
       ],
       "leiden_modularity_per_seed": [
-        0.7880683775126066,
-        0.7880683775126066,
-        0.7880683775126066,
-        0.7880683775126066,
-        0.7880683775126066
+        0.7962294765106646,
+        0.7962294765106646,
+        0.7962294765106646,
+        0.7962294765106646,
+        0.7962294765106646
       ],
       "leiden_seed0_community_size_distribution": {
         "singleton_1": 179,
-        "small_2_to_5": 105,
+        "small_2_to_5": 104,
         "medium_6_to_20": 21,
         "large_over_20": 9
       },
       "leiden_seed0_largest_communities": [
         {
           "community_id": 1,
-          "size": 91,
+          "size": 90,
           "within_community_shared_targets": [
-            {
-              "gene_symbol": "FLT3",
-              "n_drugs_sharing_it": 25
-            },
             {
               "gene_symbol": "MET",
               "n_drugs_sharing_it": 25
+            },
+            {
+              "gene_symbol": "FLT3",
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "KDR",
@@ -531,29 +536,33 @@
             },
             {
               "gene_symbol": "KIT",
-              "n_drugs_sharing_it": 18
+              "n_drugs_sharing_it": 17
             },
             {
-              "gene_symbol": "CSF1R",
-              "n_drugs_sharing_it": 11
+              "gene_symbol": "AURKA",
+              "n_drugs_sharing_it": 10
             }
           ]
         },
         {
-          "community_id": 76,
+          "community_id": 27,
           "size": 62,
           "within_community_shared_targets": [
             {
               "gene_symbol": "EGFR",
-              "n_drugs_sharing_it": 52
+              "n_drugs_sharing_it": 49
             },
             {
               "gene_symbol": "ERBB2",
-              "n_drugs_sharing_it": 26
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "ERBB4",
-              "n_drugs_sharing_it": 6
+              "n_drugs_sharing_it": 4
+            },
+            {
+              "gene_symbol": "TOP2A",
+              "n_drugs_sharing_it": 4
             },
             {
               "gene_symbol": "ERBB3",
@@ -562,7 +571,7 @@
           ]
         },
         {
-          "community_id": 3,
+          "community_id": 5,
           "size": 37,
           "within_community_shared_targets": [
             {
@@ -584,33 +593,7 @@
           ]
         },
         {
-          "community_id": 9,
-          "size": 37,
-          "within_community_shared_targets": [
-            {
-              "gene_symbol": "CDK2",
-              "n_drugs_sharing_it": 10
-            },
-            {
-              "gene_symbol": "CDK4",
-              "n_drugs_sharing_it": 9
-            },
-            {
-              "gene_symbol": "CHEK1",
-              "n_drugs_sharing_it": 9
-            },
-            {
-              "gene_symbol": "CDK1",
-              "n_drugs_sharing_it": 8
-            },
-            {
-              "gene_symbol": "SYK",
-              "n_drugs_sharing_it": 7
-            }
-          ]
-        },
-        {
-          "community_id": 135,
+          "community_id": 134,
           "size": 36,
           "within_community_shared_targets": [
             {
@@ -636,8 +619,34 @@
           ]
         },
         {
-          "community_id": 13,
+          "community_id": 3,
           "size": 34,
+          "within_community_shared_targets": [
+            {
+              "gene_symbol": "CDK2",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "CHEK1",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CDK1",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "CDK4",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "SYK",
+              "n_drugs_sharing_it": 7
+            }
+          ]
+        },
+        {
+          "community_id": 14,
+          "size": 33,
           "within_community_shared_targets": [
             {
               "gene_symbol": "IGF1R",
@@ -645,7 +654,7 @@
             },
             {
               "gene_symbol": "ABL1",
-              "n_drugs_sharing_it": 8
+              "n_drugs_sharing_it": 7
             },
             {
               "gene_symbol": "PTK2",
@@ -662,7 +671,7 @@
           ]
         },
         {
-          "community_id": 19,
+          "community_id": 20,
           "size": 24,
           "within_community_shared_targets": [
             {
@@ -690,7 +699,7 @@
           ]
         },
         {
-          "community_id": 83,
+          "community_id": 82,
           "size": 22,
           "within_community_shared_targets": [
             {
@@ -716,7 +725,7 @@
           ]
         },
         {
-          "community_id": 205,
+          "community_id": 204,
           "size": 14,
           "within_community_shared_targets": [
             {
@@ -739,10 +748,10 @@
         }
       ],
       "louvain_stability_across_seeds": {
-        "mean_ari": 0.941579678529622,
-        "min_ari": 0.8959352600863312,
-        "mean_nmi": 0.9944707579134467,
-        "min_nmi": 0.9900805586493318,
+        "mean_ari": 0.9841185919362102,
+        "min_ari": 0.9602964798405257,
+        "mean_nmi": 0.9987523103565836,
+        "min_nmi": 0.9968807758914592,
         "n_pairs": 10
       },
       "leiden_stability_across_seeds": {
@@ -753,23 +762,23 @@
         "n_pairs": 10
       },
       "louvain_vs_leiden_agreement_seed0": {
-        "ari": 0.915001138378252,
-        "nmi": 0.9921058123114878
+        "ari": 0.9602964798405257,
+        "nmi": 0.9968807758914592
       },
       "parent_compound_collapse": {
-        "n_distinct_molecule_records_before_collapse": 1022,
-        "n_distinct_parent_compounds_after_collapse": 1013
+        "n_distinct_molecule_records_before_collapse": 1008,
+        "n_distinct_parent_compounds_after_collapse": 999
       }
     },
     "investigational_sensitivity_excl_dominant_other": {
-      "n_drugs": 738,
-      "n_projection_edges": 4193,
+      "n_drugs": 726,
+      "n_projection_edges": 3934,
       "n_isolates": 130,
       "louvain_n_communities_per_seed": [
-        216,
         215,
-        216,
-        216,
+        215,
+        215,
+        215,
         216
       ],
       "leiden_n_communities_per_seed": [
@@ -780,18 +789,18 @@
         216
       ],
       "louvain_modularity_per_seed": [
-        0.7336534945375334,
-        0.7323850094397346,
-        0.7336041566297865,
-        0.7318619761264423,
-        0.7336534945375334
+        0.7396657591055996,
+        0.7408845519882389,
+        0.7429206259850102,
+        0.7426210274859569,
+        0.7429637233670755
       ],
       "leiden_modularity_per_seed": [
-        0.7329885796318493,
-        0.7341363881393522,
-        0.7335519164921721,
-        0.7336534945375334,
-        0.7331637666524781
+        0.743448508043302,
+        0.7429637233670755,
+        0.7436818507428085,
+        0.7429637233670755,
+        0.7429637233670755
       ],
       "leiden_seed0_community_size_distribution": {
         "singleton_1": 130,
@@ -802,45 +811,45 @@
       "leiden_seed0_largest_communities": [
         {
           "community_id": 1,
-          "size": 99,
+          "size": 80,
           "within_community_shared_targets": [
             {
               "gene_symbol": "FLT3",
-              "n_drugs_sharing_it": 25
-            },
-            {
-              "gene_symbol": "MET",
-              "n_drugs_sharing_it": 25
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "KDR",
-              "n_drugs_sharing_it": 20
+              "n_drugs_sharing_it": 17
             },
             {
               "gene_symbol": "KIT",
-              "n_drugs_sharing_it": 18
+              "n_drugs_sharing_it": 17
+            },
+            {
+              "gene_symbol": "AURKA",
+              "n_drugs_sharing_it": 10
             },
             {
               "gene_symbol": "CSF1R",
-              "n_drugs_sharing_it": 11
+              "n_drugs_sharing_it": 10
             }
           ]
         },
         {
-          "community_id": 24,
-          "size": 62,
+          "community_id": 25,
+          "size": 59,
           "within_community_shared_targets": [
             {
               "gene_symbol": "EGFR",
-              "n_drugs_sharing_it": 52
+              "n_drugs_sharing_it": 49
             },
             {
               "gene_symbol": "ERBB2",
-              "n_drugs_sharing_it": 26
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "ERBB4",
-              "n_drugs_sharing_it": 6
+              "n_drugs_sharing_it": 4
             },
             {
               "gene_symbol": "ERBB3",
@@ -849,7 +858,7 @@
           ]
         },
         {
-          "community_id": 65,
+          "community_id": 66,
           "size": 36,
           "within_community_shared_targets": [
             {
@@ -876,7 +885,7 @@
         },
         {
           "community_id": 6,
-          "size": 28,
+          "size": 27,
           "within_community_shared_targets": [
             {
               "gene_symbol": "IGF1R",
@@ -884,7 +893,7 @@
             },
             {
               "gene_symbol": "ABL1",
-              "n_drugs_sharing_it": 7
+              "n_drugs_sharing_it": 6
             },
             {
               "gene_symbol": "ALK",
@@ -901,7 +910,33 @@
           ]
         },
         {
-          "community_id": 8,
+          "community_id": 21,
+          "size": 26,
+          "within_community_shared_targets": [
+            {
+              "gene_symbol": "MET",
+              "n_drugs_sharing_it": 22
+            },
+            {
+              "gene_symbol": "AXL",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "KDR",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "MST1R",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "TEK",
+              "n_drugs_sharing_it": 3
+            }
+          ]
+        },
+        {
+          "community_id": 7,
           "size": 24,
           "within_community_shared_targets": [
             {
@@ -929,33 +964,7 @@
           ]
         },
         {
-          "community_id": 22,
-          "size": 22,
-          "within_community_shared_targets": [
-            {
-              "gene_symbol": "CDK2",
-              "n_drugs_sharing_it": 10
-            },
-            {
-              "gene_symbol": "CDK4",
-              "n_drugs_sharing_it": 9
-            },
-            {
-              "gene_symbol": "CHEK1",
-              "n_drugs_sharing_it": 9
-            },
-            {
-              "gene_symbol": "CDK1",
-              "n_drugs_sharing_it": 8
-            },
-            {
-              "gene_symbol": "CDK9",
-              "n_drugs_sharing_it": 6
-            }
-          ]
-        },
-        {
-          "community_id": 30,
+          "community_id": 31,
           "size": 22,
           "within_community_shared_targets": [
             {
@@ -981,6 +990,32 @@
           ]
         },
         {
+          "community_id": 23,
+          "size": 20,
+          "within_community_shared_targets": [
+            {
+              "gene_symbol": "CDK2",
+              "n_drugs_sharing_it": 10
+            },
+            {
+              "gene_symbol": "CHEK1",
+              "n_drugs_sharing_it": 9
+            },
+            {
+              "gene_symbol": "CDK1",
+              "n_drugs_sharing_it": 8
+            },
+            {
+              "gene_symbol": "CDK4",
+              "n_drugs_sharing_it": 7
+            },
+            {
+              "gene_symbol": "CDK9",
+              "n_drugs_sharing_it": 6
+            }
+          ]
+        },
+        {
           "community_id": 12,
           "size": 15,
           "within_community_shared_targets": [
@@ -1001,111 +1036,89 @@
               "n_drugs_sharing_it": 3
             }
           ]
-        },
-        {
-          "community_id": 132,
-          "size": 13,
-          "within_community_shared_targets": [
-            {
-              "gene_symbol": "PIK3CD",
-              "n_drugs_sharing_it": 8
-            },
-            {
-              "gene_symbol": "PIK3CB",
-              "n_drugs_sharing_it": 5
-            },
-            {
-              "gene_symbol": "PIK3CA",
-              "n_drugs_sharing_it": 3
-            },
-            {
-              "gene_symbol": "PIK3CG",
-              "n_drugs_sharing_it": 2
-            }
-          ]
         }
       ],
       "louvain_stability_across_seeds": {
-        "mean_ari": 0.8634391974805784,
-        "min_ari": 0.7606122117262365,
-        "mean_nmi": 0.9829192579525131,
-        "min_nmi": 0.9690564804961134,
+        "mean_ari": 0.8671839095622567,
+        "min_ari": 0.7348282917432148,
+        "mean_nmi": 0.981477022061147,
+        "min_nmi": 0.9632552691890593,
         "n_pairs": 10
       },
       "leiden_stability_across_seeds": {
-        "mean_ari": 0.9152931700327736,
-        "min_ari": 0.8108469596434021,
-        "mean_nmi": 0.989951325591437,
-        "min_nmi": 0.9807561818687854,
+        "mean_ari": 0.8961966804003513,
+        "min_ari": 0.8136598810784281,
+        "mean_nmi": 0.9899084356028919,
+        "min_nmi": 0.9809396226927993,
         "n_pairs": 10
       },
       "louvain_vs_leiden_agreement_seed0": {
-        "ari": 0.9484969702773454,
-        "nmi": 0.9930039232080027
+        "ari": 0.9129458022821857,
+        "nmi": 0.9837175141493683
       },
       "parent_compound_collapse": {
-        "n_distinct_molecule_records_before_collapse": 741,
-        "n_distinct_parent_compounds_after_collapse": 738
+        "n_distinct_molecule_records_before_collapse": 729,
+        "n_distinct_parent_compounds_after_collapse": 726
       }
     },
     "investigational_sensitivity_multiprotein": {
-      "n_drugs": 1253,
-      "n_projection_edges": 9149,
+      "n_drugs": 1230,
+      "n_projection_edges": 8589,
       "n_isolates": 156,
       "louvain_n_communities_per_seed": [
-        304,
-        304,
-        304,
-        304,
-        304
+        303,
+        303,
+        303,
+        302,
+        303
       ],
       "leiden_n_communities_per_seed": [
-        304,
-        304,
-        304,
-        304,
-        304
+        303,
+        303,
+        303,
+        303,
+        303
       ],
       "louvain_modularity_per_seed": [
-        0.5343418212467426,
-        0.5343418212467426,
-        0.5343418212467426,
-        0.5343556023049721,
-        0.5343418212467426
+        0.5487066620912057,
+        0.5483230645757933,
+        0.5487066620912057,
+        0.5486576938635718,
+        0.5487066620912057
       ],
       "leiden_modularity_per_seed": [
-        0.5343418212467426,
-        0.5343556023049721,
-        0.5343556023049721,
-        0.5343556023049721,
-        0.5343556023049721
+        0.5487066620912057,
+        0.5487066620912057,
+        0.5487066620912057,
+        0.5487066620912057,
+        0.5487066620912057
       ],
       "leiden_seed0_community_size_distribution": {
         "singleton_1": 156,
         "small_2_to_5": 114,
-        "medium_6_to_20": 23,
+        "medium_6_to_20": 22,
         "large_over_20": 11
       },
       "leiden_seed0_largest_communities": [
         {
           "community_id": 1,
-          "size": 129,
+          "size": 126,
           "within_community_shared_targets": [
             {
               "gene_symbol": "KDR",
-              "n_drugs_sharing_it": 45
+              "n_drugs_sharing_it": 44
             },
             {
               "gene_symbol": "FLT4",
-              "n_drugs_sharing_it": 29
+              "n_drugs_sharing_it": 28
             },
             {
               "gene_symbol": "FLT1",
-              "n_drugs_sharing_it": 27
+              "n_drugs_sharing_it": 26
             },
             {
               "gene_symbol": "FLT3",
-              "n_drugs_sharing_it": 25
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "MET",
@@ -1114,16 +1127,16 @@
           ]
         },
         {
-          "community_id": 27,
-          "size": 87,
+          "community_id": 86,
+          "size": 84,
           "within_community_shared_targets": [
             {
               "gene_symbol": "EGFR",
-              "n_drugs_sharing_it": 53
+              "n_drugs_sharing_it": 50
             },
             {
               "gene_symbol": "ERBB2",
-              "n_drugs_sharing_it": 26
+              "n_drugs_sharing_it": 24
             },
             {
               "gene_symbol": "ERBB3",
@@ -1134,40 +1147,40 @@
               "n_drugs_sharing_it": 8
             },
             {
-              "gene_symbol": "ERBB4",
-              "n_drugs_sharing_it": 8
+              "gene_symbol": "BTK",
+              "n_drugs_sharing_it": 7
             }
           ]
         },
         {
           "community_id": 9,
-          "size": 59,
+          "size": 56,
           "within_community_shared_targets": [
             {
               "gene_symbol": "TUBB",
-              "n_drugs_sharing_it": 58
+              "n_drugs_sharing_it": 55
             },
             {
               "gene_symbol": "TUBB1",
-              "n_drugs_sharing_it": 58
+              "n_drugs_sharing_it": 55
             },
             {
               "gene_symbol": "TUBB2A",
-              "n_drugs_sharing_it": 58
+              "n_drugs_sharing_it": 55
             },
             {
               "gene_symbol": "TUBB2B",
-              "n_drugs_sharing_it": 58
+              "n_drugs_sharing_it": 55
             },
             {
               "gene_symbol": "TUBB3",
-              "n_drugs_sharing_it": 58
+              "n_drugs_sharing_it": 55
             }
           ]
         },
         {
           "community_id": 14,
-          "size": 58,
+          "size": 55,
           "within_community_shared_targets": [
             {
               "gene_symbol": "CDK2",
@@ -1178,21 +1191,21 @@
               "n_drugs_sharing_it": 13
             },
             {
-              "gene_symbol": "CDK4",
-              "n_drugs_sharing_it": 13
-            },
-            {
               "gene_symbol": "AKT2",
               "n_drugs_sharing_it": 12
             },
             {
               "gene_symbol": "AKT3",
               "n_drugs_sharing_it": 12
+            },
+            {
+              "gene_symbol": "CDK1",
+              "n_drugs_sharing_it": 12
             }
           ]
         },
         {
-          "community_id": 68,
+          "community_id": 67,
           "size": 48,
           "within_community_shared_targets": [
             {
@@ -1218,7 +1231,7 @@
           ]
         },
         {
-          "community_id": 41,
+          "community_id": 40,
           "size": 45,
           "within_community_shared_targets": [
             {
@@ -1266,7 +1279,7 @@
           ]
         },
         {
-          "community_id": 101,
+          "community_id": 100,
           "size": 37,
           "within_community_shared_targets": [
             {
@@ -1318,36 +1331,44 @@
           ]
         },
         {
-          "community_id": 26,
-          "size": 24,
+          "community_id": 23,
+          "size": 23,
           "within_community_shared_targets": [
             {
-              "gene_symbol": "TOP1",
-              "n_drugs_sharing_it": 17
+              "gene_symbol": "PTGS2",
+              "n_drugs_sharing_it": 16
             },
             {
-              "gene_symbol": "TOP2A",
-              "n_drugs_sharing_it": 8
+              "gene_symbol": "PTGS1",
+              "n_drugs_sharing_it": 11
             },
             {
-              "gene_symbol": "TOP2B",
-              "n_drugs_sharing_it": 4
+              "gene_symbol": "PPARG",
+              "n_drugs_sharing_it": 6
+            },
+            {
+              "gene_symbol": "ALOX5",
+              "n_drugs_sharing_it": 3
+            },
+            {
+              "gene_symbol": "TRPV1",
+              "n_drugs_sharing_it": 2
             }
           ]
         }
       ],
       "louvain_stability_across_seeds": {
-        "mean_ari": 0.9978961985632558,
-        "min_ari": 0.9947404964081397,
-        "mean_nmi": 0.9996073829251365,
-        "min_nmi": 0.9990184573128411,
+        "mean_ari": 0.9967292617187006,
+        "min_ari": 0.9918271706724733,
+        "mean_nmi": 0.9992269606516938,
+        "min_nmi": 0.9980668164562605,
         "n_pairs": 10
       },
       "leiden_stability_across_seeds": {
-        "mean_ari": 0.9978961985632558,
-        "min_ari": 0.9947404964081397,
-        "mean_nmi": 0.9996073829251365,
-        "min_nmi": 0.9990184573128411,
+        "mean_ari": 1.0,
+        "min_ari": 1.0,
+        "mean_nmi": 1.0,
+        "min_nmi": 1.0,
         "n_pairs": 10
       },
       "louvain_vs_leiden_agreement_seed0": {
@@ -1355,8 +1376,8 @@
         "nmi": 1.0
       },
       "parent_compound_collapse": {
-        "n_distinct_molecule_records_before_collapse": 1268,
-        "n_distinct_parent_compounds_after_collapse": 1253
+        "n_distinct_molecule_records_before_collapse": 1245,
+        "n_distinct_parent_compounds_after_collapse": 1230
       }
     }
   }

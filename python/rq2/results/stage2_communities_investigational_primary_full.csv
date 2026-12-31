@@ -1,1014 +1,1000 @@
 molecule_chembl_id,molecule_name,degree_in_projection,louvain_community_seed0,leiden_community_seed0,indication_dominance_tier
 CHEMBL1007,GONADORELIN,3,0,0,oncology_matches_or_exceeds_max_other_phase
-CHEMBL101253,VATALANIB,25,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1014,CANDESARTAN CILEXETIL,1,2,2,non_oncology_indication_has_higher_phase
-CHEMBL1017,TELMISARTAN,1,2,2,non_oncology_indication_has_higher_phase
-CHEMBL103,PROGESTERONE,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1042,CHOLECALCIFEROL,7,4,4,non_oncology_indication_has_higher_phase
-CHEMBL105442,CI-1040,11,5,5,oncology_only
-CHEMBL1064,SIMVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL1072,BUMETANIDE,2,7,7,non_oncology_indication_has_higher_phase
-CHEMBL107430,NRX195183,1,8,8,oncology_only
-CHEMBL1078178,MOMELOTINIB,11,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1086218,VALSPODAR,3,10,10,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1089636,ANG1005,0,11,11,oncology_only
-CHEMBL109,VALPROIC ACID,0,12,12,non_oncology_indication_has_higher_phase
+CHEMBL101253,VATALANIB,24,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1014,CANDESARTAN CILEXETIL,1,2,4,non_oncology_indication_has_higher_phase
+CHEMBL1017,TELMISARTAN,1,2,4,non_oncology_indication_has_higher_phase
+CHEMBL103,PROGESTERONE,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1042,CHOLECALCIFEROL,7,4,6,non_oncology_indication_has_higher_phase
+CHEMBL105442,CI-1040,10,5,7,oncology_only
+CHEMBL1064,SIMVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL1072,BUMETANIDE,2,7,9,non_oncology_indication_has_higher_phase
+CHEMBL107430,NRX195183,1,8,10,oncology_only
+CHEMBL1078178,MOMELOTINIB,10,9,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1086218,VALSPODAR,3,10,11,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1089636,ANG1005,0,11,12,oncology_only
+CHEMBL109,VALPROIC ACID,0,12,13,non_oncology_indication_has_higher_phase
 CHEMBL1090479,GSK-1070916,8,1,1,oncology_only
-CHEMBL1091644,LINSITINIB,17,13,13,oncology_only
-CHEMBL1095097,EPLERENONE,2,14,14,non_oncology_indication_has_higher_phase
-CHEMBL1097999,E-6201,11,5,5,non_oncology_indication_has_higher_phase
-CHEMBL1098,BUPIVACAINE,0,15,15,non_oncology_indication_has_higher_phase
-CHEMBL11,IMIPRAMINE,6,16,16,non_oncology_indication_has_higher_phase
-CHEMBL112,ACETAMINOPHEN,1,17,17,non_oncology_indication_has_higher_phase
-CHEMBL1130,DOXIFLURIDINE,2,18,18,oncology_only
-CHEMBL113051,GIMATECAN,16,19,19,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1138,EZETIMIBE,0,20,20,non_oncology_indication_has_higher_phase
-CHEMBL1144,PRAVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL1159650,CLOBETASOL PROPIONATE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1161,MOMETASONE FUROATE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1162,NORETHINDRONE,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1164729,FEBUXOSTAT,0,21,21,non_oncology_indication_has_higher_phase
-CHEMBL1172,DESLORATADINE,5,22,22,non_oncology_indication_has_higher_phase
-CHEMBL1181731,TEGLARINAD,1,23,23,oncology_only
-CHEMBL1181829,RSM-932A CATION,0,24,24,oncology_only
-CHEMBL1186579,METHYLNALTREXONE,4,25,25,non_oncology_indication_has_higher_phase
-CHEMBL1186894,AMRUBICIN,4,26,26,oncology_only
-CHEMBL1200436,OXANDROLONE,11,3,3,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200500,BECLOMETHASONE DIPROPIONATE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1200622,PARICALCITOL,7,4,4,non_oncology_indication_has_higher_phase
-CHEMBL1200645,ETOPOSIDE PHOSPHATE,4,26,26,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200666,CALCIPOTRIENE,7,4,4,non_oncology_indication_has_higher_phase
-CHEMBL1200694,SEVOFLURANE,0,27,27,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1200761,CHLOROTRIANISENE,1,28,28,oncology_only
-CHEMBL1200810,DOXERCALCIFEROL,7,4,4,non_oncology_indication_has_higher_phase
-CHEMBL1200826,LITHIUM CARBONATE,0,29,29,non_oncology_indication_has_higher_phase
-CHEMBL1200907,TRILOSTANE,0,30,30,non_oncology_indication_has_higher_phase
-CHEMBL1200989,ALCLOMETASONE DIPROPIONATE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1201010,FLUDROCORTISONE ACETATE,2,14,14,non_oncology_indication_has_higher_phase
-CHEMBL1201146,NORETHINDRONE ACETATE,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1201148,MEPREDNISONE,15,3,3,oncology_only
-CHEMBL1201192,ARMODAFINIL,4,16,16,non_oncology_indication_has_higher_phase
-CHEMBL1201414,TINZAPARIN SODIUM,5,31,31,non_oncology_indication_has_higher_phase
-CHEMBL1201460,DALTEPARIN SODIUM,5,31,31,non_oncology_indication_has_higher_phase
-CHEMBL1201476,ENOXAPARIN SODIUM,5,31,31,non_oncology_indication_has_higher_phase
-CHEMBL1201496,INSULIN ASPART,4,13,13,non_oncology_indication_has_higher_phase
-CHEMBL1201497,INSULIN GLARGINE,4,13,13,non_oncology_indication_has_higher_phase
-CHEMBL1201509,"GONADOTROPIN, CHORIONIC",0,32,32,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1201515,PEGVISOMANT,0,33,33,non_oncology_indication_has_higher_phase
-CHEMBL1201532,THYROTROPIN,0,34,34,oncology_only
-CHEMBL1201565,EPOETIN ALFA,1,35,35,non_oncology_indication_has_higher_phase
-CHEMBL1201570,ANAKINRA,0,36,36,non_oncology_indication_has_higher_phase
-CHEMBL1201571,ALEFACEPT,1,37,37,non_oncology_indication_has_higher_phase
-CHEMBL1201572,ETANERCEPT,3,38,38,non_oncology_indication_has_higher_phase
-CHEMBL1201574,ONABOTULINUMTOXINA,0,39,39,non_oncology_indication_has_higher_phase
-CHEMBL1201580,ADALIMUMAB,3,38,38,non_oncology_indication_has_higher_phase
-CHEMBL1201581,INFLIXIMAB,3,38,38,non_oncology_indication_has_higher_phase
-CHEMBL1201589,OMALIZUMAB,0,40,40,non_oncology_indication_has_higher_phase
-CHEMBL1201593,ALTEPLASE,0,41,41,non_oncology_indication_has_higher_phase
-CHEMBL1201604,TOSITUMOMAB,9,42,42,oncology_only
-CHEMBL1201619,APROTININ,2,43,43,non_oncology_indication_has_higher_phase
-CHEMBL1201657,HEPARIN SODIUM,5,31,31,non_oncology_indication_has_higher_phase
-CHEMBL1201666,LEPIRUDIN,1,43,43,non_oncology_indication_has_higher_phase
-CHEMBL1201668,NESIRITIDE,0,44,44,non_oncology_indication_has_higher_phase
-CHEMBL1201753,PITAVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL1201774,SAPROPTERIN,0,45,45,non_oncology_indication_has_higher_phase
-CHEMBL1201821,PALIFERMIN,7,1,46,non_oncology_indication_has_higher_phase
+CHEMBL1091644,LINSITINIB,17,13,14,oncology_only
+CHEMBL1095097,EPLERENONE,2,14,15,non_oncology_indication_has_higher_phase
+CHEMBL1097999,E-6201,10,5,7,non_oncology_indication_has_higher_phase
+CHEMBL1098,BUPIVACAINE,0,15,16,non_oncology_indication_has_higher_phase
+CHEMBL11,IMIPRAMINE,6,16,17,non_oncology_indication_has_higher_phase
+CHEMBL112,ACETAMINOPHEN,1,17,18,non_oncology_indication_has_higher_phase
+CHEMBL1130,DOXIFLURIDINE,2,18,19,oncology_only
+CHEMBL113051,GIMATECAN,16,19,20,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1138,EZETIMIBE,0,20,21,non_oncology_indication_has_higher_phase
+CHEMBL1144,PRAVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL1159650,CLOBETASOL PROPIONATE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1161,MOMETASONE FUROATE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1162,NORETHINDRONE,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1164729,FEBUXOSTAT,0,21,22,non_oncology_indication_has_higher_phase
+CHEMBL1172,DESLORATADINE,5,22,23,non_oncology_indication_has_higher_phase
+CHEMBL1181731,TEGLARINAD,1,23,24,oncology_only
+CHEMBL1181829,RSM-932A CATION,0,24,25,oncology_only
+CHEMBL1186579,METHYLNALTREXONE,4,25,26,non_oncology_indication_has_higher_phase
+CHEMBL1186894,AMRUBICIN,3,26,27,oncology_only
+CHEMBL1200436,OXANDROLONE,11,3,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1200500,BECLOMETHASONE DIPROPIONATE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1200622,PARICALCITOL,7,4,6,non_oncology_indication_has_higher_phase
+CHEMBL1200645,ETOPOSIDE PHOSPHATE,3,26,27,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1200666,CALCIPOTRIENE,7,4,6,non_oncology_indication_has_higher_phase
+CHEMBL1200694,SEVOFLURANE,0,27,28,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1200761,CHLOROTRIANISENE,1,28,29,oncology_only
+CHEMBL1200810,DOXERCALCIFEROL,7,4,6,non_oncology_indication_has_higher_phase
+CHEMBL1200826,LITHIUM CARBONATE,0,29,30,non_oncology_indication_has_higher_phase
+CHEMBL1200907,TRILOSTANE,0,30,31,non_oncology_indication_has_higher_phase
+CHEMBL1200989,ALCLOMETASONE DIPROPIONATE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1201010,FLUDROCORTISONE ACETATE,2,14,15,non_oncology_indication_has_higher_phase
+CHEMBL1201146,NORETHINDRONE ACETATE,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1201148,MEPREDNISONE,15,3,5,oncology_only
+CHEMBL1201192,ARMODAFINIL,4,16,17,non_oncology_indication_has_higher_phase
+CHEMBL1201414,TINZAPARIN SODIUM,5,31,32,non_oncology_indication_has_higher_phase
+CHEMBL1201460,DALTEPARIN SODIUM,5,31,32,non_oncology_indication_has_higher_phase
+CHEMBL1201476,ENOXAPARIN SODIUM,5,31,32,non_oncology_indication_has_higher_phase
+CHEMBL1201496,INSULIN ASPART,4,13,14,non_oncology_indication_has_higher_phase
+CHEMBL1201497,INSULIN GLARGINE,4,13,14,non_oncology_indication_has_higher_phase
+CHEMBL1201509,"GONADOTROPIN, CHORIONIC",0,32,33,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1201515,PEGVISOMANT,0,33,34,non_oncology_indication_has_higher_phase
+CHEMBL1201532,THYROTROPIN,0,34,35,oncology_only
+CHEMBL1201565,EPOETIN ALFA,1,35,36,non_oncology_indication_has_higher_phase
+CHEMBL1201570,ANAKINRA,0,36,37,non_oncology_indication_has_higher_phase
+CHEMBL1201571,ALEFACEPT,1,37,38,non_oncology_indication_has_higher_phase
+CHEMBL1201572,ETANERCEPT,3,38,39,non_oncology_indication_has_higher_phase
+CHEMBL1201574,ONABOTULINUMTOXINA,0,39,40,non_oncology_indication_has_higher_phase
+CHEMBL1201580,ADALIMUMAB,3,38,39,non_oncology_indication_has_higher_phase
+CHEMBL1201581,INFLIXIMAB,3,38,39,non_oncology_indication_has_higher_phase
+CHEMBL1201589,OMALIZUMAB,0,40,41,non_oncology_indication_has_higher_phase
+CHEMBL1201593,ALTEPLASE,0,41,42,non_oncology_indication_has_higher_phase
+CHEMBL1201604,TOSITUMOMAB,9,42,43,oncology_only
+CHEMBL1201619,APROTININ,2,43,44,non_oncology_indication_has_higher_phase
+CHEMBL1201657,HEPARIN SODIUM,5,31,32,non_oncology_indication_has_higher_phase
+CHEMBL1201666,LEPIRUDIN,1,43,44,non_oncology_indication_has_higher_phase
+CHEMBL1201668,NESIRITIDE,0,44,45,non_oncology_indication_has_higher_phase
+CHEMBL1201753,PITAVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL1201774,SAPROPTERIN,0,45,46,non_oncology_indication_has_higher_phase
+CHEMBL1201821,PALIFERMIN,7,1,2,non_oncology_indication_has_higher_phase
 CHEMBL1201823,ABATACEPT,1,46,47,non_oncology_indication_has_higher_phase
 CHEMBL1201825,RANIBIZUMAB,3,47,48,non_oncology_indication_has_higher_phase
 CHEMBL1201828,ECULIZUMAB,1,48,49,non_oncology_indication_has_higher_phase
 CHEMBL1201832,ROMIPLOSTIM,2,49,50,non_oncology_indication_has_higher_phase
-CHEMBL1201833,GOLIMUMAB,3,38,38,non_oncology_indication_has_higher_phase
+CHEMBL1201833,GOLIMUMAB,3,38,39,non_oncology_indication_has_higher_phase
 CHEMBL1201834,CANAKINUMAB,1,50,51,non_oncology_indication_has_higher_phase
 CHEMBL1206245,BRICICLIB,0,51,52,oncology_only
 CHEMBL121,ROSIGLITAZONE,5,52,53,non_oncology_indication_has_higher_phase
 CHEMBL122,ROFECOXIB,4,53,54,non_oncology_indication_has_higher_phase
 CHEMBL1230165,SILMITASERTIB,0,54,55,non_oncology_indication_has_higher_phase
-CHEMBL1230609,FORETINIB,58,1,1,oncology_only
+CHEMBL1230609,FORETINIB,57,1,1,oncology_only
 CHEMBL1231,OXYBUTYNIN,3,55,56,non_oncology_indication_has_higher_phase
-CHEMBL1231124,AZD-1480,7,9,9,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1231124,AZD-1480,6,9,3,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1233528,VOLASERTIB,6,56,57,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1234354,PF-04691502,21,57,58,oncology_only
 CHEMBL1236107,SGX-523,25,1,1,oncology_only
-CHEMBL1236682,REFAMETINIB,11,5,5,oncology_only
+CHEMBL1236682,REFAMETINIB,10,5,7,oncology_only
 CHEMBL1236962,OMIPALISIB,21,57,58,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1237022,TOCILIZUMAB,1,58,59,non_oncology_indication_has_higher_phase
-CHEMBL1237044,TRAMADOL,4,25,25,non_oncology_indication_has_higher_phase
-CHEMBL124162,CAMPTOTHECIN-20-O-PROPIONATE,16,19,19,oncology_only
-CHEMBL124660,TANDUTINIB,35,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1237044,TRAMADOL,4,25,26,non_oncology_indication_has_higher_phase
+CHEMBL124162,CAMPTOTHECIN-20-O-PROPIONATE,16,19,20,oncology_only
+CHEMBL124660,TANDUTINIB,34,1,1,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1256786,FORMOTEROL,2,59,60,non_oncology_indication_has_higher_phase
 CHEMBL1258517,PKI-179,24,57,58,oncology_only
-CHEMBL1276308,MIFEPRISTONE,25,3,3,non_oncology_indication_has_higher_phase
+CHEMBL1276308,MIFEPRISTONE,25,3,5,non_oncology_indication_has_higher_phase
 CHEMBL1277072,HENATINIB,20,1,1,oncology_only
-CHEMBL1278146,FAMITINIB,51,1,1,oncology_only
+CHEMBL1278146,FAMITINIB,50,1,1,oncology_only
 CHEMBL1286,LEVETIRACETAM,1,60,61,non_oncology_indication_has_higher_phase
 CHEMBL1324,TOLCAPONE,1,61,62,non_oncology_indication_has_higher_phase
-CHEMBL1370,BUDESONIDE,15,3,3,non_oncology_indication_has_higher_phase
+CHEMBL1370,BUDESONIDE,15,3,5,non_oncology_indication_has_higher_phase
 CHEMBL1372,OXIGLUTATIONE,0,62,63,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1373,MODAFINIL,4,16,16,non_oncology_indication_has_higher_phase
-CHEMBL1389,LEVONORGESTREL,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1393,SPIRONOLACTONE,2,14,14,non_oncology_indication_has_higher_phase
-CHEMBL139835,CYPROTERONE ACETATE,35,3,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1373,MODAFINIL,4,16,17,non_oncology_indication_has_higher_phase
+CHEMBL1389,LEVONORGESTREL,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1393,SPIRONOLACTONE,2,14,15,non_oncology_indication_has_higher_phase
+CHEMBL139835,CYPROTERONE ACETATE,35,3,5,oncology_matches_or_exceeds_max_other_phase
 CHEMBL142703,VILDAGLIPTIN,2,63,64,non_oncology_indication_has_higher_phase
 CHEMBL1431,METFORMIN,0,64,65,non_oncology_indication_has_higher_phase
 CHEMBL1433,DOXYCYCLINE ANHYDROUS,2,65,66,non_oncology_indication_has_higher_phase
-CHEMBL1451,TRIAMCINOLONE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL146032,LONAPRISAN,11,3,3,oncology_only
+CHEMBL1451,TRIAMCINOLONE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL146032,LONAPRISAN,11,3,5,oncology_only
 CHEMBL1465,PHENPROCOUMON,1,66,67,non_oncology_indication_has_higher_phase
 CHEMBL1472,PROTIRELIN,0,67,68,non_oncology_indication_has_higher_phase
-CHEMBL1473,FLUTICASONE PROPIONATE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL14762,SELICICLIB,9,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1479,DANAZOL,21,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1487,ATORVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL1496,ROSUVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL1501,FLUOCINONIDE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL1504,TRIAMCINOLONE ACETONIDE,15,3,3,non_oncology_indication_has_higher_phase
+CHEMBL1473,FLUTICASONE PROPIONATE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL14762,SELICICLIB,9,9,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1479,DANAZOL,21,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1487,ATORVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL1496,ROSUVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL1501,FLUOCINONIDE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL1504,TRIAMCINOLONE ACETONIDE,15,3,5,non_oncology_indication_has_higher_phase
 CHEMBL1512580,XALIPRODEN,0,68,69,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1515,METHIMAZOLE,0,69,70,non_oncology_indication_has_higher_phase
 CHEMBL1535,HYDROXYCHLOROQUINE,9,70,71,non_oncology_indication_has_higher_phase
-CHEMBL1536,ERGOCALCIFEROL,7,4,4,non_oncology_indication_has_higher_phase
+CHEMBL1536,ERGOCALCIFEROL,7,4,6,non_oncology_indication_has_higher_phase
 CHEMBL1542,AZATHIOPRINE,0,71,72,non_oncology_indication_has_higher_phase
 CHEMBL1551,URSODIOL,1,72,73,non_oncology_indication_has_higher_phase
 CHEMBL1560,CAPTOPRIL,0,73,74,non_oncology_indication_has_higher_phase
 CHEMBL160,CYCLOSPORINE,0,74,75,non_oncology_indication_has_higher_phase
-CHEMBL1614701,SELUMETINIB,11,5,5,non_oncology_indication_has_higher_phase
-CHEMBL1614707,MUBRITINIB,25,75,76,oncology_only
-CHEMBL1614710,OSI-930,17,1,1,oncology_only
-CHEMBL1614713,CC-401,0,76,77,oncology_only
-CHEMBL1614725,TAK-285,61,75,76,oncology_only
-CHEMBL1614766,RO-4987655,11,5,5,oncology_only
-CHEMBL1615025,TAK-733,11,5,5,oncology_only
-CHEMBL1628227,DOXEPIN,5,22,22,non_oncology_indication_has_higher_phase
-CHEMBL1628688,ZIBOTENTAN,2,77,78,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1643,RIBAVIRIN,0,78,79,non_oncology_indication_has_higher_phase
-CHEMBL1645462,AC-480,61,75,76,oncology_only
-CHEMBL1650595,AR-12,1,9,9,oncology_only
-CHEMBL169896,OSI-7904,2,18,18,oncology_only
-CHEMBL17157,TERFENADINE,5,22,22,non_oncology_indication_has_higher_phase
-CHEMBL1716091,SDX-101,0,79,80,oncology_only
-CHEMBL1721885,SU-014813,34,1,1,oncology_only
-CHEMBL1730601,GIMERACIL,1,80,81,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1614707,MUBRITINIB,23,26,27,oncology_only
+CHEMBL1614710,OSI-930,16,1,1,oncology_only
+CHEMBL1614713,CC-401,0,75,76,oncology_only
+CHEMBL1614725,TAK-285,58,26,27,oncology_only
+CHEMBL1614766,RO-4987655,10,5,7,oncology_only
+CHEMBL1615025,TAK-733,10,5,7,oncology_only
+CHEMBL1628227,DOXEPIN,5,22,23,non_oncology_indication_has_higher_phase
+CHEMBL1628688,ZIBOTENTAN,2,76,77,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1643,RIBAVIRIN,0,77,78,non_oncology_indication_has_higher_phase
+CHEMBL1645462,AC-480,58,26,27,oncology_only
+CHEMBL1650595,AR-12,1,9,3,oncology_only
+CHEMBL169896,OSI-7904,2,18,19,oncology_only
+CHEMBL17157,TERFENADINE,5,22,23,non_oncology_indication_has_higher_phase
+CHEMBL1716091,SDX-101,0,78,79,oncology_only
+CHEMBL1721885,SU-014813,33,1,1,oncology_only
+CHEMBL1730601,GIMERACIL,1,79,80,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1738697,PF-00337210,20,1,1,oncology_only
-CHEMBL1738757,REBASTINIB,10,1,13,oncology_only
+CHEMBL1738757,REBASTINIB,9,13,14,oncology_only
 CHEMBL1738758,ONVANSERTIB,6,56,57,oncology_only
-CHEMBL1738889,ENOBOSARM,11,3,3,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1742981,ABAGOVOMAB,2,81,82,oncology_only
-CHEMBL1742984,AMATUXIMAB,3,82,83,oncology_only
-CHEMBL1742991,BENRALIZUMAB,0,83,84,non_oncology_indication_has_higher_phase
-CHEMBL1742998,CANTUZUMAB RAVTANSINE,5,84,85,oncology_only
-CHEMBL1742999,CARLUMAB,0,85,86,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743000,CITATUZUMAB BOGATOX,6,82,83,oncology_only
-CHEMBL1743001,CIXUTUMUMAB,15,13,13,oncology_only
-CHEMBL1743003,CONATUMUMAB,4,86,87,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743005,DACETUZUMAB,6,87,88,oncology_only
-CHEMBL1743006,DALOTUZUMAB,15,13,13,oncology_only
-CHEMBL1743008,DROZITUMAB,4,86,87,oncology_only
-CHEMBL1743013,ENSITUXIMAB,2,88,89,oncology_only
-CHEMBL1743016,FARLETUZUMAB,1,89,90,oncology_only
-CHEMBL1743018,FICLATUZUMAB,1,90,91,oncology_only
-CHEMBL1743019,FIGITUMUMAB,15,13,13,oncology_only
-CHEMBL1743022,FRESOLIMUMAB,0,91,92,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743024,GANITUMAB,15,13,13,oncology_only
+CHEMBL1738889,ENOBOSARM,11,3,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1742981,ABAGOVOMAB,2,80,81,oncology_only
+CHEMBL1742984,AMATUXIMAB,3,81,82,oncology_only
+CHEMBL1742991,BENRALIZUMAB,0,82,83,non_oncology_indication_has_higher_phase
+CHEMBL1742998,CANTUZUMAB RAVTANSINE,5,83,84,oncology_only
+CHEMBL1742999,CARLUMAB,0,84,85,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743000,CITATUZUMAB BOGATOX,6,81,82,oncology_only
+CHEMBL1743001,CIXUTUMUMAB,15,13,14,oncology_only
+CHEMBL1743003,CONATUMUMAB,4,85,86,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743005,DACETUZUMAB,6,86,87,oncology_only
+CHEMBL1743006,DALOTUZUMAB,15,13,14,oncology_only
+CHEMBL1743008,DROZITUMAB,4,85,86,oncology_only
+CHEMBL1743013,ENSITUXIMAB,2,87,88,oncology_only
+CHEMBL1743016,FARLETUZUMAB,1,88,89,oncology_only
+CHEMBL1743018,FICLATUZUMAB,1,89,90,oncology_only
+CHEMBL1743019,FIGITUMUMAB,15,13,14,oncology_only
+CHEMBL1743022,FRESOLIMUMAB,0,90,91,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743024,GANITUMAB,15,13,14,oncology_only
 CHEMBL1743026,GEVOKIZUMAB,1,50,51,non_oncology_indication_has_higher_phase
-CHEMBL1743027,GIRENTUXIMAB,2,92,93,oncology_only
-CHEMBL1743028,GLEMBATUMUMAB VEDOTIN,1,93,94,oncology_only
+CHEMBL1743027,GIRENTUXIMAB,2,91,92,oncology_only
+CHEMBL1743028,GLEMBATUMUMAB VEDOTIN,1,92,93,oncology_only
 CHEMBL1743030,ICRUCUMAB,2,1,1,oncology_only
-CHEMBL1743031,INDATUXIMAB RAVTANSINE,0,94,95,oncology_only
-CHEMBL1743036,LEXATUMUMAB,4,86,87,oncology_only
-CHEMBL1743037,LORVOTUZUMAB MERTANSINE,0,95,96,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743038,LUCATUMUMAB,6,87,88,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743040,MILATUZUMAB,0,96,97,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1743045,NAPTUMOMAB ESTAFENATOX,0,97,98,oncology_only
+CHEMBL1743031,INDATUXIMAB RAVTANSINE,0,93,94,oncology_only
+CHEMBL1743036,LEXATUMUMAB,4,85,86,oncology_only
+CHEMBL1743037,LORVOTUZUMAB MERTANSINE,0,94,95,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743038,LUCATUMUMAB,6,86,87,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743040,MILATUZUMAB,0,95,96,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1743045,NAPTUMOMAB ESTAFENATOX,0,96,97,oncology_only
 CHEMBL1743046,NARNATUMAB,2,1,1,oncology_only
 CHEMBL1743051,ONARTUZUMAB,25,1,1,oncology_only
-CHEMBL1743052,OPORTUZUMAB MONATOX,12,82,83,oncology_only
-CHEMBL1743063,RILOTUMUMAB,1,90,91,oncology_only
-CHEMBL1743064,ROBATUMUMAB,15,13,13,oncology_only
-CHEMBL1743067,SAMALIZUMAB,0,98,99,oncology_only
-CHEMBL1743070,SILTUXIMAB,0,99,100,non_oncology_indication_has_higher_phase
-CHEMBL1743073,SOTATERCEPT,0,100,101,non_oncology_indication_has_higher_phase
-CHEMBL1743075,TABALUMAB,1,101,102,non_oncology_indication_has_higher_phase
-CHEMBL1743079,TEPROTUMUMAB,15,13,13,non_oncology_indication_has_higher_phase
-CHEMBL1743080,TIGATUZUMAB,4,86,87,oncology_only
-CHEMBL1743081,TRALOKINUMAB,0,102,103,non_oncology_indication_has_higher_phase
-CHEMBL1743085,URELUMAB,1,103,104,oncology_only
-CHEMBL1743088,VELTUZUMAB,9,42,42,non_oncology_indication_has_higher_phase
-CHEMBL1743089,VESENCUMAB,0,104,105,oncology_only
-CHEMBL1743260,KARENITECIN,16,19,19,oncology_only
+CHEMBL1743052,OPORTUZUMAB MONATOX,12,81,82,oncology_only
+CHEMBL1743063,RILOTUMUMAB,1,89,90,oncology_only
+CHEMBL1743064,ROBATUMUMAB,15,13,14,oncology_only
+CHEMBL1743067,SAMALIZUMAB,0,97,98,oncology_only
+CHEMBL1743070,SILTUXIMAB,0,98,99,non_oncology_indication_has_higher_phase
+CHEMBL1743073,SOTATERCEPT,0,99,100,non_oncology_indication_has_higher_phase
+CHEMBL1743075,TABALUMAB,1,100,101,non_oncology_indication_has_higher_phase
+CHEMBL1743079,TEPROTUMUMAB,15,13,14,non_oncology_indication_has_higher_phase
+CHEMBL1743080,TIGATUZUMAB,4,85,86,oncology_only
+CHEMBL1743081,TRALOKINUMAB,0,101,102,non_oncology_indication_has_higher_phase
+CHEMBL1743085,URELUMAB,1,102,103,oncology_only
+CHEMBL1743088,VELTUZUMAB,9,42,43,non_oncology_indication_has_higher_phase
+CHEMBL1743089,VESENCUMAB,0,103,104,oncology_only
+CHEMBL1743260,KARENITECIN,16,19,20,oncology_only
 CHEMBL1762621,BARDOXOLONE METHYL,5,52,53,non_oncology_indication_has_higher_phase
-CHEMBL1771,CLOPIDOGREL,0,105,106,non_oncology_indication_has_higher_phase
-CHEMBL178,DAUNORUBICIN,4,26,26,oncology_only
-CHEMBL1789843,BELIMUMAB,1,101,102,non_oncology_indication_has_higher_phase
-CHEMBL1789941,RUXOLITINIB,11,9,9,non_oncology_indication_has_higher_phase
-CHEMBL1790041,RANITIDINE,2,106,107,non_oncology_indication_has_higher_phase
-CHEMBL180022,NERATINIB,61,75,76,oncology_only
+CHEMBL1771,CLOPIDOGREL,0,104,105,non_oncology_indication_has_higher_phase
+CHEMBL1789843,BELIMUMAB,1,100,101,non_oncology_indication_has_higher_phase
+CHEMBL1790041,RANITIDINE,2,105,106,non_oncology_indication_has_higher_phase
 CHEMBL1801204,AZD-8055,21,57,58,oncology_matches_or_exceeds_max_other_phase
 CHEMBL1822792,MK-2461,25,1,1,oncology_only
-CHEMBL1829433,AZD-4877,3,107,108,oncology_only
+CHEMBL1829433,AZD-4877,3,106,107,oncology_only
 CHEMBL1835207,APRICOXIB,4,53,54,oncology_only
 CHEMBL1879463,DACTOLISIB,21,57,58,non_oncology_indication_has_higher_phase
-CHEMBL189475,LADARIXIN,1,108,109,non_oncology_indication_has_higher_phase
-CHEMBL19,METHAZOLAMIDE,1,109,110,non_oncology_indication_has_higher_phase
+CHEMBL189475,LADARIXIN,1,107,108,non_oncology_indication_has_higher_phase
+CHEMBL19,METHAZOLAMIDE,1,108,109,non_oncology_indication_has_higher_phase
 CHEMBL1900528,TIOTROPIUM,3,55,56,non_oncology_indication_has_higher_phase
-CHEMBL190461,CANNABIDIOL,0,110,111,non_oncology_indication_has_higher_phase
-CHEMBL1908373,ONAPRISTONE,11,3,3,oncology_only
-CHEMBL1908376,SEOCALCITOL,7,4,4,oncology_only
+CHEMBL190461,CANNABIDIOL,0,109,110,non_oncology_indication_has_higher_phase
+CHEMBL1908373,ONAPRISTONE,11,3,5,oncology_only
+CHEMBL1908376,SEOCALCITOL,7,4,6,oncology_only
 CHEMBL1908394,GSK-461364,6,56,57,oncology_only
-CHEMBL1908397,KW-2449,44,1,1,oncology_only
-CHEMBL191413,REPARIXIN,1,108,109,non_oncology_indication_has_higher_phase
-CHEMBL192,SILDENAFIL,2,111,112,non_oncology_indication_has_higher_phase
-CHEMBL1921976,ORTERONEL,2,3,3,oncology_only
+CHEMBL1908397,KW-2449,42,1,1,oncology_only
+CHEMBL191413,REPARIXIN,1,107,108,non_oncology_indication_has_higher_phase
+CHEMBL192,SILDENAFIL,2,110,111,non_oncology_indication_has_higher_phase
+CHEMBL1921976,ORTERONEL,2,3,5,oncology_only
 CHEMBL1922094,APITOLISIB,21,57,58,oncology_only
-CHEMBL194378,PSILOCYBIN,4,112,113,non_oncology_indication_has_higher_phase
-CHEMBL1944698,ZOTIRACICLIB,40,9,9,oncology_only
-CHEMBL19449,IBUDILAST,3,111,112,non_oncology_indication_has_higher_phase
-CHEMBL1947204,ALLITINIB,61,75,76,oncology_only
-CHEMBL1976040,ADAVOSERTIB,1,113,114,oncology_matches_or_exceeds_max_other_phase
-CHEMBL1980391,RG-1530,43,1,1,oncology_only
-CHEMBL198362,RIVAROXABAN,2,114,115,non_oncology_indication_has_higher_phase
-CHEMBL198877,AUS-131,1,28,28,non_oncology_indication_has_higher_phase
-CHEMBL20,ACETAZOLAMIDE,1,109,110,non_oncology_indication_has_higher_phase
+CHEMBL194378,PSILOCYBIN,4,111,112,non_oncology_indication_has_higher_phase
+CHEMBL1944698,ZOTIRACICLIB,38,9,3,oncology_only
+CHEMBL19449,IBUDILAST,3,110,111,non_oncology_indication_has_higher_phase
+CHEMBL1947204,ALLITINIB,58,26,27,oncology_only
+CHEMBL1976040,ADAVOSERTIB,1,112,113,oncology_matches_or_exceeds_max_other_phase
+CHEMBL1980391,RG-1530,42,1,1,oncology_only
+CHEMBL198362,RIVAROXABAN,2,113,114,non_oncology_indication_has_higher_phase
+CHEMBL198877,AUS-131,1,28,29,non_oncology_indication_has_higher_phase
+CHEMBL20,ACETAZOLAMIDE,1,108,109,non_oncology_indication_has_higher_phase
 CHEMBL2001019,PF-04217903,25,1,1,oncology_only
-CHEMBL2005186,BELUMOSUDIL,0,115,116,non_oncology_indication_has_higher_phase
+CHEMBL2005186,BELUMOSUDIL,0,114,115,non_oncology_indication_has_higher_phase
 CHEMBL2010872,CEP-11981,3,1,1,oncology_only
-CHEMBL2029422,PF-4136309,2,116,117,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2029988,CEP-32496,60,75,76,oncology_only
-CHEMBL2041933,AZD-7762,8,9,9,oncology_only
-CHEMBL2048484,CANAGLIFLOZIN ANHYDROUS,2,117,118,non_oncology_indication_has_higher_phase
-CHEMBL206253,NETUPITANT,1,118,119,non_oncology_indication_has_higher_phase
-CHEMBL206834,BAFETINIB,11,1,13,oncology_only
-CHEMBL2079588,TELATINIB,36,1,1,oncology_only
-CHEMBL2087361,ICOTINIB,51,75,76,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2029422,PF-4136309,2,115,116,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2029988,CEP-32496,56,26,27,oncology_only
+CHEMBL2041933,AZD-7762,8,9,3,oncology_only
+CHEMBL2048484,CANAGLIFLOZIN ANHYDROUS,2,116,117,non_oncology_indication_has_higher_phase
+CHEMBL206253,NETUPITANT,1,117,118,non_oncology_indication_has_higher_phase
+CHEMBL206834,BAFETINIB,10,13,14,oncology_only
+CHEMBL2079588,TELATINIB,35,1,1,oncology_only
+CHEMBL2087361,ICOTINIB,48,26,27,oncology_matches_or_exceeds_max_other_phase
 CHEMBL2103792,AGATOLIMOD,6,70,71,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2103830,FOSTAMATINIB,6,9,9,non_oncology_indication_has_higher_phase
+CHEMBL2103830,FOSTAMATINIB,6,9,3,non_oncology_indication_has_higher_phase
 CHEMBL2103839,RIDAFOROLIMUS,21,57,58,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2103840,DINACICLIB,9,9,9,oncology_only
-CHEMBL2103842,VARLITINIB,61,75,76,oncology_only
-CHEMBL2103851,AMUVATINIB,58,1,1,oncology_only
+CHEMBL2103840,DINACICLIB,9,9,3,oncology_only
+CHEMBL2103842,VARLITINIB,58,26,27,oncology_only
+CHEMBL2103851,AMUVATINIB,57,1,1,oncology_only
 CHEMBL2103882,TIVANTINIB,25,1,1,oncology_only
-CHEMBL2105107,INECALCITOL,7,4,4,oncology_only
-CHEMBL2105661,LITRONESIB,3,107,108,oncology_only
-CHEMBL2105694,TELAPRISTONE ACETATE,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL2105728,CRENOLANIB,26,1,1,oncology_only
-CHEMBL2105738,GALETERONE,12,3,3,oncology_only
-CHEMBL2105864,LABRADIMIL,0,119,120,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2107313,BECATECARIN,16,19,19,oncology_only
-CHEMBL2107333,DIMETHYL FUMARATE,0,120,121,non_oncology_indication_has_higher_phase
-CHEMBL2107361,PELITREXOL,0,121,122,oncology_only
-CHEMBL2107760,NEBENTAN,2,77,78,oncology_only
-CHEMBL2107797,NORGESTREL,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL2107818,ALDOXORUBICIN,4,26,26,oncology_only
-CHEMBL2107823,GANDOTINIB,7,9,9,oncology_only
-CHEMBL2107830,EMPAGLIFLOZIN,2,117,118,non_oncology_indication_has_higher_phase
-CHEMBL2107832,PIMASERTIB,11,5,5,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2107846,DULANERMIN,5,86,87,oncology_only
-CHEMBL2107856,IMETELSTAT,1,122,123,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2107861,ZALUTUMUMAB,51,75,76,oncology_only
-CHEMBL2107862,RINTATOLIMOD,0,123,124,non_oncology_indication_has_higher_phase
-CHEMBL2107863,RINDOPEPIMUT,51,75,76,oncology_only
-CHEMBL2107881,REGRAMOSTIM,2,124,125,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2107917,OREGOVOMAB,2,81,82,oncology_only
-CHEMBL2108018,ADECATUMUMAB,6,82,83,oncology_only
-CHEMBL2108029,ERTUMAXOMAB,28,75,76,oncology_only
-CHEMBL2108038,MATUZUMAB,51,75,76,oncology_only
-CHEMBL2108041,OCRELIZUMAB,9,42,42,non_oncology_indication_has_higher_phase
-CHEMBL2108063,ZANOLIMUMAB,0,125,126,non_oncology_indication_has_higher_phase
-CHEMBL2108184,CROFELEMER,0,126,127,non_oncology_indication_has_higher_phase
+CHEMBL2105107,INECALCITOL,7,4,6,oncology_only
+CHEMBL2105661,LITRONESIB,3,106,107,oncology_only
+CHEMBL2105694,TELAPRISTONE ACETATE,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL2105728,CRENOLANIB,25,1,1,oncology_only
+CHEMBL2105738,GALETERONE,12,3,5,oncology_only
+CHEMBL2105864,LABRADIMIL,0,118,119,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2107313,BECATECARIN,16,19,20,oncology_only
+CHEMBL2107333,DIMETHYL FUMARATE,0,119,120,non_oncology_indication_has_higher_phase
+CHEMBL2107361,PELITREXOL,0,120,121,oncology_only
+CHEMBL2107760,NEBENTAN,2,76,77,oncology_only
+CHEMBL2107797,NORGESTREL,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL2107818,ALDOXORUBICIN,3,26,27,oncology_only
+CHEMBL2107823,GANDOTINIB,6,9,3,oncology_only
+CHEMBL2107830,EMPAGLIFLOZIN,2,116,117,non_oncology_indication_has_higher_phase
+CHEMBL2107832,PIMASERTIB,10,5,7,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2107846,DULANERMIN,5,85,86,oncology_only
+CHEMBL2107856,IMETELSTAT,1,121,122,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2107861,ZALUTUMUMAB,48,26,27,oncology_only
+CHEMBL2107862,RINTATOLIMOD,0,122,123,non_oncology_indication_has_higher_phase
+CHEMBL2107863,RINDOPEPIMUT,48,26,27,oncology_only
+CHEMBL2107881,REGRAMOSTIM,2,123,124,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2107917,OREGOVOMAB,2,80,81,oncology_only
+CHEMBL2108018,ADECATUMUMAB,6,81,82,oncology_only
+CHEMBL2108029,ERTUMAXOMAB,26,26,27,oncology_only
+CHEMBL2108038,MATUZUMAB,48,26,27,oncology_only
+CHEMBL2108041,OCRELIZUMAB,9,42,43,non_oncology_indication_has_higher_phase
+CHEMBL2108063,ZANOLIMUMAB,0,124,125,non_oncology_indication_has_higher_phase
+CHEMBL2108184,CROFELEMER,0,125,126,non_oncology_indication_has_higher_phase
 CHEMBL2108312,OZARELIX,3,0,0,oncology_matches_or_exceeds_max_other_phase
 CHEMBL2108313,CONBERCEPT,4,47,48,non_oncology_indication_has_higher_phase
-CHEMBL2108342,GEMTUZUMAB,2,127,128,oncology_only
-CHEMBL2108354,UBLITUXIMAB,9,42,42,non_oncology_indication_has_higher_phase
+CHEMBL2108342,GEMTUZUMAB,2,126,127,oncology_only
+CHEMBL2108354,UBLITUXIMAB,9,42,43,non_oncology_indication_has_higher_phase
 CHEMBL2108356,PEGDINETANIB,20,1,1,oncology_only
-CHEMBL2108357,EPRATUZUMAB 90Y,6,128,129,oncology_only
-CHEMBL2108359,NIMOTUZUMAB,51,75,76,oncology_only
-CHEMBL2108396,DEFIBROTIDE,3,43,43,non_oncology_indication_has_higher_phase
-CHEMBL2108404,EPRATUZUMAB,6,128,129,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108413,BIVATUZUMAB,0,129,130,oncology_only
-CHEMBL2108470,MURELETECAN,16,19,19,oncology_only
-CHEMBL2108501,LABETUZUMAB,2,82,83,oncology_only
+CHEMBL2108357,EPRATUZUMAB 90Y,6,127,128,oncology_only
+CHEMBL2108359,NIMOTUZUMAB,48,26,27,oncology_only
+CHEMBL2108396,DEFIBROTIDE,3,43,44,non_oncology_indication_has_higher_phase
+CHEMBL2108404,EPRATUZUMAB,6,127,128,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108413,BIVATUZUMAB,0,128,129,oncology_only
+CHEMBL2108470,MURELETECAN,16,19,20,oncology_only
+CHEMBL2108501,LABETUZUMAB,2,81,82,oncology_only
 CHEMBL2108568,TREBANANIB,6,47,48,oncology_only
-CHEMBL2108572,BALUGRASTIM,2,124,125,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108583,CINTREDEKIN BESUDOTOX,6,82,83,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108585,CONTUSUGENE LADENOVEC,1,130,131,oncology_only
-CHEMBL2108612,IRATUMUMAB,2,131,132,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108621,MAPATUMUMAB,1,86,87,oncology_only
-CHEMBL2108660,TUCOTUZUMAB CELMOLEUKIN,6,82,83,oncology_only
-CHEMBL2108666,YTTRIUM Y 90 EPRATUZUMAB TETRAXETAN,6,128,129,oncology_only
-CHEMBL2108672,VORSETUZUMAB MAFODOTIN,2,132,133,oncology_only
-CHEMBL2108675,DUPILUMAB,0,133,134,non_oncology_indication_has_higher_phase
+CHEMBL2108572,BALUGRASTIM,2,123,124,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108583,CINTREDEKIN BESUDOTOX,6,81,82,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108585,CONTUSUGENE LADENOVEC,1,129,130,oncology_only
+CHEMBL2108612,IRATUMUMAB,2,130,131,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108621,MAPATUMUMAB,1,85,86,oncology_only
+CHEMBL2108660,TUCOTUZUMAB CELMOLEUKIN,6,81,82,oncology_only
+CHEMBL2108666,YTTRIUM Y 90 EPRATUZUMAB TETRAXETAN,6,127,128,oncology_only
+CHEMBL2108672,VORSETUZUMAB MAFODOTIN,2,131,132,oncology_only
+CHEMBL2108675,DUPILUMAB,0,132,133,non_oncology_indication_has_higher_phase
 CHEMBL2108678,NESVACUMAB,6,47,48,non_oncology_indication_has_higher_phase
-CHEMBL2108680,PIDILIZUMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108683,ENTOLIMOD,0,135,136,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108702,IMETELSTAT SODIUM,1,122,123,non_oncology_indication_has_higher_phase
-CHEMBL2108705,ASTUPROTIMUT-R,1,136,137,oncology_only
-CHEMBL2108707,GLEMBATUMUMAB,1,93,94,oncology_only
-CHEMBL2108708,YTTRIUM Y 90 CLIVATUZUMAB TETRAXETAN,2,88,89,oncology_only
-CHEMBL2108724,SEMAGLUTIDE,0,137,138,non_oncology_indication_has_higher_phase
+CHEMBL2108680,PIDILIZUMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108683,ENTOLIMOD,0,134,135,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108702,IMETELSTAT SODIUM,1,121,122,non_oncology_indication_has_higher_phase
+CHEMBL2108705,ASTUPROTIMUT-R,1,135,136,oncology_only
+CHEMBL2108707,GLEMBATUMUMAB,1,92,93,oncology_only
+CHEMBL2108708,YTTRIUM Y 90 CLIVATUZUMAB TETRAXETAN,2,87,88,oncology_only
+CHEMBL2108724,SEMAGLUTIDE,0,136,137,non_oncology_indication_has_higher_phase
 CHEMBL2108730,SARILUMAB,1,58,59,non_oncology_indication_has_higher_phase
-CHEMBL2108734,FLANVOTUMAB,0,138,139,oncology_only
-CHEMBL2108742,SIPLIZUMAB,1,37,37,non_oncology_indication_has_higher_phase
-CHEMBL2108811,VISILIZUMAB,3,82,83,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2108882,SIBROTUZUMAB,2,139,140,oncology_only
-CHEMBL2108955,EDRECOLOMAB,6,82,83,oncology_only
-CHEMBL2109092,EPOETIN BETA,1,35,35,non_oncology_indication_has_higher_phase
-CHEMBL2109150,LINTUZUMAB,2,127,128,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109151,LUMILIXIMAB,0,140,141,oncology_only
+CHEMBL2108734,FLANVOTUMAB,0,137,138,oncology_only
+CHEMBL2108742,SIPLIZUMAB,1,37,38,non_oncology_indication_has_higher_phase
+CHEMBL2108811,VISILIZUMAB,3,81,82,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2108882,SIBROTUZUMAB,2,138,139,oncology_only
+CHEMBL2108955,EDRECOLOMAB,6,81,82,oncology_only
+CHEMBL2109092,EPOETIN BETA,1,35,36,non_oncology_indication_has_higher_phase
+CHEMBL2109150,LINTUZUMAB,2,126,127,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109151,LUMILIXIMAB,0,139,140,oncology_only
 CHEMBL2109191,GALIXIMAB,1,46,47,oncology_only
-CHEMBL2109204,NADROPARIN CALCIUM,5,31,31,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109250,TGN-1412,0,141,142,non_oncology_indication_has_higher_phase
-CHEMBL2109255,HEFI-1,2,131,132,oncology_only
-CHEMBL2109256,SGN-30,2,131,132,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109263,ING-1,6,82,83,oncology_only
-CHEMBL2109265,MOC31-PE,6,82,83,oncology_only
-CHEMBL2109266,AVE-9633,2,127,128,oncology_only
-CHEMBL2109268,NARATUXIMAB EMTANSINE,2,142,143,oncology_only
-CHEMBL2109286,COLTUXIMAB RAVTANSINE,4,143,144,oncology_only
-CHEMBL2109293,KRN-330,2,144,145,oncology_only
+CHEMBL2109204,NADROPARIN CALCIUM,5,31,32,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109250,TGN-1412,0,140,141,non_oncology_indication_has_higher_phase
+CHEMBL2109255,HEFI-1,2,130,131,oncology_only
+CHEMBL2109256,SGN-30,2,130,131,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109263,ING-1,6,81,82,oncology_only
+CHEMBL2109265,MOC31-PE,6,81,82,oncology_only
+CHEMBL2109266,AVE-9633,2,126,127,oncology_only
+CHEMBL2109268,NARATUXIMAB EMTANSINE,2,141,142,oncology_only
+CHEMBL2109286,COLTUXIMAB RAVTANSINE,4,142,143,oncology_only
+CHEMBL2109293,KRN-330,2,143,144,oncology_only
 CHEMBL2109295,ASCRINVACUMAB,1,57,58,oncology_only
 CHEMBL2109298,MEDI-3617,6,47,48,oncology_only
-CHEMBL2109307,LMB-7,6,82,83,oncology_only
-CHEMBL2109309,RHIGM12B7,0,145,146,oncology_only
-CHEMBL2109310,8H9 131I,1,146,147,oncology_only
-CHEMBL2109321,CAROTUXIMAB,0,147,148,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109322,AMG-820,10,1,1,oncology_only
-CHEMBL2109323,IMC-CS4,10,1,1,oncology_only
-CHEMBL2109326,MIK-BETA-1,1,148,149,oncology_only
-CHEMBL2109327,CSL-360,3,149,150,oncology_only
-CHEMBL2109328,IMC-EB10,26,1,1,oncology_only
-CHEMBL2109334,INEBILIZUMAB,4,143,144,non_oncology_indication_has_higher_phase
-CHEMBL2109337,MDX-1342,4,143,144,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109343,LERONLIMAB,2,116,117,non_oncology_indication_has_higher_phase
-CHEMBL2109348,LFB-R603,9,42,42,oncology_only
-CHEMBL2109352,BL22,6,128,129,oncology_only
-CHEMBL2109354,MONO-DGA-RFB4,6,128,129,oncology_only
-CHEMBL2109355,DUSIGITUMAB,1,150,151,oncology_only
-CHEMBL2109356,BIIB-022,15,13,13,oncology_only
-CHEMBL2109357,VELIGROTUG,15,13,13,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109366,ANTI-TAC 90 Y-HAT,2,82,83,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109367,LMB-2,8,82,83,oncology_only
-CHEMBL2109372,MEDI-565,5,82,83,oncology_only
-CHEMBL2109374,TRC-093,0,151,152,oncology_only
-CHEMBL2109381,BHQ-880,1,152,153,oncology_only
-CHEMBL2109384,DEMCIZUMAB,1,153,154,oncology_only
-CHEMBL2109385,ENOTICUMAB,1,153,154,oncology_only
-CHEMBL2109387,PARSATUZUMAB,0,154,155,oncology_only
-CHEMBL2109388,FUTUXIMAB,51,75,76,oncology_only
-CHEMBL2109389,IMGATUZUMAB,52,75,76,oncology_only
-CHEMBL2109390,MAB-425,51,75,76,oncology_only
-CHEMBL2109391,MDX-447,51,75,76,oncology_only
-CHEMBL2109396,AMG-888,10,19,19,oncology_only
-CHEMBL2109398,KB-004,0,155,156,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109401,AV-203,10,19,19,oncology_only
-CHEMBL2109406,PATRITUMAB,10,19,19,oncology_only
-CHEMBL2109412,L19SIP 131I,3,156,157,oncology_only
-CHEMBL2109413,AS-1409,3,156,157,oncology_only
-CHEMBL2109428,TRX-518,1,157,158,oncology_only
-CHEMBL2109435,HUA33,2,144,145,oncology_only
-CHEMBL2109437,KHK-2866,0,158,159,oncology_only
-CHEMBL2109447,LYM-1,0,159,160,oncology_only
-CHEMBL2109477,SELICRELUMAB,6,87,88,oncology_only
-CHEMBL2109480,AHN-12,0,160,161,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109482,BI-505,0,161,162,oncology_only
-CHEMBL2109492,MDX-1411,2,132,133,oncology_only
-CHEMBL2109494,A27.15,0,162,163,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109498,IPH-2101,1,163,164,oncology_only
-CHEMBL2109500,LIRILUMAB,1,163,164,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109503,LMB-9,6,82,83,oncology_only
-CHEMBL2109509,HCBE-11,0,164,165,oncology_only
-CHEMBL2109512,MCS-110,1,165,166,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109513,PD-360324,1,165,166,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109516,SS1(DSFV)-PE38,3,82,83,oncology_only
-CHEMBL2109523,M170,5,84,85,oncology_only
-CHEMBL2109531,MEDI-6469,2,166,167,oncology_only
-CHEMBL2109534,PF-03732010,0,167,168,oncology_only
+CHEMBL2109307,LMB-7,6,81,82,oncology_only
+CHEMBL2109309,RHIGM12B7,0,144,145,oncology_only
+CHEMBL2109310,8H9 131I,1,145,146,oncology_only
+CHEMBL2109321,CAROTUXIMAB,0,146,147,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109322,AMG-820,9,1,1,oncology_only
+CHEMBL2109323,IMC-CS4,9,1,1,oncology_only
+CHEMBL2109326,MIK-BETA-1,1,147,148,oncology_only
+CHEMBL2109327,CSL-360,3,148,149,oncology_only
+CHEMBL2109328,IMC-EB10,25,1,1,oncology_only
+CHEMBL2109334,INEBILIZUMAB,4,142,143,non_oncology_indication_has_higher_phase
+CHEMBL2109337,MDX-1342,4,142,143,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109343,LERONLIMAB,2,115,116,non_oncology_indication_has_higher_phase
+CHEMBL2109348,LFB-R603,9,42,43,oncology_only
+CHEMBL2109352,BL22,6,127,128,oncology_only
+CHEMBL2109354,MONO-DGA-RFB4,6,127,128,oncology_only
+CHEMBL2109355,DUSIGITUMAB,1,149,150,oncology_only
+CHEMBL2109356,BIIB-022,15,13,14,oncology_only
+CHEMBL2109357,VELIGROTUG,15,13,14,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109366,ANTI-TAC 90 Y-HAT,2,81,82,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109367,LMB-2,8,81,82,oncology_only
+CHEMBL2109372,MEDI-565,5,81,82,oncology_only
+CHEMBL2109374,TRC-093,0,150,151,oncology_only
+CHEMBL2109381,BHQ-880,1,151,152,oncology_only
+CHEMBL2109384,DEMCIZUMAB,1,152,153,oncology_only
+CHEMBL2109385,ENOTICUMAB,1,152,153,oncology_only
+CHEMBL2109387,PARSATUZUMAB,0,153,154,oncology_only
+CHEMBL2109388,FUTUXIMAB,48,26,27,oncology_only
+CHEMBL2109389,IMGATUZUMAB,49,26,27,oncology_only
+CHEMBL2109390,MAB-425,48,26,27,oncology_only
+CHEMBL2109391,MDX-447,48,26,27,oncology_only
+CHEMBL2109396,AMG-888,10,19,20,oncology_only
+CHEMBL2109398,KB-004,0,154,155,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109401,AV-203,10,19,20,oncology_only
+CHEMBL2109406,PATRITUMAB,10,19,20,oncology_only
+CHEMBL2109412,L19SIP 131I,3,155,156,oncology_only
+CHEMBL2109413,AS-1409,3,155,156,oncology_only
+CHEMBL2109428,TRX-518,1,156,157,oncology_only
+CHEMBL2109435,HUA33,2,143,144,oncology_only
+CHEMBL2109437,KHK-2866,0,157,158,oncology_only
+CHEMBL2109447,LYM-1,0,158,159,oncology_only
+CHEMBL2109477,SELICRELUMAB,6,86,87,oncology_only
+CHEMBL2109480,AHN-12,0,159,160,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109482,BI-505,0,160,161,oncology_only
+CHEMBL2109492,MDX-1411,2,131,132,oncology_only
+CHEMBL2109494,A27.15,0,161,162,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109498,IPH-2101,1,162,163,oncology_only
+CHEMBL2109500,LIRILUMAB,1,162,163,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109503,LMB-9,6,81,82,oncology_only
+CHEMBL2109509,HCBE-11,0,163,164,oncology_only
+CHEMBL2109512,MCS-110,1,164,165,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109513,PD-360324,1,164,165,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109516,SS1(DSFV)-PE38,3,81,82,oncology_only
+CHEMBL2109523,M170,5,83,84,oncology_only
+CHEMBL2109531,MEDI-6469,2,165,166,oncology_only
+CHEMBL2109534,PF-03732010,0,166,167,oncology_only
 CHEMBL2109545,TB-403,1,47,48,oncology_only
-CHEMBL2109548,MK-4721,0,168,169,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109553,CYT-500 177LU,4,169,170,oncology_only
-CHEMBL2109556,MLN-2704,4,169,170,oncology_only
-CHEMBL2109559,J591 177LU,4,169,170,oncology_only
-CHEMBL2109562,CAL,0,170,171,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109574,ASG-5ME,0,171,172,oncology_only
-CHEMBL2109583,F16IL2,1,172,173,oncology_only
-CHEMBL2109584,F16SIP 131I,1,172,173,oncology_only
+CHEMBL2109548,MK-4721,0,167,168,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109553,CYT-500 177LU,4,168,169,oncology_only
+CHEMBL2109556,MLN-2704,4,168,169,oncology_only
+CHEMBL2109559,J591 177LU,4,168,169,oncology_only
+CHEMBL2109562,CAL,0,169,170,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109574,ASG-5ME,0,170,171,oncology_only
+CHEMBL2109583,F16IL2,1,171,172,oncology_only
+CHEMBL2109584,F16SIP 131I,1,171,172,oncology_only
 CHEMBL2109586,AMG-780,6,47,48,oncology_only
-CHEMBL2109589,L19TNFA,3,156,157,oncology_only
-CHEMBL2109600,RO-5458640,0,173,174,oncology_only
+CHEMBL2109589,L19TNFA,3,155,156,oncology_only
+CHEMBL2109600,RO-5458640,0,172,173,oncology_only
 CHEMBL2109602,IMC-3C5,4,1,1,oncology_only
-CHEMBL2109604,CAMOTESKIMAB,0,174,175,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109608,L19IL2,3,156,157,oncology_only
-CHEMBL2109610,HUMIK-BETA-1,1,148,149,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109622,PF-04605412,0,175,176,oncology_only
-CHEMBL2109629,ANETUMAB RAVTANSINE,3,82,83,oncology_only
-CHEMBL2109633,IMGN-388,0,176,177,oncology_only
-CHEMBL2109635,SAR-566658,5,84,85,oncology_only
+CHEMBL2109604,CAMOTESKIMAB,0,173,174,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109608,L19IL2,3,155,156,oncology_only
+CHEMBL2109610,HUMIK-BETA-1,1,147,148,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109622,PF-04605412,0,174,175,oncology_only
+CHEMBL2109629,ANETUMAB RAVTANSINE,3,81,82,oncology_only
+CHEMBL2109633,IMGN-388,0,175,176,oncology_only
+CHEMBL2109635,SAR-566658,5,83,84,oncology_only
 CHEMBL2109636,VILOBELIMAB,1,48,49,non_oncology_indication_has_higher_phase
-CHEMBL2109637,HUHMFG1,5,84,85,oncology_only
-CHEMBL2109642,A33 131I,2,144,145,oncology_only
-CHEMBL2109643,F19 131I,2,139,140,oncology_only
-CHEMBL2109653,BERMEKIMAB,0,177,178,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109662,DALANTERCEPT,0,178,179,oncology_only
-CHEMBL2109665,OCARATUZUMAB,9,42,42,oncology_only
-CHEMBL2109667,SIMTUZUMAB,0,179,180,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2109677,HUJ591 111IN,4,169,170,oncology_only
-CHEMBL2109678,HUJ591 177LU,4,169,170,oncology_only
-CHEMBL2110579,ANAMORELIN,0,180,181,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2110732,DACOMITINIB ANHYDROUS,61,75,76,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2111084,BELOTECAN,16,19,19,oncology_only
+CHEMBL2109637,HUHMFG1,5,83,84,oncology_only
+CHEMBL2109642,A33 131I,2,143,144,oncology_only
+CHEMBL2109643,F19 131I,2,138,139,oncology_only
+CHEMBL2109653,BERMEKIMAB,0,176,177,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109662,DALANTERCEPT,0,177,178,oncology_only
+CHEMBL2109665,OCARATUZUMAB,9,42,43,oncology_only
+CHEMBL2109667,SIMTUZUMAB,0,178,179,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2109677,HUJ591 111IN,4,168,169,oncology_only
+CHEMBL2109678,HUJ591 177LU,4,168,169,oncology_only
+CHEMBL2110579,ANAMORELIN,0,179,180,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2111084,BELOTECAN,16,19,20,oncology_only
 CHEMBL2133806,JNJ-38877605,25,1,1,oncology_only
-CHEMBL2137148,MOCRAVIMOD,0,181,182,non_oncology_indication_has_higher_phase
-CHEMBL2138625,AV-412 FREE BASE,61,75,76,oncology_only
-CHEMBL2142592,TALADEGIB,4,182,183,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2153191,AZD-4017,0,183,184,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2158685,ABC-294640,0,184,185,oncology_matches_or_exceeds_max_other_phase
-CHEMBL217092,SARACATINIB,12,1,13,oncology_matches_or_exceeds_max_other_phase
-CHEMBL218291,FORODESINE,0,185,186,oncology_only
-CHEMBL2205230,TAK-441,4,182,183,oncology_only
-CHEMBL2220442,FLUVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL2220486,LUCITANIB,8,1,46,oncology_only
-CHEMBL223360,LINIFANIB,34,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2263632,ASLAN-003,3,186,187,oncology_matches_or_exceeds_max_other_phase
-CHEMBL228814,ISPINESIB,3,107,108,oncology_only
-CHEMBL231779,APIXABAN,2,114,115,non_oncology_indication_has_higher_phase
+CHEMBL2137148,MOCRAVIMOD,0,180,181,non_oncology_indication_has_higher_phase
+CHEMBL2138625,AV-412 FREE BASE,58,26,27,oncology_only
+CHEMBL2142592,TALADEGIB,4,181,182,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2153191,AZD-4017,0,182,183,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2158685,ABC-294640,0,183,184,oncology_matches_or_exceeds_max_other_phase
+CHEMBL217092,SARACATINIB,11,13,14,oncology_matches_or_exceeds_max_other_phase
+CHEMBL218291,FORODESINE,0,184,185,oncology_only
+CHEMBL2205230,TAK-441,4,181,182,oncology_only
+CHEMBL2220442,FLUVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL2220486,LUCITANIB,8,1,2,oncology_only
+CHEMBL223360,LINIFANIB,33,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2263632,ASLAN-003,3,185,186,oncology_matches_or_exceeds_max_other_phase
+CHEMBL228814,ISPINESIB,3,106,107,oncology_only
+CHEMBL231779,APIXABAN,2,113,114,non_oncology_indication_has_higher_phase
 CHEMBL2323775,MK-8033,26,1,1,oncology_only
 CHEMBL2326966,SF-1126,21,57,58,oncology_only
 CHEMBL2331680,RG-7603,21,57,58,oncology_only
 CHEMBL2336325,VISTUSERTIB,21,57,58,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2346976,AZD3514,11,3,3,oncology_only
-CHEMBL2347655,FILANESIB,3,107,108,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2364611,GALUNISERTIB,1,187,188,oncology_matches_or_exceeds_max_other_phase
-CHEMBL2364626,RALIMETINIB,1,188,189,oncology_only
-CHEMBL2364628,RICOLINOSTAT,0,189,190,non_oncology_indication_has_higher_phase
+CHEMBL2346976,AZD3514,11,3,5,oncology_only
+CHEMBL2347655,FILANESIB,3,106,107,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2364611,GALUNISERTIB,1,186,187,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2364626,RALIMETINIB,1,187,188,oncology_only
+CHEMBL2364628,RICOLINOSTAT,0,188,189,non_oncology_indication_has_higher_phase
 CHEMBL2364651,TOVETUMAB,1,1,1,oncology_only
-CHEMBL2364652,VANTICTUMAB,1,190,191,oncology_only
-CHEMBL2364655,EVOLOCUMAB,2,191,192,non_oncology_indication_has_higher_phase
-CHEMBL2364659,ONTUXIZUMAB,0,192,193,oncology_only
+CHEMBL2364652,VANTICTUMAB,1,189,190,oncology_only
+CHEMBL2364655,EVOLOCUMAB,2,190,191,non_oncology_indication_has_higher_phase
+CHEMBL2364659,ONTUXIZUMAB,0,191,192,oncology_only
 CHEMBL237500,LINAGLIPTIN,2,63,64,non_oncology_indication_has_higher_phase
-CHEMBL2386889,SCH-900776,8,9,9,oncology_matches_or_exceeds_max_other_phase
+CHEMBL2386889,SCH-900776,8,9,3,oncology_matches_or_exceeds_max_other_phase
 CHEMBL2392545,TAK-960,6,56,57,oncology_only
-CHEMBL240624,PRELADENANT,5,111,112,non_oncology_indication_has_higher_phase
-CHEMBL2408045,SAPITINIB,70,75,76,oncology_only
-CHEMBL24778,SILODOSIN,0,193,194,non_oncology_indication_has_higher_phase
-CHEMBL25202,TAMIBAROTENE,1,8,8,non_oncology_indication_has_higher_phase
-CHEMBL25336,BISANTRENE,0,194,195,oncology_only
+CHEMBL240624,PRELADENANT,5,110,111,non_oncology_indication_has_higher_phase
+CHEMBL2408045,SAPITINIB,67,26,27,oncology_only
+CHEMBL24778,SILODOSIN,0,192,193,non_oncology_indication_has_higher_phase
+CHEMBL25202,TAMIBAROTENE,1,8,10,non_oncology_indication_has_higher_phase
+CHEMBL25336,BISANTRENE,0,193,194,oncology_only
 CHEMBL253969,OSI-632,20,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL256087,MENTHOL,1,195,196,non_oncology_indication_has_higher_phase
-CHEMBL256907,MARAVIROC,2,116,117,non_oncology_indication_has_higher_phase
-CHEMBL258940,FALNIDAMOL,51,75,76,oncology_only
+CHEMBL256087,MENTHOL,1,194,195,non_oncology_indication_has_higher_phase
+CHEMBL256907,MARAVIROC,2,115,116,non_oncology_indication_has_higher_phase
+CHEMBL258940,FALNIDAMOL,48,26,27,oncology_only
 CHEMBL259084,MLN-8054,9,1,1,oncology_only
-CHEMBL260538,ULIPRISTAL ACETATE,11,3,3,non_oncology_indication_has_higher_phase
+CHEMBL260538,ULIPRISTAL ACETATE,11,3,5,non_oncology_indication_has_higher_phase
 CHEMBL265502,SURAMIN,1,47,48,oncology_matches_or_exceeds_max_other_phase
-CHEMBL269732,TACROLIMUS ANHYDROUS,0,196,197,non_oncology_indication_has_higher_phase
+CHEMBL269732,TACROLIMUS ANHYDROUS,0,195,196,non_oncology_indication_has_higher_phase
 CHEMBL27,PROPRANOLOL,2,59,60,non_oncology_indication_has_higher_phase
-CHEMBL270190,ALVIMOPAN,4,25,25,non_oncology_indication_has_higher_phase
-CHEMBL272980,MOCETINOSTAT,0,197,198,oncology_matches_or_exceeds_max_other_phase
-CHEMBL274070,9-AMINOCAMPTOTHECIN,16,19,19,oncology_only
+CHEMBL270190,ALVIMOPAN,4,25,26,non_oncology_indication_has_higher_phase
+CHEMBL272980,MOCETINOSTAT,0,196,197,oncology_matches_or_exceeds_max_other_phase
+CHEMBL274070,9-AMINOCAMPTOTHECIN,16,19,20,oncology_only
 CHEMBL274654,ORANTINIB,20,1,1,oncology_only
-CHEMBL276711,SEMAXANIB,17,1,1,oncology_only
+CHEMBL276711,SEMAXANIB,16,1,1,oncology_only
 CHEMBL279785,MARIMASTAT,3,65,66,oncology_only
-CHEMBL283120,AXL-1717,15,13,13,oncology_matches_or_exceeds_max_other_phase
-CHEMBL284483,COFORMYCIN,0,198,199,oncology_only
-CHEMBL286738,IROSUSTAT,0,199,200,oncology_only
-CHEMBL288441,BOSUTINIB,12,1,13,oncology_matches_or_exceeds_max_other_phase
-CHEMBL294199,CAPSAICIN,1,17,17,non_oncology_indication_has_higher_phase
-CHEMBL296468,BMS-387032,9,9,9,oncology_only
-CHEMBL30,CIMETIDINE,2,106,107,non_oncology_indication_has_higher_phase
-CHEMBL300138,ENZASTAURIN,0,200,201,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3039498,GRAPIPRANT,1,201,202,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3039517,RABUSERTIB,8,9,9,oncology_only
-CHEMBL3039521,VINTAFOLIDE,1,89,90,oncology_only
+CHEMBL283120,AXL-1717,15,13,14,oncology_matches_or_exceeds_max_other_phase
+CHEMBL284483,COFORMYCIN,0,197,198,oncology_only
+CHEMBL286738,IROSUSTAT,0,198,199,oncology_only
+CHEMBL294199,CAPSAICIN,1,17,18,non_oncology_indication_has_higher_phase
+CHEMBL296468,BMS-387032,9,9,3,oncology_only
+CHEMBL30,CIMETIDINE,2,105,106,non_oncology_indication_has_higher_phase
+CHEMBL300138,ENZASTAURIN,0,199,200,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3039498,GRAPIPRANT,1,200,201,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3039517,RABUSERTIB,8,9,3,oncology_only
+CHEMBL3039521,VINTAFOLIDE,1,88,89,oncology_only
 CHEMBL3039525,GOLVATINIB,42,1,1,oncology_only
-CHEMBL3039539,OTLERTUZUMAB,2,142,143,oncology_only
-CHEMBL3039543,ULOCUPLUMAB,4,202,203,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3039544,TECEMOTIDE,5,84,85,oncology_only
-CHEMBL3039547,PEXASTIMOGENE DEVACIREPVEC,1,203,204,oncology_only
-CHEMBL3039558,ETIRINOTECAN PEGOL,16,19,19,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3040440,VS-4718,5,13,13,oncology_only
-CHEMBL306280,DIFLOMOTECAN,16,19,19,oncology_only
-CHEMBL3109738,JNJ-26483327,70,75,76,oncology_only
-CHEMBL3112866,SAR-260301,4,204,205,oncology_only
+CHEMBL3039539,OTLERTUZUMAB,2,141,142,oncology_only
+CHEMBL3039543,ULOCUPLUMAB,4,201,202,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3039544,TECEMOTIDE,5,83,84,oncology_only
+CHEMBL3039547,PEXASTIMOGENE DEVACIREPVEC,1,202,203,oncology_only
+CHEMBL3039558,ETIRINOTECAN PEGOL,16,19,20,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3040440,VS-4718,5,13,14,oncology_only
+CHEMBL306280,DIFLOMOTECAN,16,19,20,oncology_only
+CHEMBL3109738,JNJ-26483327,66,26,27,oncology_only
+CHEMBL3112866,SAR-260301,4,203,204,oncology_only
 CHEMBL3120215,OSI-027,21,57,58,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3128043,PF-03758309,0,205,206,oncology_only
-CHEMBL3133037,LEQ506,4,182,183,oncology_only
-CHEMBL3137320,TALAZOPARIB,3,206,207,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3137331,DEFACTINIB,5,13,13,oncology_only
-CHEMBL3137345,DULIGOTUZUMAB,60,75,76,oncology_only
-CHEMBL3137347,VARLILUMAB,0,207,208,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3182621,AZD-8330,11,5,5,oncology_only
-CHEMBL3186011,EPRENETAPOPT,1,130,131,non_oncology_indication_has_higher_phase
+CHEMBL3128043,PF-03758309,0,204,205,oncology_only
+CHEMBL3133037,LEQ506,4,181,182,oncology_only
+CHEMBL3137331,DEFACTINIB,5,13,14,oncology_only
+CHEMBL3137345,DULIGOTUZUMAB,57,26,27,oncology_only
+CHEMBL3137347,VARLILUMAB,0,205,206,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3182621,AZD-8330,10,5,7,oncology_only
+CHEMBL3186011,EPRENETAPOPT,1,129,130,non_oncology_indication_has_higher_phase
 CHEMBL3186534,RIVOCERANIB,20,1,1,oncology_only
-CHEMBL3188386,WNT-974,0,208,209,oncology_only
-CHEMBL3188551,GSK-2636771,4,204,205,oncology_only
-CHEMBL31965,CANERTINIB,61,75,76,oncology_only
-CHEMBL320775,NOLATREXED,2,18,18,oncology_only
+CHEMBL3188386,WNT-974,0,206,207,oncology_only
+CHEMBL3188551,GSK-2636771,4,203,204,oncology_only
+CHEMBL31965,CANERTINIB,58,26,27,oncology_only
+CHEMBL320775,NOLATREXED,2,18,19,oncology_only
 CHEMBL3218578,BGT-226 FREE BASE,21,57,58,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3237547,CEDAZURIDINE,0,209,210,non_oncology_indication_has_higher_phase
-CHEMBL324547,NETAZEPIDE,0,210,211,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3260567,VACTOSERTIB,1,187,188,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3264002,AVUTOMETINIB,11,5,5,oncology_only
-CHEMBL3264610,SEVITERONEL,12,3,3,oncology_only
-CHEMBL3265032,ENTOSPLETINIB,6,9,9,oncology_only
-CHEMBL3287735,GSK2816126,0,211,212,oncology_only
+CHEMBL3237547,CEDAZURIDINE,0,207,208,non_oncology_indication_has_higher_phase
+CHEMBL324547,NETAZEPIDE,0,208,209,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3260567,VACTOSERTIB,1,186,187,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3264002,AVUTOMETINIB,10,5,7,oncology_only
+CHEMBL3264610,SEVITERONEL,12,3,5,oncology_only
+CHEMBL3265032,ENTOSPLETINIB,6,9,3,oncology_only
+CHEMBL3287735,GSK2816126,0,209,210,oncology_only
 CHEMBL329123,ETALOCIB,5,52,53,oncology_only
-CHEMBL3301577,IPAFRICEPT,1,190,191,oncology_only
+CHEMBL3301577,IPAFRICEPT,1,189,190,oncology_only
 CHEMBL3301578,EMIBETUZUMAB,25,1,1,oncology_only
-CHEMBL3301585,PINATUZUMAB VEDOTIN,6,128,129,oncology_only
-CHEMBL3301586,CLIVATUZUMAB TETRAXETAN,2,88,89,oncology_only
-CHEMBL3301588,TAREXTUMAB,0,212,213,oncology_only
+CHEMBL3301585,PINATUZUMAB VEDOTIN,6,127,128,oncology_only
+CHEMBL3301586,CLIVATUZUMAB TETRAXETAN,2,87,88,oncology_only
+CHEMBL3301588,TAREXTUMAB,0,210,211,oncology_only
 CHEMBL3301618,MOTOLIMOD,3,70,71,oncology_only
-CHEMBL3301625,SPEBRUTINIB,6,213,214,non_oncology_indication_has_higher_phase
-CHEMBL3301675,LINACLOTIDE,2,214,215,non_oncology_indication_has_higher_phase
+CHEMBL3301625,SPEBRUTINIB,6,211,212,non_oncology_indication_has_higher_phase
+CHEMBL3301675,LINACLOTIDE,2,212,213,non_oncology_indication_has_higher_phase
 CHEMBL3334567,SAVOLITINIB,25,1,1,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3393066,VS-5584,21,57,58,oncology_only
-CHEMBL3408248,AZD-8186,11,204,205,oncology_only
+CHEMBL3408248,AZD-8186,11,203,204,oncology_only
 CHEMBL3408947,OCIFISERTIB,1,1,1,oncology_only
-CHEMBL344159,TOLVAPTAN,0,215,216,non_oncology_indication_has_higher_phase
-CHEMBL348475,TARIQUIDAR,3,10,10,oncology_matches_or_exceeds_max_other_phase
-CHEMBL35,FUROSEMIDE,2,7,7,non_oncology_indication_has_higher_phase
-CHEMBL3542265,LY2452473,11,3,3,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3544910,MOTEXAFIN GADOLINIUM,0,216,217,oncology_only
-CHEMBL3544911,PREXASERTIB,8,9,9,oncology_matches_or_exceeds_max_other_phase
+CHEMBL344159,TOLVAPTAN,0,213,214,non_oncology_indication_has_higher_phase
+CHEMBL348475,TARIQUIDAR,3,10,11,oncology_matches_or_exceeds_max_other_phase
+CHEMBL35,FUROSEMIDE,2,7,9,non_oncology_indication_has_higher_phase
+CHEMBL3542265,LY2452473,11,3,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3544910,MOTEXAFIN GADOLINIUM,0,214,215,oncology_only
+CHEMBL3544911,PREXASERTIB,8,9,3,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3544932,TAK-901,8,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3544936,XL-844,8,9,9,oncology_only
+CHEMBL3544936,XL-844,8,9,3,oncology_only
 CHEMBL3544954,ZOPTARELIN DOXORUBICIN,3,0,0,oncology_only
-CHEMBL3544960,AT-13148,0,217,218,oncology_only
+CHEMBL3544960,AT-13148,0,215,216,oncology_only
 CHEMBL3544963,DS-3078A,21,57,58,oncology_only
-CHEMBL3544964,RAVOXERTINIB,2,218,219,oncology_only
-CHEMBL3544983,TESEVATINIB,62,75,76,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545004,PL-225B,15,13,13,oncology_only
-CHEMBL3545017,GTX-758,7,219,220,oncology_only
-CHEMBL3545027,XL-281,6,220,221,oncology_only
+CHEMBL3544964,RAVOXERTINIB,2,216,217,oncology_only
+CHEMBL3544983,TESEVATINIB,59,26,27,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545004,PL-225B,15,13,14,oncology_only
+CHEMBL3545017,GTX-758,5,217,218,oncology_only
+CHEMBL3545027,XL-281,6,218,219,oncology_only
 CHEMBL3545050,BMS-817378,42,1,1,oncology_only
-CHEMBL3545054,INCB-40093,8,204,205,non_oncology_indication_has_higher_phase
-CHEMBL3545071,SERIBANTUMAB,10,19,19,oncology_only
-CHEMBL3545072,LANDOGROZUMAB,0,221,222,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545076,LY-2584702,0,222,223,oncology_only
-CHEMBL3545083,RGB-286638,12,9,9,oncology_only
-CHEMBL3545085,XL-228,25,13,13,oncology_only
+CHEMBL3545054,INCB-40093,8,203,204,non_oncology_indication_has_higher_phase
+CHEMBL3545071,SERIBANTUMAB,10,19,20,oncology_only
+CHEMBL3545072,LANDOGROZUMAB,0,219,220,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545076,LY-2584702,0,220,221,oncology_only
+CHEMBL3545083,RGB-286638,10,9,3,oncology_only
+CHEMBL3545085,XL-228,24,13,14,oncology_only
 CHEMBL3545097,SAPANISERTIB,21,57,58,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545110,RIBOCICLIB,8,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545111,HEMAY-022,25,75,76,oncology_only
-CHEMBL3545122,DOLCANATIDE,2,214,215,non_oncology_indication_has_higher_phase
-CHEMBL3545137,PF-00477736,8,9,9,oncology_only
-CHEMBL3545145,WX-554,11,5,5,oncology_only
+CHEMBL3545111,HEMAY-022,23,26,27,oncology_only
+CHEMBL3545122,DOLCANATIDE,2,212,213,non_oncology_indication_has_higher_phase
+CHEMBL3545137,PF-00477736,8,9,3,oncology_only
+CHEMBL3545145,WX-554,10,5,7,oncology_only
 CHEMBL3545155,JI-101,23,1,1,oncology_only
-CHEMBL3545199,RG-7741,8,9,9,oncology_only
-CHEMBL3545211,TAS-108 FREE BASE,7,219,220,oncology_only
-CHEMBL3545215,BMS-911543,7,9,9,oncology_only
-CHEMBL3545224,BURIXAFOR,4,202,203,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545225,INCB-047986,5,9,9,non_oncology_indication_has_higher_phase
-CHEMBL3545235,SIMOTINIB,51,75,76,oncology_only
+CHEMBL3545199,RG-7741,8,9,3,oncology_only
+CHEMBL3545211,TAS-108 FREE BASE,5,217,218,oncology_only
+CHEMBL3545215,BMS-911543,6,9,3,oncology_only
+CHEMBL3545224,BURIXAFOR,4,201,202,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545225,INCB-047986,4,9,3,non_oncology_indication_has_higher_phase
+CHEMBL3545235,SIMOTINIB,48,26,27,oncology_only
 CHEMBL3545236,BPI-9016,27,1,1,oncology_only
-CHEMBL3545237,HE3235,11,3,3,oncology_only
-CHEMBL3545243,AS-703988,11,5,5,oncology_only
+CHEMBL3545237,HE3235,11,3,5,oncology_only
+CHEMBL3545243,AS-703988,10,5,7,oncology_only
 CHEMBL3545248,DS-7423,21,57,58,oncology_only
 CHEMBL3545259,VANUCIZUMAB,9,47,48,oncology_only
-CHEMBL3545261,BRONTICTUZUMAB,0,223,224,oncology_only
+CHEMBL3545261,BRONTICTUZUMAB,0,221,222,oncology_only
 CHEMBL3545307,MERESTINIB,25,1,1,oncology_only
-CHEMBL3545308,ROCILETINIB,51,75,76,oncology_only
-CHEMBL3545321,NMS-1116354,1,224,225,oncology_only
-CHEMBL3545330,MSX-122,4,202,203,oncology_only
-CHEMBL3545347,TALFIRASTIDE,0,225,226,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545308,ROCILETINIB,48,26,27,oncology_only
+CHEMBL3545321,NMS-1116354,1,222,223,oncology_only
+CHEMBL3545330,MSX-122,4,201,202,oncology_only
+CHEMBL3545347,TALFIRASTIDE,0,223,224,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3545354,CAFUSERTIB,6,56,57,oncology_only
-CHEMBL3545360,ASP-3026,4,13,13,oncology_only
+CHEMBL3545360,ASP-3026,4,13,14,oncology_only
 CHEMBL3545365,ALTIRATINIB,43,1,1,oncology_only
 CHEMBL3545366,VOXTALISIB,21,57,58,oncology_only
-CHEMBL3545369,EPACADOSTAT,1,226,227,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545370,EMACTUZUMAB,10,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545371,DENINTUZUMAB MAFODOTIN,4,143,144,oncology_only
-CHEMBL3545372,SOFITUZUMAB VEDOTIN,2,81,82,oncology_only
-CHEMBL3545373,ENOBLITUZUMAB,1,146,147,oncology_only
+CHEMBL3545369,EPACADOSTAT,1,224,225,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545370,EMACTUZUMAB,9,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545371,DENINTUZUMAB MAFODOTIN,4,142,143,oncology_only
+CHEMBL3545372,SOFITUZUMAB VEDOTIN,2,80,81,oncology_only
+CHEMBL3545373,ENOBLITUZUMAB,1,145,146,oncology_only
 CHEMBL3545395,BI-811283,8,1,1,oncology_only
-CHEMBL3545396,BMS-690514,61,75,76,oncology_only
-CHEMBL3545402,XL-820,17,1,1,oncology_only
-CHEMBL3545403,BMS-833923,4,182,183,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3545413,FLUMATINIB,10,1,13,oncology_only
+CHEMBL3545396,BMS-690514,58,26,27,oncology_only
+CHEMBL3545402,XL-820,16,1,1,oncology_only
+CHEMBL3545403,BMS-833923,4,181,182,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3545413,FLUMATINIB,9,13,14,oncology_only
 CHEMBL3545419,TELISOTUZUMAB,25,1,1,oncology_only
-CHEMBL3545420,AG-24322,12,9,9,oncology_only
-CHEMBL3545427,CM-082,48,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL355200,ENILURACIL,1,80,81,oncology_only
-CHEMBL3577124,LY-3009120,6,220,221,oncology_only
-CHEMBL3581693,BRILANESTRANT,7,219,220,oncology_only
+CHEMBL3545420,AG-24322,10,9,3,oncology_only
+CHEMBL3545427,CM-082,47,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL355200,ENILURACIL,1,79,80,oncology_only
+CHEMBL3577124,LY-3009120,6,218,219,oncology_only
+CHEMBL3581693,BRILANESTRANT,5,217,218,oncology_only
 CHEMBL3586404,ONATASERTIB,21,57,58,oncology_only
 CHEMBL3586573,CC-115,21,57,58,oncology_only
-CHEMBL3590106,ULIXERTINIB,2,218,219,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3590106,ULIXERTINIB,2,216,217,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3600873,MK-5108,9,1,1,oncology_only
-CHEMBL3617964,ALVELESTAT,0,227,228,non_oncology_indication_has_higher_phase
-CHEMBL3622533,FIMEPINOSTAT,13,204,205,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3622820,ITACITINIB,5,9,9,non_oncology_indication_has_higher_phase
-CHEMBL3623290,AZD-3759,51,75,76,oncology_only
-CHEMBL362558,LY-2090314,1,228,229,oncology_only
-CHEMBL3639788,TELAGLENASTAT,0,229,230,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3643413,LENIOLISIB,8,204,205,oncology_only
-CHEMBL3644252,ARRY-382,10,1,1,oncology_only
-CHEMBL3644587,2X-121,3,206,207,oncology_only
-CHEMBL3644672,BAY-1082439,6,204,205,oncology_only
-CHEMBL3647420,PYROTINIB,61,75,76,oncology_only
-CHEMBL3657311,IFEBEMTINIB,5,13,13,oncology_only
+CHEMBL3617964,ALVELESTAT,0,225,226,non_oncology_indication_has_higher_phase
+CHEMBL3622533,FIMEPINOSTAT,13,203,204,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3622820,ITACITINIB,4,9,3,non_oncology_indication_has_higher_phase
+CHEMBL3623290,AZD-3759,48,26,27,oncology_only
+CHEMBL362558,LY-2090314,1,226,227,oncology_only
+CHEMBL3639788,TELAGLENASTAT,0,227,228,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3643413,LENIOLISIB,8,203,204,oncology_only
+CHEMBL3644252,ARRY-382,9,1,1,oncology_only
+CHEMBL3644587,2X-121,2,228,229,oncology_only
+CHEMBL3644672,BAY-1082439,6,203,204,oncology_only
+CHEMBL3647420,PYROTINIB,58,26,27,oncology_only
+CHEMBL3657311,IFEBEMTINIB,5,13,14,oncology_only
 CHEMBL3659497,AZD-7451,2,1,1,oncology_only
-CHEMBL3663929,NAQUOTINIB,51,75,76,oncology_only
-CHEMBL3674570,EDICOTINIB,10,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3678958,RUSERONTINIB,85,75,76,oncology_only
-CHEMBL3686884,E-7090,11,1,46,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3663929,NAQUOTINIB,48,26,27,oncology_only
+CHEMBL3674570,EDICOTINIB,9,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3678958,RUSERONTINIB,80,26,27,oncology_only
+CHEMBL3686884,E-7090,11,1,2,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3692206,TAS-119,9,1,1,oncology_only
-CHEMBL3694769,PBF-509,5,111,112,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3707228,PLOZALIZUMAB,2,116,117,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3694769,PBF-509,5,110,111,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3707228,PLOZALIZUMAB,2,115,116,oncology_matches_or_exceeds_max_other_phase
 CHEMBL3707235,GEMIGLIPTIN,2,63,64,non_oncology_indication_has_higher_phase
-CHEMBL3707277,DEPATUXIZUMAB MAFODOTIN,51,75,76,oncology_only
-CHEMBL3707280,CG250 111IN,2,92,93,oncology_only
-CHEMBL3707294,DEPATUXIZUMAB,51,75,76,oncology_only
-CHEMBL3707297,CG250 177LU,2,92,93,oncology_only
-CHEMBL3707313,TRIFAROTENE,0,230,231,non_oncology_indication_has_higher_phase
-CHEMBL3707315,D-3263,1,195,196,oncology_only
-CHEMBL3707324,UTOMILUMAB,1,103,104,oncology_only
-CHEMBL3707325,LENZILUMAB,1,203,204,non_oncology_indication_has_higher_phase
-CHEMBL3707331,ROLAPITANT,1,118,119,non_oncology_indication_has_higher_phase
-CHEMBL3707365,BEMIPARIN,2,114,115,non_oncology_indication_has_higher_phase
-CHEMBL3707404,LUMRETUZUMAB,10,19,19,oncology_only
-CHEMBL37676,APC-100,11,3,3,oncology_only
+CHEMBL3707277,DEPATUXIZUMAB MAFODOTIN,48,26,27,oncology_only
+CHEMBL3707280,CG250 111IN,2,91,92,oncology_only
+CHEMBL3707294,DEPATUXIZUMAB,48,26,27,oncology_only
+CHEMBL3707297,CG250 177LU,2,91,92,oncology_only
+CHEMBL3707313,TRIFAROTENE,0,229,230,non_oncology_indication_has_higher_phase
+CHEMBL3707315,D-3263,1,194,195,oncology_only
+CHEMBL3707324,UTOMILUMAB,1,102,103,oncology_only
+CHEMBL3707325,LENZILUMAB,1,202,203,non_oncology_indication_has_higher_phase
+CHEMBL3707331,ROLAPITANT,1,117,118,non_oncology_indication_has_higher_phase
+CHEMBL3707365,BEMIPARIN,2,113,114,non_oncology_indication_has_higher_phase
+CHEMBL3707404,LUMRETUZUMAB,10,19,20,oncology_only
+CHEMBL37676,APC-100,11,3,5,oncology_only
 CHEMBL3785909,AMG-337,25,1,1,oncology_only
-CHEMBL3786098,PF-06459988,51,75,76,oncology_only
-CHEMBL3787344,NAZARTINIB,51,75,76,oncology_only
+CHEMBL3786098,PF-06459988,48,26,27,oncology_only
+CHEMBL3787344,NAZARTINIB,48,26,27,oncology_only
 CHEMBL3809489,BEMCENTINIB,3,1,1,oncology_matches_or_exceeds_max_other_phase
 CHEMBL383322,RESIQUIMOD,5,70,71,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3833304,TOSITUMOMAB 131I,9,42,42,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3833306,VANDORTUZUMAB VEDOTIN,0,231,232,oncology_only
-CHEMBL3833344,GANCOTAMAB,29,75,76,oncology_only
+CHEMBL3833304,TOSITUMOMAB 131I,9,42,43,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3833306,VANDORTUZUMAB VEDOTIN,0,230,231,oncology_only
+CHEMBL3833344,GANCOTAMAB,26,26,27,oncology_only
 CHEMBL3833374,ANDECALIXIMAB,2,65,66,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3833386,GALINPEPIMUT-S,1,232,233,oncology_only
-CHEMBL384304,RG-547,12,9,9,oncology_only
-CHEMBL38434,BREQUINAR,3,186,187,non_oncology_indication_has_higher_phase
-CHEMBL3894860,TRILACICLIB,8,9,9,oncology_only
-CHEMBL3899477,CONTELTINIB,23,13,13,oncology_only
-CHEMBL3905910,VORUCICLIB,8,9,9,oncology_only
-CHEMBL3907479,FGFR INHIBITOR DEBIO 1347,11,1,46,oncology_only
-CHEMBL3908979,FGF401,0,233,234,oncology_only
-CHEMBL3935857,SERABELISIB,3,204,205,oncology_only
-CHEMBL3942498,PBF-999,6,111,112,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3951811,CEP-37440,8,13,13,oncology_only
-CHEMBL395429,OXYTOCIN,0,234,235,non_oncology_indication_has_higher_phase
+CHEMBL3833386,GALINPEPIMUT-S,1,231,232,oncology_only
+CHEMBL384304,RG-547,10,9,3,oncology_only
+CHEMBL38434,BREQUINAR,3,185,186,non_oncology_indication_has_higher_phase
+CHEMBL3899477,CONTELTINIB,23,13,14,oncology_only
+CHEMBL3905910,VORUCICLIB,6,9,3,oncology_only
+CHEMBL3907479,FGFR INHIBITOR DEBIO 1347,11,1,2,oncology_only
+CHEMBL3908979,FGF401,0,232,233,oncology_only
+CHEMBL3935857,SERABELISIB,3,203,204,oncology_only
+CHEMBL3942498,PBF-999,6,110,111,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3951811,CEP-37440,8,13,14,oncology_only
+CHEMBL395429,OXYTOCIN,0,233,234,non_oncology_indication_has_higher_phase
 CHEMBL3960488,EMD-1204831,25,1,1,oncology_only
 CHEMBL397420,ACENOCOUMAROL,1,66,67,non_oncology_indication_has_higher_phase
-CHEMBL3979920,MIVAVOTINIB,6,9,9,oncology_only
-CHEMBL3984425,EGANELISIB,1,204,205,oncology_only
-CHEMBL3984441,NINGETINIB,64,1,1,oncology_only
-CHEMBL3986824,LANRAPLENIB,6,9,9,non_oncology_indication_has_higher_phase
-CHEMBL3989870,BERZOSERTIB,3,235,236,oncology_only
+CHEMBL3979920,MIVAVOTINIB,6,9,3,oncology_only
+CHEMBL3984425,EGANELISIB,1,203,204,oncology_only
+CHEMBL3984441,NINGETINIB,63,1,1,oncology_only
+CHEMBL3986824,LANRAPLENIB,6,9,3,non_oncology_indication_has_higher_phase
+CHEMBL3989870,BERZOSERTIB,3,234,235,oncology_only
 CHEMBL3989914,GLESATINIB,27,1,1,oncology_only
-CHEMBL3989929,AZELIRAGON,0,236,237,non_oncology_indication_has_higher_phase
-CHEMBL3989943,DAPANSUTRILE,0,237,238,non_oncology_indication_has_higher_phase
-CHEMBL3989970,MAVELERTINIB,51,75,76,oncology_only
-CHEMBL3989971,UPROLESELAN,0,238,239,oncology_matches_or_exceeds_max_other_phase
-CHEMBL3989988,MODOTUXIMAB,51,75,76,oncology_only
-CHEMBL3989990,ISTIRATUMAB,25,13,13,oncology_only
-CHEMBL3990004,BIROPEPIMUT-S,1,136,137,oncology_only
-CHEMBL3990011,ROVALPITUZUMAB TESIRINE,0,239,240,oncology_only
-CHEMBL3990016,OLECLUMAB,0,240,241,oncology_only
+CHEMBL3989929,AZELIRAGON,0,235,236,non_oncology_indication_has_higher_phase
+CHEMBL3989943,DAPANSUTRILE,0,236,237,non_oncology_indication_has_higher_phase
+CHEMBL3989970,MAVELERTINIB,48,26,27,oncology_only
+CHEMBL3989971,UPROLESELAN,0,237,238,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3989988,MODOTUXIMAB,48,26,27,oncology_only
+CHEMBL3989990,ISTIRATUMAB,25,13,14,oncology_only
+CHEMBL3990004,BIROPEPIMUT-S,1,135,136,oncology_only
+CHEMBL3990011,ROVALPITUZUMAB TESIRINE,0,238,239,oncology_only
+CHEMBL3990016,OLECLUMAB,0,239,240,oncology_only
 CHEMBL3990032,TELISOTUZUMAB VEDOTIN,25,1,1,oncology_only
-CHEMBL3990038,FLOTETUZUMAB,3,149,150,oncology_only
-CHEMBL3990041,NADOFARAGENE FIRADENOVEC,0,241,242,oncology_only
-CHEMBL3990044,RELATLIMAB,5,134,135,oncology_only
-CHEMBL404271,ACARBOSE,0,242,243,non_oncology_indication_has_higher_phase
-CHEMBL406050,PX-12,0,243,244,oncology_only
-CHEMBL4068611,RELACORILANT,15,3,3,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4071161,TIRABRUTINIB,6,213,214,oncology_matches_or_exceeds_max_other_phase
+CHEMBL3990038,FLOTETUZUMAB,3,148,149,oncology_only
+CHEMBL3990041,NADOFARAGENE FIRADENOVEC,0,240,241,oncology_only
+CHEMBL3990044,RELATLIMAB,5,133,134,oncology_only
+CHEMBL404271,ACARBOSE,0,241,242,non_oncology_indication_has_higher_phase
+CHEMBL406050,PX-12,0,242,243,oncology_only
+CHEMBL4068611,RELACORILANT,15,3,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4071161,TIRABRUTINIB,6,211,212,oncology_matches_or_exceeds_max_other_phase
 CHEMBL408,TROGLITAZONE,5,52,53,non_oncology_indication_has_higher_phase
-CHEMBL408194,OBATOCLAX,2,244,245,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4112930,PAMIPARIB,3,206,207,oncology_only
-CHEMBL4113131,ENSARTINIB,4,13,13,oncology_only
-CHEMBL4116008,CERDULATINIB,12,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL412309,AR-67,16,19,19,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4130229,VODOBATINIB,10,1,13,non_oncology_indication_has_higher_phase
+CHEMBL408194,OBATOCLAX,2,243,244,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4112930,PAMIPARIB,2,228,229,oncology_only
+CHEMBL4113131,ENSARTINIB,4,13,14,oncology_only
+CHEMBL4116008,CERDULATINIB,11,9,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL412309,AR-67,16,19,20,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4130229,VODOBATINIB,9,13,14,non_oncology_indication_has_higher_phase
 CHEMBL415049,BARASERTIB,8,1,1,oncology_only
 CHEMBL416146,ETORICOXIB,4,53,54,non_oncology_indication_has_higher_phase
-CHEMBL4167360,IDH305,2,245,246,oncology_only
-CHEMBL4206033,BAY1436032,2,245,246,oncology_only
-CHEMBL4209157,LIFIRAFENIB,6,220,221,oncology_only
+CHEMBL4167360,IDH305,1,244,245,oncology_only
+CHEMBL4206033,BAY1436032,1,244,245,oncology_only
+CHEMBL4209157,LIFIRAFENIB,6,218,219,oncology_only
 CHEMBL421,SULFASALAZINE,2,52,53,non_oncology_indication_has_higher_phase
-CHEMBL4213970,MK-8353,2,218,219,oncology_only
-CHEMBL4279047,VORASIDENIB,2,245,246,oncology_only
-CHEMBL4285417,CERALASERTIB,3,235,236,oncology_only
-CHEMBL428690,ALVOCIDIB,12,9,9,oncology_only
+CHEMBL4213970,MK-8353,2,216,217,oncology_only
+CHEMBL4285417,CERALASERTIB,3,234,235,oncology_only
+CHEMBL428690,ALVOCIDIB,10,9,3,oncology_only
 CHEMBL4289017,PF-03814735,14,1,1,oncology_only
 CHEMBL4297163,MUPARFOSTAT,4,47,48,oncology_only
 CHEMBL4297181,SAMOTOLISIB,21,57,58,oncology_only
-CHEMBL4297184,CIFORADENANT,5,111,112,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297190,SURUFATINIB,5,1,46,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297235,OMBIPEPIMUT-S,1,232,233,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297236,LISOCABTAGENE MARALEUCEL,4,143,144,oncology_only
-CHEMBL4297258,FIRMONERTINIB,51,75,76,oncology_only
-CHEMBL4297289,BOMEDEMSTAT,0,246,247,non_oncology_indication_has_higher_phase
-CHEMBL4297300,LB-100,0,247,248,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297315,PCI-27483,0,248,249,oncology_only
-CHEMBL4297509,ELACESTRANT,7,219,220,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297555,RESIMMUNE,9,82,83,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297558,INOTUZUMAB,6,128,129,oncology_only
-CHEMBL4297560,GATIPOTUZUMAB,5,84,85,oncology_only
-CHEMBL4297562,DKN-01,1,152,153,oncology_only
-CHEMBL4297563,PACMILIMAB,7,134,135,oncology_only
-CHEMBL4297571,PENPULIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297577,BELAPECTIN,1,249,250,non_oncology_indication_has_higher_phase
-CHEMBL4297584,TENALISIB,9,204,205,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297598,LINRODOSTAT,1,226,227,oncology_only
-CHEMBL4297615,PARSACLISIB,8,204,205,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297184,CIFORADENANT,5,110,111,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297190,SURUFATINIB,5,1,2,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297235,OMBIPEPIMUT-S,1,231,232,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297236,LISOCABTAGENE MARALEUCEL,4,142,143,oncology_only
+CHEMBL4297258,FIRMONERTINIB,48,26,27,oncology_only
+CHEMBL4297289,BOMEDEMSTAT,0,245,246,non_oncology_indication_has_higher_phase
+CHEMBL4297300,LB-100,0,246,247,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297315,PCI-27483,0,247,248,oncology_only
+CHEMBL4297555,RESIMMUNE,9,81,82,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297558,INOTUZUMAB,6,127,128,oncology_only
+CHEMBL4297560,GATIPOTUZUMAB,5,83,84,oncology_only
+CHEMBL4297562,DKN-01,1,151,152,oncology_only
+CHEMBL4297563,PACMILIMAB,7,133,134,oncology_only
+CHEMBL4297571,PENPULIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297577,BELAPECTIN,1,248,249,non_oncology_indication_has_higher_phase
+CHEMBL4297584,TENALISIB,9,203,204,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297598,LINRODOSTAT,1,224,225,oncology_only
+CHEMBL4297615,PARSACLISIB,8,203,204,oncology_matches_or_exceeds_max_other_phase
 CHEMBL4297631,TELRATOLIMOD,5,70,71,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297640,VECABRUTINIB,6,213,214,oncology_only
-CHEMBL4297644,SIMUROSERTIB,1,224,225,oncology_only
-CHEMBL4297674,BRANEBRUTINIB,6,213,214,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297640,VECABRUTINIB,6,211,212,oncology_only
+CHEMBL4297644,SIMUROSERTIB,1,222,223,oncology_only
+CHEMBL4297674,BRANEBRUTINIB,6,211,212,oncology_matches_or_exceeds_max_other_phase
 CHEMBL4297680,1018 ISS,6,70,71,non_oncology_indication_has_higher_phase
-CHEMBL4297701,BIO-11006,0,250,251,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297713,CABIRALIZUMAB,10,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297715,CAMRELIZUMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297717,CD24FC,0,251,252,non_oncology_indication_has_higher_phase
-CHEMBL4297718,CD40 LIGAND,6,87,88,oncology_only
-CHEMBL4297721,CDX-1140,6,87,88,oncology_only
-CHEMBL4297728,CIRMTUZUMAB,0,252,253,oncology_only
-CHEMBL4297736,PRALUZATAMAB RAVTANSINE,0,253,254,oncology_only
+CHEMBL4297701,BIO-11006,0,249,250,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297713,CABIRALIZUMAB,9,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297715,CAMRELIZUMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297717,CD24FC,0,250,251,non_oncology_indication_has_higher_phase
+CHEMBL4297718,CD40 LIGAND,6,86,87,oncology_only
+CHEMBL4297721,CDX-1140,6,86,87,oncology_only
+CHEMBL4297728,CIRMTUZUMAB,0,251,252,oncology_only
+CHEMBL4297736,PRALUZATAMAB RAVTANSINE,0,252,253,oncology_only
 CHEMBL4297748,ONVITRELIN UCALONTIDE,3,0,0,oncology_only
-CHEMBL4297777,LMB-100,9,82,83,oncology_only
-CHEMBL4297784,FAVEZELIMAB,5,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297785,VIBOSTOLIMAB,6,254,255,oncology_only
-CHEMBL4297787,MONALIZUMAB,0,255,256,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297789,MT-3724,9,42,42,oncology_only
-CHEMBL4297800,PEGTEOGRASTIM,2,124,125,oncology_only
-CHEMBL4297828,ADEBRELIMAB,7,134,135,oncology_only
-CHEMBL4297829,SINTILIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297831,SPARTALIZUMAB,18,134,135,oncology_only
-CHEMBL4297833,MEZAGITAMAB,1,256,257,non_oncology_indication_has_higher_phase
-CHEMBL4297837,TALACOTUZUMAB,3,149,150,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297777,LMB-100,9,81,82,oncology_only
+CHEMBL4297784,FAVEZELIMAB,5,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297785,VIBOSTOLIMAB,6,253,254,oncology_only
+CHEMBL4297787,MONALIZUMAB,0,254,255,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297789,MT-3724,9,42,43,oncology_only
+CHEMBL4297800,PEGTEOGRASTIM,2,123,124,oncology_only
+CHEMBL4297828,ADEBRELIMAB,7,133,134,oncology_only
+CHEMBL4297829,SINTILIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297831,SPARTALIZUMAB,18,133,134,oncology_only
+CHEMBL4297833,MEZAGITAMAB,1,255,256,non_oncology_indication_has_higher_phase
+CHEMBL4297837,TALACOTUZUMAB,3,148,149,oncology_matches_or_exceeds_max_other_phase
 CHEMBL4297838,TILSOTOLIMOD,6,70,71,oncology_only
-CHEMBL4297842,TOMUZOTUXIMAB,51,75,76,oncology_only
-CHEMBL4297845,TRU-015,9,42,42,non_oncology_indication_has_higher_phase
-CHEMBL4297848,VOFATAMAB,5,1,46,oncology_only
-CHEMBL4297850,XENTUZUMAB,1,150,151,oncology_only
-CHEMBL4297856,ZIMBERELIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297858,BUDIGALIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297859,AZINTUXIZUMAB VEDOTIN,0,257,258,oncology_only
-CHEMBL4297865,ABIVERTINIB,57,75,76,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297871,CAMIDANLUMAB TESIRINE,2,82,83,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297876,ZALIFRELIMAB,3,134,135,oncology_only
-CHEMBL4297877,BALSTILIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297880,EVORPACEPT,1,258,259,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297883,IVUXOLIMAB,2,166,167,oncology_only
-CHEMBL4297884,PEPINEMAB,0,259,260,non_oncology_indication_has_higher_phase
-CHEMBL4297886,ASUNERCEPT,0,260,261,non_oncology_indication_has_higher_phase
-CHEMBL4297888,SOTIGALIMAB,6,87,88,oncology_only
-CHEMBL4297891,CUSATUZUMAB,2,132,133,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297892,ANVATABART OPADOTIN,25,75,76,oncology_only
-CHEMBL4297894,ASP-8374,6,254,255,oncology_only
-CHEMBL4297923,RASDEGAFUSP ALFA,0,261,262,oncology_only
-CHEMBL4297926,CJM-112,0,262,263,non_oncology_indication_has_higher_phase
-CHEMBL4297935,RG-7841,0,263,264,oncology_only
-CHEMBL4297938,LIFASTUZUMAB VEDOTIN,0,264,265,oncology_only
-CHEMBL4297939,DATOPOTAMAB DERUXTECAN,16,19,19,oncology_only
-CHEMBL4297960,DAVANAT,1,249,250,oncology_only
-CHEMBL4297968,GSK-3174998,2,166,167,oncology_only
-CHEMBL4297969,FELADILIMAB,1,265,266,oncology_only
-CHEMBL4297985,MAGROLIMAB,1,258,259,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4297991,PIVEKIMAB SUNIRINE,3,149,150,oncology_only
+CHEMBL4297842,TOMUZOTUXIMAB,48,26,27,oncology_only
+CHEMBL4297845,TRU-015,9,42,43,non_oncology_indication_has_higher_phase
+CHEMBL4297848,VOFATAMAB,5,1,2,oncology_only
+CHEMBL4297850,XENTUZUMAB,1,149,150,oncology_only
+CHEMBL4297856,ZIMBERELIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297858,BUDIGALIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297859,AZINTUXIZUMAB VEDOTIN,0,256,257,oncology_only
+CHEMBL4297865,ABIVERTINIB,54,26,27,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297871,CAMIDANLUMAB TESIRINE,2,81,82,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297876,ZALIFRELIMAB,3,133,134,oncology_only
+CHEMBL4297877,BALSTILIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297880,EVORPACEPT,1,257,258,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297883,IVUXOLIMAB,2,165,166,oncology_only
+CHEMBL4297884,PEPINEMAB,0,258,259,non_oncology_indication_has_higher_phase
+CHEMBL4297886,ASUNERCEPT,0,259,260,non_oncology_indication_has_higher_phase
+CHEMBL4297888,SOTIGALIMAB,6,86,87,oncology_only
+CHEMBL4297891,CUSATUZUMAB,2,131,132,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297892,ANVATABART OPADOTIN,23,26,27,oncology_only
+CHEMBL4297894,ASP-8374,6,253,254,oncology_only
+CHEMBL4297923,RASDEGAFUSP ALFA,0,260,261,oncology_only
+CHEMBL4297926,CJM-112,0,261,262,non_oncology_indication_has_higher_phase
+CHEMBL4297935,RG-7841,0,262,263,oncology_only
+CHEMBL4297938,LIFASTUZUMAB VEDOTIN,0,263,264,oncology_only
+CHEMBL4297939,DATOPOTAMAB DERUXTECAN,16,19,20,oncology_only
+CHEMBL4297960,DAVANAT,1,248,249,oncology_only
+CHEMBL4297968,GSK-3174998,2,165,166,oncology_only
+CHEMBL4297969,FELADILIMAB,1,264,265,oncology_only
+CHEMBL4297985,MAGROLIMAB,1,257,258,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4297991,PIVEKIMAB SUNIRINE,3,148,149,oncology_only
 CHEMBL4297993,EMD-1201081,6,70,71,oncology_only
 CHEMBL4297994,TILSOTOLIMOD SODIUM,6,70,71,oncology_matches_or_exceeds_max_other_phase
 CHEMBL4297995,BAZLITORAN,10,70,71,non_oncology_indication_has_higher_phase
-CHEMBL4297998,LACUTAMAB,0,266,267,oncology_only
-CHEMBL4298001,CETRELIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298004,VOPRATELIMAB,1,265,266,oncology_only
-CHEMBL4298006,ENVAFOLIMAB,7,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4298009,IERAMILIMAB,5,134,135,oncology_only
-CHEMBL4298013,ELGEMTUMAB,10,19,19,oncology_only
-CHEMBL4298024,BINTRAFUSP ALFA,7,134,135,oncology_only
-CHEMBL4298045,INDUSATUMAB VEDOTIN,2,214,215,oncology_only
-CHEMBL4298050,TIRAGOLUMAB,6,254,255,oncology_only
-CHEMBL4298079,SEPHB4-HSA,0,267,268,oncology_only
-CHEMBL4298084,ODRONEXTAMAB,9,42,42,oncology_only
-CHEMBL4298085,FIANLIMAB,5,134,135,oncology_only
-CHEMBL4298088,CETUXIMAB SAROTALOCAN,51,75,76,oncology_only
-CHEMBL4298089,CODRITUZUMAB,0,268,269,oncology_only
-CHEMBL4298090,SIMLUKAFUSP ALFA,2,139,140,oncology_only
-CHEMBL4298098,TUSAMITAMAB RAVTANSINE,2,82,83,oncology_only
-CHEMBL4298101,LADIRATUZUMAB VEDOTIN,0,269,270,oncology_only
+CHEMBL4297998,LACUTAMAB,0,265,266,oncology_only
+CHEMBL4298001,CETRELIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4298004,VOPRATELIMAB,1,264,265,oncology_only
+CHEMBL4298006,ENVAFOLIMAB,7,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4298009,IERAMILIMAB,5,133,134,oncology_only
+CHEMBL4298013,ELGEMTUMAB,10,19,20,oncology_only
+CHEMBL4298024,BINTRAFUSP ALFA,7,133,134,oncology_only
+CHEMBL4298045,INDUSATUMAB VEDOTIN,2,212,213,oncology_only
+CHEMBL4298050,TIRAGOLUMAB,6,253,254,oncology_only
+CHEMBL4298079,SEPHB4-HSA,0,266,267,oncology_only
+CHEMBL4298084,ODRONEXTAMAB,9,42,43,oncology_only
+CHEMBL4298085,FIANLIMAB,5,133,134,oncology_only
+CHEMBL4298088,CETUXIMAB SAROTALOCAN,48,26,27,oncology_only
+CHEMBL4298089,CODRITUZUMAB,0,267,268,oncology_only
+CHEMBL4298090,SIMLUKAFUSP ALFA,2,138,139,oncology_only
+CHEMBL4298098,TUSAMITAMAB RAVTANSINE,2,81,82,oncology_only
+CHEMBL4298101,LADIRATUZUMAB VEDOTIN,0,268,269,oncology_only
 CHEMBL4298119,OLINVACIMAB,20,1,1,oncology_only
-CHEMBL4298123,COBOLIMAB,2,134,135,oncology_only
-CHEMBL4298178,TRASTUZUMAB DUOCARMAZINE,25,75,76,oncology_only
-CHEMBL4298191,SASANLIMAB,18,134,135,oncology_only
-CHEMBL4298205,ETIGILIMAB,6,254,255,oncology_only
-CHEMBL429910,DAPAGLIFLOZIN,2,117,118,non_oncology_indication_has_higher_phase
-CHEMBL4303187,SETANAXIB,0,270,271,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4303201,CATEQUENTINIB,36,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4303241,BAY-1161909,1,271,272,oncology_only
-CHEMBL4303323,ACALISIB,8,204,205,oncology_only
-CHEMBL4303525,OMAVELOXOLONE,0,272,273,non_oncology_indication_has_higher_phase
-CHEMBL4303596,AMG-319,8,204,205,oncology_only
-CHEMBL4303729,PLIXORAFENIB,6,220,221,oncology_matches_or_exceeds_max_other_phase
-CHEMBL431733,NAMODENOSON,0,273,274,oncology_matches_or_exceeds_max_other_phase
-CHEMBL435191,EDOTECARIN,16,19,19,oncology_only
-CHEMBL443684,NAVITOCLAX,2,244,245,oncology_matches_or_exceeds_max_other_phase
-CHEMBL444172,ZOSUQUIDAR,3,10,10,oncology_only
-CHEMBL444929,SQUALAMINE,0,274,275,non_oncology_indication_has_higher_phase
-CHEMBL445,NORTRIPTYLINE,6,16,16,non_oncology_indication_has_higher_phase
-CHEMBL4456085,BAY-1217389,1,271,272,oncology_only
+CHEMBL4298123,COBOLIMAB,2,133,134,oncology_only
+CHEMBL4298178,TRASTUZUMAB DUOCARMAZINE,23,26,27,oncology_only
+CHEMBL4298191,SASANLIMAB,18,133,134,oncology_only
+CHEMBL4298205,ETIGILIMAB,6,253,254,oncology_only
+CHEMBL429910,DAPAGLIFLOZIN,2,116,117,non_oncology_indication_has_higher_phase
+CHEMBL4303187,SETANAXIB,0,269,270,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4303201,CATEQUENTINIB,35,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4303241,BAY-1161909,1,270,271,oncology_only
+CHEMBL4303323,ACALISIB,8,203,204,oncology_only
+CHEMBL4303525,OMAVELOXOLONE,0,271,272,non_oncology_indication_has_higher_phase
+CHEMBL4303596,AMG-319,8,203,204,oncology_only
+CHEMBL4303729,PLIXORAFENIB,6,218,219,oncology_matches_or_exceeds_max_other_phase
+CHEMBL431733,NAMODENOSON,0,272,273,oncology_matches_or_exceeds_max_other_phase
+CHEMBL435191,EDOTECARIN,16,19,20,oncology_only
+CHEMBL443684,NAVITOCLAX,2,243,244,oncology_matches_or_exceeds_max_other_phase
+CHEMBL444172,ZOSUQUIDAR,3,10,11,oncology_only
+CHEMBL444929,SQUALAMINE,0,273,274,non_oncology_indication_has_higher_phase
+CHEMBL445,NORTRIPTYLINE,6,16,17,non_oncology_indication_has_higher_phase
+CHEMBL4456085,BAY-1217389,1,270,271,oncology_only
 CHEMBL4461070,SAR-125844,25,1,1,oncology_only
-CHEMBL4466233,PEMRAMETOSTAT,0,275,276,oncology_only
-CHEMBL4475463,AMCENESTRANT,7,219,220,oncology_only
-CHEMBL451930,PLITIDEPSIN,0,276,277,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4558324,LAZERTINIB,51,75,76,oncology_matches_or_exceeds_max_other_phase
-CHEMBL456,ETHACRYNIC ACID,2,7,7,non_oncology_indication_has_higher_phase
-CHEMBL457,GEMFIBROZIL,2,277,278,non_oncology_indication_has_higher_phase
-CHEMBL4577523,GOLIDOCITINIB,5,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594275,GUSACITINIB,6,9,9,non_oncology_indication_has_higher_phase
-CHEMBL4594298,ENCEQUIDAR,3,10,10,oncology_only
-CHEMBL4594352,TLC-388,16,19,19,oncology_only
-CHEMBL4594355,APL-501,18,134,135,oncology_only
-CHEMBL4594357,IANALUMAB,0,278,279,non_oncology_indication_has_higher_phase
+CHEMBL4466233,PEMRAMETOSTAT,0,274,275,oncology_only
+CHEMBL4475463,AMCENESTRANT,5,217,218,oncology_only
+CHEMBL451930,PLITIDEPSIN,0,275,276,oncology_matches_or_exceeds_max_other_phase
+CHEMBL456,ETHACRYNIC ACID,2,7,9,non_oncology_indication_has_higher_phase
+CHEMBL457,GEMFIBROZIL,2,276,277,non_oncology_indication_has_higher_phase
+CHEMBL4577523,GOLIDOCITINIB,4,9,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594275,GUSACITINIB,6,9,3,non_oncology_indication_has_higher_phase
+CHEMBL4594298,ENCEQUIDAR,3,10,11,oncology_only
+CHEMBL4594352,TLC-388,16,19,20,oncology_only
+CHEMBL4594355,APL-501,18,133,134,oncology_only
+CHEMBL4594357,IANALUMAB,0,277,278,non_oncology_indication_has_higher_phase
 CHEMBL4594401,RAFUTROMBOPAG,2,49,50,non_oncology_indication_has_higher_phase
-CHEMBL4594417,PRUXELUTAMIDE,11,3,3,non_oncology_indication_has_higher_phase
-CHEMBL4594419,BMS-813160,4,116,117,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594442,IMARADENANT,5,111,112,oncology_only
-CHEMBL4594455,AGS-16C3F,0,279,280,oncology_only
-CHEMBL4594456,CADONILIMAB,21,134,135,oncology_only
-CHEMBL4594462,BATIRAXCEPT,0,280,281,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594463,AVDORALIMAB,0,281,282,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594417,PRUXELUTAMIDE,11,3,5,non_oncology_indication_has_higher_phase
+CHEMBL4594419,BMS-813160,4,115,116,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594442,IMARADENANT,5,110,111,oncology_only
+CHEMBL4594455,AGS-16C3F,0,278,279,oncology_only
+CHEMBL4594456,CADONILIMAB,21,133,134,oncology_only
+CHEMBL4594462,BATIRAXCEPT,0,279,280,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594463,AVDORALIMAB,0,280,281,oncology_matches_or_exceeds_max_other_phase
 CHEMBL4594470,CVX-060,6,47,48,oncology_only
-CHEMBL4594472,BAFISONTAMAB,76,75,76,oncology_only
-CHEMBL4594485,OLAPTESED PEGOL,0,282,283,oncology_only
-CHEMBL4594517,GILORALIMAB,6,87,88,oncology_only
-CHEMBL4594531,BI-836826,2,142,143,oncology_only
-CHEMBL4594536,CS-1003,18,134,135,oncology_only
-CHEMBL4594549,PIMURUTAMAB,51,75,76,oncology_only
-CHEMBL4594550,SERPLULIMAB,18,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594554,TAFOLECIMAB,2,191,192,non_oncology_indication_has_higher_phase
-CHEMBL4594557,EFTILAGIMOD ALFA,5,134,135,oncology_only
-CHEMBL4594558,RAGIFILIMAB,1,157,158,oncology_only
-CHEMBL4594566,ONGERICIMAB,2,191,192,non_oncology_indication_has_higher_phase
-CHEMBL4594568,KN-026,25,75,76,oncology_only
-CHEMBL4594575,SABATOLIMAB,2,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594578,TEBOTELIMAB,23,134,135,oncology_only
-CHEMBL4594579,FELZARTAMAB,1,256,257,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594602,LOMVASTOMIG,20,134,135,oncology_only
-CHEMBL4594608,AXATILIMAB,10,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4594611,PATRITUMAB DERUXTECAN,26,19,19,oncology_only
+CHEMBL4594472,BAFISONTAMAB,73,26,27,oncology_only
+CHEMBL4594485,OLAPTESED PEGOL,0,281,282,oncology_only
+CHEMBL4594517,GILORALIMAB,6,86,87,oncology_only
+CHEMBL4594531,BI-836826,2,141,142,oncology_only
+CHEMBL4594536,CS-1003,18,133,134,oncology_only
+CHEMBL4594549,PIMURUTAMAB,48,26,27,oncology_only
+CHEMBL4594550,SERPLULIMAB,18,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594554,TAFOLECIMAB,2,190,191,non_oncology_indication_has_higher_phase
+CHEMBL4594557,EFTILAGIMOD ALFA,5,133,134,oncology_only
+CHEMBL4594558,RAGIFILIMAB,1,156,157,oncology_only
+CHEMBL4594566,ONGERICIMAB,2,190,191,non_oncology_indication_has_higher_phase
+CHEMBL4594568,KN-026,23,26,27,oncology_only
+CHEMBL4594575,SABATOLIMAB,2,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594578,TEBOTELIMAB,23,133,134,oncology_only
+CHEMBL4594579,FELZARTAMAB,1,255,256,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594602,LOMVASTOMIG,20,133,134,oncology_only
+CHEMBL4594608,AXATILIMAB,9,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4594611,PATRITUMAB DERUXTECAN,26,19,20,oncology_only
 CHEMBL460702,BMS-777607,25,1,1,oncology_only
 CHEMBL461101,ELTROMBOPAG,2,49,50,non_oncology_indication_has_higher_phase
-CHEMBL4647810,ELIMUSERTIB,3,235,236,oncology_only
-CHEMBL4650214,ZANDELISIB,8,204,205,oncology_only
-CHEMBL4650230,SIMUFILAM,0,283,284,non_oncology_indication_has_higher_phase
-CHEMBL4650276,REZVILUTAMIDE,11,3,3,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650279,TUXOBERTINIB,61,75,76,oncology_only
-CHEMBL4650281,CLN-081,51,75,76,oncology_only
-CHEMBL4650283,FF-10101,26,1,1,oncology_only
-CHEMBL4650286,M4344,3,235,236,oncology_only
-CHEMBL4650288,FLYSYN,26,1,1,oncology_only
-CHEMBL4650290,GC1118,51,75,76,oncology_only
-CHEMBL4650292,CDX-3379,10,19,19,oncology_only
-CHEMBL4650293,APRUTUMAB IXADOTIN,7,1,46,oncology_only
-CHEMBL4650295,AMG553,26,1,1,oncology_only
-CHEMBL4650297,HMPL-453,11,1,46,oncology_only
-CHEMBL4650298,PLB1003,4,13,13,oncology_only
-CHEMBL4650299,HEPARIN,5,31,31,non_oncology_indication_has_higher_phase
-CHEMBL4650316,GIREDESTRANT,7,219,220,oncology_only
-CHEMBL4650321,ORELABRUTINIB,6,213,214,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650336,EMVODODSTAT,3,186,187,non_oncology_indication_has_higher_phase
-CHEMBL4650338,EDRALBRUTINIB,6,213,214,non_oncology_indication_has_higher_phase
-CHEMBL4650342,ONZIGOLIDE,3,284,285,oncology_only
-CHEMBL4650365,CAMIZESTRANT,7,219,220,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650374,APG-2575,2,244,245,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650387,CDX-301,26,1,1,oncology_only
-CHEMBL4650392,DOMVANALIMAB,6,254,255,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650411,OCIPERLIMAB,6,254,255,oncology_only
-CHEMBL4650419,QUAVONLIMAB,3,134,135,oncology_only
-CHEMBL4650423,DANBURSTOTUG,7,134,135,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650424,SVN53-67/M57-KLH PEPTIDE VACCINE,0,285,286,oncology_only
-CHEMBL4650472,PUCOTENLIMAB,18,134,135,oncology_only
-CHEMBL4650473,IBI-939,6,254,255,oncology_only
-CHEMBL4650482,PIMIVALIMAB,18,134,135,oncology_only
-CHEMBL4650483,ERFONRILIMAB,10,134,135,oncology_only
+CHEMBL4647810,ELIMUSERTIB,3,234,235,oncology_only
+CHEMBL4650214,ZANDELISIB,8,203,204,oncology_only
+CHEMBL4650230,SIMUFILAM,0,282,283,non_oncology_indication_has_higher_phase
+CHEMBL4650276,REZVILUTAMIDE,11,3,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650279,TUXOBERTINIB,58,26,27,oncology_only
+CHEMBL4650281,CLN-081,48,26,27,oncology_only
+CHEMBL4650283,FF-10101,25,1,1,oncology_only
+CHEMBL4650286,M4344,3,234,235,oncology_only
+CHEMBL4650288,FLYSYN,25,1,1,oncology_only
+CHEMBL4650290,GC1118,48,26,27,oncology_only
+CHEMBL4650292,CDX-3379,10,19,20,oncology_only
+CHEMBL4650293,APRUTUMAB IXADOTIN,7,1,2,oncology_only
+CHEMBL4650295,AMG553,25,1,1,oncology_only
+CHEMBL4650297,HMPL-453,11,1,2,oncology_only
+CHEMBL4650298,PLB1003,4,13,14,oncology_only
+CHEMBL4650299,HEPARIN,5,31,32,non_oncology_indication_has_higher_phase
+CHEMBL4650316,GIREDESTRANT,5,217,218,oncology_only
+CHEMBL4650321,ORELABRUTINIB,6,211,212,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650336,EMVODODSTAT,3,185,186,non_oncology_indication_has_higher_phase
+CHEMBL4650338,EDRALBRUTINIB,6,211,212,non_oncology_indication_has_higher_phase
+CHEMBL4650342,ONZIGOLIDE,3,283,284,oncology_only
+CHEMBL4650365,CAMIZESTRANT,5,217,218,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650374,APG-2575,2,243,244,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650387,CDX-301,25,1,1,oncology_only
+CHEMBL4650392,DOMVANALIMAB,6,253,254,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650411,OCIPERLIMAB,6,253,254,oncology_only
+CHEMBL4650419,QUAVONLIMAB,3,133,134,oncology_only
+CHEMBL4650423,DANBURSTOTUG,7,133,134,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650424,SVN53-67/M57-KLH PEPTIDE VACCINE,0,284,285,oncology_only
+CHEMBL4650472,PUCOTENLIMAB,18,133,134,oncology_only
+CHEMBL4650473,IBI-939,6,253,254,oncology_only
+CHEMBL4650482,PIMIVALIMAB,18,133,134,oncology_only
+CHEMBL4650483,ERFONRILIMAB,10,133,134,oncology_only
 CHEMBL4650486,ZANSECIMAB,6,47,48,non_oncology_indication_has_higher_phase
-CHEMBL4650516,FINOTONLIMAB,18,134,135,oncology_only
-CHEMBL4650521,BATOPROTAFIB,0,286,287,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4650989,TALETRECTINIB,0,287,288,oncology_only
-CHEMBL471737,IVABRADINE,0,288,289,non_oncology_indication_has_higher_phase
-CHEMBL4740383,ETRUMADENANT,5,111,112,oncology_only
-CHEMBL4742157,GSK-2256098,5,13,13,non_oncology_indication_has_higher_phase
-CHEMBL4751394,BAY-1125976,1,289,290,oncology_only
-CHEMBL4761468,AUMOLERTINIB,51,75,76,oncology_matches_or_exceeds_max_other_phase
-CHEMBL479,THIORIDAZINE,4,112,113,non_oncology_indication_has_higher_phase
-CHEMBL4790100,AKN-028,26,1,1,oncology_only
-CHEMBL4802129,BALIXAFORTIDE,4,202,203,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4802152,SENAPARIB,3,206,207,oncology_only
-CHEMBL4802165,BEMARITUZUMAB,8,1,46,oncology_only
-CHEMBL4802209,INCB-086550,7,134,135,oncology_only
-CHEMBL4802221,SOCAZOLIMAB,7,134,135,oncology_only
-CHEMBL481611,ODANACATIB,0,290,291,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650516,FINOTONLIMAB,18,133,134,oncology_only
+CHEMBL4650521,BATOPROTAFIB,0,285,286,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4650989,TALETRECTINIB,0,286,287,oncology_only
+CHEMBL471737,IVABRADINE,0,287,288,non_oncology_indication_has_higher_phase
+CHEMBL4740383,ETRUMADENANT,5,110,111,oncology_only
+CHEMBL4742157,GSK-2256098,5,13,14,non_oncology_indication_has_higher_phase
+CHEMBL4751394,BAY-1125976,1,288,289,oncology_only
+CHEMBL4761468,AUMOLERTINIB,48,26,27,oncology_matches_or_exceeds_max_other_phase
+CHEMBL479,THIORIDAZINE,4,111,112,non_oncology_indication_has_higher_phase
+CHEMBL4790100,AKN-028,25,1,1,oncology_only
+CHEMBL4802129,BALIXAFORTIDE,4,201,202,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4802152,SENAPARIB,2,228,229,oncology_only
+CHEMBL4802165,BEMARITUZUMAB,8,1,2,oncology_only
+CHEMBL4802209,INCB-086550,7,133,134,oncology_only
+CHEMBL4802221,SOCAZOLIMAB,7,133,134,oncology_only
+CHEMBL481611,ODANACATIB,0,289,290,oncology_matches_or_exceeds_max_other_phase
 CHEMBL482967,CYC-116,20,1,1,oncology_only
-CHEMBL482968,ENMD-2076,69,1,1,oncology_only
+CHEMBL482968,ENMD-2076,68,1,1,oncology_only
 CHEMBL483158,ALISERTIB,9,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL483321,CP-724714,25,75,76,oncology_only
-CHEMBL483465,ELRAGLUSIB,1,228,229,oncology_matches_or_exceeds_max_other_phase
-CHEMBL4871106,RUPITASERTIB,1,289,290,oncology_only
-CHEMBL489,AFIMOXIFENE,0,291,292,oncology_matches_or_exceeds_max_other_phase
-CHEMBL491473,CEDIRANIB,17,1,1,oncology_only
-CHEMBL494,ILOPROST,0,292,293,non_oncology_indication_has_higher_phase
-CHEMBL495,ALPROSTADIL,0,293,294,non_oncology_indication_has_higher_phase
-CHEMBL495727,AT-9283,50,1,1,oncology_only
+CHEMBL483321,CP-724714,23,26,27,oncology_only
+CHEMBL483465,ELRAGLUSIB,1,226,227,oncology_matches_or_exceeds_max_other_phase
+CHEMBL4871106,RUPITASERTIB,1,288,289,oncology_only
+CHEMBL489,AFIMOXIFENE,0,290,291,oncology_matches_or_exceeds_max_other_phase
+CHEMBL491473,CEDIRANIB,16,1,1,oncology_only
+CHEMBL494,ILOPROST,0,291,292,non_oncology_indication_has_higher_phase
+CHEMBL495,ALPROSTADIL,0,292,293,non_oncology_indication_has_higher_phase
+CHEMBL495727,AT-9283,47,1,1,oncology_only
 CHEMBL496102,AMG-208,25,1,1,oncology_only
 CHEMBL499,TIMOLOL,2,59,60,non_oncology_indication_has_higher_phase
-CHEMBL502,DONEPEZIL,0,294,295,non_oncology_indication_has_higher_phase
-CHEMBL503,LOVASTATIN,6,6,6,non_oncology_indication_has_higher_phase
-CHEMBL506981,REMINERTANT,0,295,296,oncology_only
-CHEMBL507361,MIRDAMETINIB,11,5,5,oncology_matches_or_exceeds_max_other_phase
+CHEMBL502,DONEPEZIL,0,293,294,non_oncology_indication_has_higher_phase
+CHEMBL503,LOVASTATIN,6,6,8,non_oncology_indication_has_higher_phase
+CHEMBL506981,REMINERTANT,0,294,295,oncology_only
+CHEMBL507361,MIRDAMETINIB,10,5,7,oncology_matches_or_exceeds_max_other_phase
 CHEMBL5095025,PANULISIB,22,57,58,oncology_only
-CHEMBL5095030,MOTIXAFORTIDE,4,202,203,oncology_matches_or_exceeds_max_other_phase
+CHEMBL5095030,MOTIXAFORTIDE,4,201,202,oncology_matches_or_exceeds_max_other_phase
 CHEMBL5095033,IBCASERTIB,8,1,1,oncology_only
-CHEMBL5095034,SOVLEPLENIB,6,9,9,non_oncology_indication_has_higher_phase
-CHEMBL5095036,AZENOSERTIB,1,113,114,oncology_only
-CHEMBL5095273,DISITAMAB VEDOTIN,25,75,76,oncology_only
+CHEMBL5095034,SOVLEPLENIB,6,9,3,non_oncology_indication_has_higher_phase
+CHEMBL5095036,AZENOSERTIB,1,112,113,oncology_only
+CHEMBL5095273,DISITAMAB VEDOTIN,23,26,27,oncology_only
 CHEMBL5095312,MECBOTAMAB VEDOTIN,3,1,1,oncology_only
-CHEMBL511142,BUPRENORPHINE,4,25,25,non_oncology_indication_has_higher_phase
+CHEMBL511142,BUPRENORPHINE,4,25,26,non_oncology_indication_has_higher_phase
 CHEMBL513909,BI-2536,6,56,57,oncology_only
-CHEMBL514201,TALMAPIMOD,1,188,189,oncology_matches_or_exceeds_max_other_phase
-CHEMBL516,CYPROHEPTADINE,5,22,22,non_oncology_indication_has_higher_phase
+CHEMBL514201,TALMAPIMOD,1,187,188,oncology_matches_or_exceeds_max_other_phase
+CHEMBL516,CYPROHEPTADINE,5,22,23,non_oncology_indication_has_higher_phase
 CHEMBL517712,ATROPINE,3,55,56,non_oncology_indication_has_higher_phase
-CHEMBL522892,DOVITINIB,38,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL52440,DEXTROMETHORPHAN,0,296,297,non_oncology_indication_has_higher_phase
-CHEMBL5267842,PALTUSOTINE,1,284,285,non_oncology_indication_has_higher_phase
-CHEMBL52885,ENMD-981693,47,1,1,oncology_only
-CHEMBL5314381,IRINOTECAN SUCROSOFATE,16,19,19,oncology_only
+CHEMBL522892,DOVITINIB,37,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL52440,DEXTROMETHORPHAN,0,295,296,non_oncology_indication_has_higher_phase
+CHEMBL5267842,PALTUSOTINE,1,283,284,non_oncology_indication_has_higher_phase
+CHEMBL52885,ENMD-981693,46,1,1,oncology_only
+CHEMBL5314381,IRINOTECAN SUCROSOFATE,16,19,20,oncology_only
 CHEMBL5314387,MK-1496,6,56,57,oncology_only
-CHEMBL5314388,RG-7602,8,9,9,oncology_only
-CHEMBL5314391,XL-999,34,1,1,oncology_only
-CHEMBL5314406,4SC-203,26,1,1,oncology_only
-CHEMBL5314408,AZD-0424,12,1,13,oncology_only
-CHEMBL5314410,THELIATINIB,51,75,76,oncology_only
-CHEMBL5314411,EPITINIB,51,75,76,oncology_only
-CHEMBL5314551,ADAKITUG,0,297,298,oncology_matches_or_exceeds_max_other_phase
-CHEMBL5314722,ALEMTUZUMAB BETA,0,298,299,oncology_only
-CHEMBL5314782,TRASTUZUMAB BOTIDOTIN,25,75,76,oncology_only
-CHEMBL5314878,SIGVOTATUG,1,299,300,oncology_only
-CHEMBL5314879,SIGVOTATUG VEDOTIN,1,299,300,oncology_only
-CHEMBL5315324,KW-2450 FREE BASE,17,13,13,oncology_only
-CHEMBL5316167,ARQ-736 FREE ACID,6,220,221,oncology_only
-CHEMBL538867,PATIDEGIB,4,182,183,non_oncology_indication_has_higher_phase
+CHEMBL5314388,RG-7602,8,9,3,oncology_only
+CHEMBL5314391,XL-999,33,1,1,oncology_only
+CHEMBL5314406,4SC-203,25,1,1,oncology_only
+CHEMBL5314408,AZD-0424,11,13,14,oncology_only
+CHEMBL5314410,THELIATINIB,48,26,27,oncology_only
+CHEMBL5314411,EPITINIB,48,26,27,oncology_only
+CHEMBL5314551,ADAKITUG,0,296,297,oncology_matches_or_exceeds_max_other_phase
+CHEMBL5314722,ALEMTUZUMAB BETA,0,297,298,oncology_only
+CHEMBL5314782,TRASTUZUMAB BOTIDOTIN,23,26,27,oncology_only
+CHEMBL5314878,SIGVOTATUG,1,298,299,oncology_only
+CHEMBL5314879,SIGVOTATUG VEDOTIN,1,298,299,oncology_only
+CHEMBL5315324,KW-2450 FREE BASE,17,13,14,oncology_only
+CHEMBL5316167,ARQ-736 FREE ACID,6,218,219,oncology_only
+CHEMBL538867,PATIDEGIB,4,181,182,non_oncology_indication_has_higher_phase
 CHEMBL549344,CPG-52852,4,70,71,oncology_only
 CHEMBL550,PILOCARPINE,3,55,56,oncology_matches_or_exceeds_max_other_phase
 CHEMBL558752,RAF-265,26,1,1,oncology_only
-CHEMBL56337,EPALRESTAT,0,300,301,oncology_matches_or_exceeds_max_other_phase
-CHEMBL564829,MILCICLIB,14,9,9,oncology_only
+CHEMBL56337,EPALRESTAT,0,299,300,oncology_matches_or_exceeds_max_other_phase
+CHEMBL564829,MILCICLIB,12,9,3,oncology_only
 CHEMBL566315,OBETICHOLIC ACID,1,72,73,non_oncology_indication_has_higher_phase
-CHEMBL566757,DAPORINAD,1,23,23,oncology_only
-CHEMBL571546,TIRBANIBULIN,4,1,13,non_oncology_indication_has_higher_phase
-CHEMBL572881,MOTESANIB,19,1,1,oncology_only
-CHEMBL573352,TAS-106,0,301,302,oncology_only
-CHEMBL574737,UCN-01,21,9,9,oncology_matches_or_exceeds_max_other_phase
-CHEMBL575448,BMS-754807,17,13,13,oncology_only
-CHEMBL576982,QUIZARTINIB,42,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL578390,APX-3330,0,302,303,oncology_only
-CHEMBL587723,AEE-788,82,75,76,oncology_only
+CHEMBL566757,DAPORINAD,1,23,24,oncology_only
+CHEMBL571546,TIRBANIBULIN,3,13,14,non_oncology_indication_has_higher_phase
+CHEMBL572881,MOTESANIB,18,1,1,oncology_only
+CHEMBL573352,TAS-106,0,300,301,oncology_only
+CHEMBL574737,UCN-01,19,9,3,oncology_matches_or_exceeds_max_other_phase
+CHEMBL575448,BMS-754807,17,13,14,oncology_only
+CHEMBL578390,APX-3330,0,301,302,oncology_only
+CHEMBL587723,AEE-788,79,26,27,oncology_only
 CHEMBL592445,GEDATOLISIB,21,57,58,oncology_matches_or_exceeds_max_other_phase
 CHEMBL595,PIOGLITAZONE,5,52,53,non_oncology_indication_has_higher_phase
-CHEMBL598797,CUDC-101,61,75,76,oncology_only
+CHEMBL598797,CUDC-101,58,26,27,oncology_only
 CHEMBL599,MELOXICAM,4,53,54,non_oncology_indication_has_higher_phase
-CHEMBL603,ZAFIRLUKAST,0,303,304,non_oncology_indication_has_higher_phase
-CHEMBL603469,LESTAURTINIB,35,1,1,oncology_matches_or_exceeds_max_other_phase
-CHEMBL6067994,VORBIPIPRANT,1,201,202,non_oncology_indication_has_higher_phase
+CHEMBL603,ZAFIRLUKAST,0,302,303,non_oncology_indication_has_higher_phase
+CHEMBL603469,LESTAURTINIB,33,1,1,oncology_matches_or_exceeds_max_other_phase
+CHEMBL6067994,VORBIPIPRANT,1,200,201,non_oncology_indication_has_higher_phase
 CHEMBL607400,BRIVARACETAM,1,60,61,non_oncology_indication_has_higher_phase
-CHEMBL607707,PELITINIB,51,75,76,oncology_only
-CHEMBL612,DEXTROAMPHETAMINE,8,16,16,non_oncology_indication_has_higher_phase
-CHEMBL61872,TALAMPANEL,0,304,305,oncology_matches_or_exceeds_max_other_phase
+CHEMBL607707,PELITINIB,48,26,27,oncology_only
+CHEMBL612,DEXTROAMPHETAMINE,8,16,17,non_oncology_indication_has_higher_phase
+CHEMBL61872,TALAMPANEL,0,303,304,oncology_matches_or_exceeds_max_other_phase
 CHEMBL622,ETODOLAC,4,53,54,non_oncology_indication_has_higher_phase
-CHEMBL632,BETAMETHASONE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL637,VENLAFAXINE,6,16,16,non_oncology_indication_has_higher_phase
-CHEMBL650,METHYLPREDNISOLONE,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL654,MIRTAZAPINE,4,112,113,non_oncology_indication_has_higher_phase
-CHEMBL656,OXYCODONE,4,25,25,non_oncology_indication_has_higher_phase
-CHEMBL657,DIPHENHYDRAMINE,5,22,22,non_oncology_indication_has_higher_phase
-CHEMBL672,FENOFIBRATE,2,277,278,non_oncology_indication_has_higher_phase
+CHEMBL632,BETAMETHASONE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL637,VENLAFAXINE,6,16,17,non_oncology_indication_has_higher_phase
+CHEMBL650,METHYLPREDNISOLONE,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL654,MIRTAZAPINE,4,111,112,non_oncology_indication_has_higher_phase
+CHEMBL656,OXYCODONE,4,25,26,non_oncology_indication_has_higher_phase
+CHEMBL657,DIPHENHYDRAMINE,5,22,23,non_oncology_indication_has_higher_phase
+CHEMBL672,FENOFIBRATE,2,276,277,non_oncology_indication_has_higher_phase
 CHEMBL704,MESALAMINE,7,52,53,non_oncology_indication_has_higher_phase
-CHEMBL71,CHLORPROMAZINE,4,112,113,non_oncology_indication_has_higher_phase
-CHEMBL715,OLANZAPINE,4,112,113,non_oncology_indication_has_higher_phase
-CHEMBL72,DESIPRAMINE,6,16,16,non_oncology_indication_has_higher_phase
-CHEMBL726,FLUPHENAZINE,2,284,285,non_oncology_indication_has_higher_phase
-CHEMBL728,PROCHLORPERAZINE,2,284,285,non_oncology_indication_has_higher_phase
-CHEMBL7492,PIRITREXIM,0,305,306,oncology_only
+CHEMBL71,CHLORPROMAZINE,4,111,112,non_oncology_indication_has_higher_phase
+CHEMBL715,OLANZAPINE,4,111,112,non_oncology_indication_has_higher_phase
+CHEMBL72,DESIPRAMINE,6,16,17,non_oncology_indication_has_higher_phase
+CHEMBL726,FLUPHENAZINE,2,283,284,non_oncology_indication_has_higher_phase
+CHEMBL728,PROCHLORPERAZINE,2,283,284,non_oncology_indication_has_higher_phase
+CHEMBL7492,PIRITREXIM,0,304,305,oncology_only
 CHEMBL76222,REBIMASTAT,3,65,66,oncology_only
-CHEMBL766,CILASTATIN,0,306,307,non_oncology_indication_has_higher_phase
-CHEMBL77305,RUBITECAN,16,19,19,oncology_only
-CHEMBL779,TADALAFIL,2,111,112,non_oncology_indication_has_higher_phase
-CHEMBL796,METHYLPHENIDATE,8,16,16,non_oncology_indication_has_higher_phase
-CHEMBL81,RALOXIFENE,7,219,220,oncology_matches_or_exceeds_max_other_phase
-CHEMBL830,EFLORNITHINE,0,307,308,non_oncology_indication_has_higher_phase
-CHEMBL834,PAMIDRONIC ACID,2,308,309,oncology_matches_or_exceeds_max_other_phase
-CHEMBL837,7-ETHYL-10-HYDROXYCAMPTOTHECIN,16,19,19,oncology_only
-CHEMBL846,CALCITRIOL,7,4,4,non_oncology_indication_has_higher_phase
-CHEMBL870,ALENDRONIC ACID,2,308,309,non_oncology_indication_has_higher_phase
-CHEMBL877,TRANEXAMIC ACID,2,43,43,non_oncology_indication_has_higher_phase
-CHEMBL894,BUPROPION,8,16,16,non_oncology_indication_has_higher_phase
-CHEMBL897,PROBENECID,0,309,310,non_oncology_indication_has_higher_phase
-CHEMBL902,FAMOTIDINE,2,106,107,non_oncology_indication_has_higher_phase
-CHEMBL9194,ATRASENTAN,2,77,78,oncology_only
-CHEMBL923,RISEDRONIC ACID,2,308,309,non_oncology_indication_has_higher_phase
+CHEMBL766,CILASTATIN,0,305,306,non_oncology_indication_has_higher_phase
+CHEMBL77305,RUBITECAN,16,19,20,oncology_only
+CHEMBL779,TADALAFIL,2,110,111,non_oncology_indication_has_higher_phase
+CHEMBL796,METHYLPHENIDATE,8,16,17,non_oncology_indication_has_higher_phase
+CHEMBL830,EFLORNITHINE,0,306,307,non_oncology_indication_has_higher_phase
+CHEMBL834,PAMIDRONIC ACID,2,307,308,oncology_matches_or_exceeds_max_other_phase
+CHEMBL837,7-ETHYL-10-HYDROXYCAMPTOTHECIN,16,19,20,oncology_only
+CHEMBL846,CALCITRIOL,7,4,6,non_oncology_indication_has_higher_phase
+CHEMBL870,ALENDRONIC ACID,2,307,308,non_oncology_indication_has_higher_phase
+CHEMBL877,TRANEXAMIC ACID,2,43,44,non_oncology_indication_has_higher_phase
+CHEMBL894,BUPROPION,8,16,17,non_oncology_indication_has_higher_phase
+CHEMBL897,PROBENECID,0,308,309,non_oncology_indication_has_higher_phase
+CHEMBL902,FAMOTIDINE,2,105,106,non_oncology_indication_has_higher_phase
+CHEMBL9194,ATRASENTAN,2,76,77,oncology_only
+CHEMBL923,RISEDRONIC ACID,2,307,308,non_oncology_indication_has_higher_phase
 CHEMBL93,ZILEUTON,2,52,53,non_oncology_indication_has_higher_phase
-CHEMBL932,DIPYRIDAMOLE,0,310,311,non_oncology_indication_has_higher_phase
+CHEMBL932,DIPYRIDAMOLE,0,309,310,non_oncology_indication_has_higher_phase
 CHEMBL953,ENTACAPONE,1,61,62,non_oncology_indication_has_higher_phase
-CHEMBL960,LEFLUNOMIDE,3,186,187,non_oncology_indication_has_higher_phase
-CHEMBL964,DISULFIRAM,0,311,312,non_oncology_indication_has_higher_phase
-CHEMBL972,SELEGILINE,0,312,313,non_oncology_indication_has_higher_phase
-CHEMBL977,HYDROCORTISONE HEMISUCCINATE ANHYDROUS,15,3,3,non_oncology_indication_has_higher_phase
-CHEMBL981,FENOFIBRIC ACID,2,277,278,non_oncology_indication_has_higher_phase
-CHEMBL998,LORATADINE,5,22,22,non_oncology_indication_has_higher_phase
+CHEMBL960,LEFLUNOMIDE,3,185,186,non_oncology_indication_has_higher_phase
+CHEMBL964,DISULFIRAM,0,310,311,non_oncology_indication_has_higher_phase
+CHEMBL972,SELEGILINE,0,311,312,non_oncology_indication_has_higher_phase
+CHEMBL977,HYDROCORTISONE HEMISUCCINATE ANHYDROUS,15,3,5,non_oncology_indication_has_higher_phase
+CHEMBL981,FENOFIBRIC ACID,2,276,277,non_oncology_indication_has_higher_phase
+CHEMBL998,LORATADINE,5,22,23,non_oncology_indication_has_higher_phase
