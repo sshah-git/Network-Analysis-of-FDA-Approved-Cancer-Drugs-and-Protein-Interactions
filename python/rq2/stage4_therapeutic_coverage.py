@@ -83,13 +83,7 @@ from pathlib import Path
 
 from cancer_network.hgnc import HgncTables, load_hgnc_tables, resolve_symbols
 from cancer_network.ppi import build_full_ppi_graph, load_human_ppi
-from rq2.stage4_gene_mapping import (
-    build_biogrid_hgnc_index,
-    derive_healthy_comparison_set,
-    derive_sensitivity_set,
-    load_ncg_primary_canonical,
-    load_ncg_table_s5,
-)
+from rq2.stage4_gene_mapping import build_biogrid_hgnc_index, build_ncg_gene_sets
 
 RESULTS_DIR = Path(__file__).parent / "results"
 
@@ -189,29 +183,9 @@ def main() -> None:
     biogrid_hgnc_index = build_biogrid_hgnc_index(biogrid_symbols, tables)
 
     print("Loading NCG gene sets...")
-    primary_genes = set(load_ncg_primary_canonical().keys())
-    s5 = load_ncg_table_s5()
-    sensitivity_detail = derive_sensitivity_set(s5)
-    sensitivity_canonical_genes = {g for g, tag in sensitivity_detail.items() if tag == "canonical"}
-    sensitivity_candidate_genes = {g for g, tag in sensitivity_detail.items() if tag == "candidate"}
-    sensitivity_all_genes = set(sensitivity_detail.keys())
-    healthy_genes = derive_healthy_comparison_set(s5)
-    cancer_driver_genes = primary_genes | sensitivity_all_genes
-    healthy_only_genes = healthy_genes - cancer_driver_genes
-    healthy_overlap_genes = healthy_genes & cancer_driver_genes
-    print(
-        f"  healthy-driver set: {len(healthy_genes)} total -> "
-        f"{len(healthy_only_genes)} healthy-only, {len(healthy_overlap_genes)} overlapping a cancer-driver set"
-    )
-
-    gene_sets = {
-        "primary_canonical": primary_genes,
-        "sensitivity_all": sensitivity_all_genes,
-        "sensitivity_canonical_only": sensitivity_canonical_genes,
-        "sensitivity_candidate_only": sensitivity_candidate_genes,
-        "healthy_only": healthy_only_genes,
-        "healthy_overlap_with_cancer_driver": healthy_overlap_genes,
-    }
+    gene_sets = build_ncg_gene_sets()
+    for name, gs in gene_sets.items():
+        print(f"  {name}: {len(gs)} genes")
 
     print("Loading drug-target gene symbols and resolving against HGNC...")
     target_hgnc_indices = {}

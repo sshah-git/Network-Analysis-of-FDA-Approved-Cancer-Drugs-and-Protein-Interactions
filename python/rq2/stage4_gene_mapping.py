@@ -106,6 +106,34 @@ def derive_healthy_comparison_set(table_s5: dict[str, str]) -> set[str]:
     return {gene for gene, annotation in table_s5.items() if "healthy" in annotation}
 
 
+def build_ncg_gene_sets() -> dict[str, set[str]]:
+    """The 6 NCG gene-set groupings used throughout Stage 4, loaded fresh
+    from the workbooks every time (not cached to a file) so every caller
+    sees the same, currently-correct split. The healthy-driver set is not
+    an independent "no cancer-driver annotation" comparison group - 87 of
+    its 95 genes also carry a primary or sensitivity cancer-driver
+    annotation, and only 8 are healthy-only - so it is split here into
+    `healthy_only` and `healthy_overlap_with_cancer_driver` rather than
+    exposed as one combined set (see stage4_therapeutic_coverage's module
+    docstring for why this distinction matters)."""
+    primary_genes = set(load_ncg_primary_canonical().keys())
+    s5 = load_ncg_table_s5()
+    sensitivity_detail = derive_sensitivity_set(s5)
+    sensitivity_canonical_genes = {g for g, tag in sensitivity_detail.items() if tag == "canonical"}
+    sensitivity_candidate_genes = {g for g, tag in sensitivity_detail.items() if tag == "candidate"}
+    sensitivity_all_genes = set(sensitivity_detail.keys())
+    healthy_genes = derive_healthy_comparison_set(s5)
+    cancer_driver_genes = primary_genes | sensitivity_all_genes
+    return {
+        "primary_canonical": primary_genes,
+        "sensitivity_all": sensitivity_all_genes,
+        "sensitivity_canonical_only": sensitivity_canonical_genes,
+        "sensitivity_candidate_only": sensitivity_candidate_genes,
+        "healthy_only": healthy_genes - cancer_driver_genes,
+        "healthy_overlap_with_cancer_driver": healthy_genes & cancer_driver_genes,
+    }
+
+
 @dataclass(frozen=True)
 class GeneSetMappingAudit:
     set_name: str
