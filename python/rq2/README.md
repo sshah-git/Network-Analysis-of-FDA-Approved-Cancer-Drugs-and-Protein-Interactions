@@ -390,9 +390,9 @@ Gene-to-PPI mapping coverage was high in every variant (0 genes dropped in 3 of 
 - **Proximity "significant" pairs are not independent tests** of distinct biological hypotheses — many share the same underlying one or two target genes, or the same floor-saturated p-value (see the ME-344/NITROGLYCERIN/BIIB-022 example above). FDR correction controls the false discovery rate across the tests actually run, but does not and cannot fix this non-independence; the raw "N significant pairs" count should not be read as "N independent discoveries."
 - **This stage still says nothing about shared mechanism of action, clinical synergy, or efficacy** — exactly like Stage 2, a small network distance between two drugs' different targets is a topological observation, not a pharmacological or clinical claim.
 
-## Stage 4 — cancer-gene reference mapping (data preparation, pending review before coverage/gap calculations)
+## Stage 4 — cancer-gene reference mapping and direct therapeutic coverage
 
-Stage 4 ("underserved-region scanning": where in the PPI network do cancer-driver genes sit relative to existing drug targets) needs a cancer-gene reference annotated onto this project's BioGRID gene universe. This section covers the data-preparation work completed so far — sourcing the reference data (Stage 0 above), mapping its gene symbols onto BioGRID, and resolving a gene-identity issue that surfaced in BioGRID's own data. **The coverage/gap calculation itself is not implemented yet** — deliberately deferred pending review of this mapping work.
+Stage 4's eventual goal is "underserved-region scanning": where in the PPI network do cancer-driver genes sit relative to existing drug targets. This section covers the data-preparation work (sourcing the reference data — Stage 0 above — mapping its gene symbols onto BioGRID, and resolving a gene-identity issue that surfaced in BioGRID's own data) and the direct therapeutic coverage count below. **The network-proximity/gap calculation itself is not implemented yet** — that's the part still deferred, pending review of this coverage work.
 
 ### HGNC-mediated gene-symbol mapping
 
@@ -424,13 +424,49 @@ Resolving BioGRID's own ~21,459 gene-symbol vertices against HGNC (not just the 
 
 **This does not retroactively change Stages 1-3 above, or RQ1/RQ3/RQ4.** The canonicalized graph is a new, additive graph built on request from the unmodified `data/biogrid_human_ppi.tsv` — those earlier, already-reviewed results ran against (and remain reported against) the original, uncanonicalized graph. Only Stage 4's own not-yet-built coverage/gap calculation is intended to consume the canonicalized version.
 
+### Direct therapeutic coverage: how many NCG driver genes are directly targeted?
+
+A narrower, more foundational question than the underserved-region (network-proximity) scan above: of the NCG cancer-driver genes, how many are **directly** targeted by at least one approved drug, and how many by at least one investigational drug — the two populations kept strictly separate, as everywhere else in this analysis. "Directly targeted" means the drug's recorded ChEMBL mechanism target gene and the NCG gene resolve to the *same* HGNC ID (the same identity-resolution approach as the mapping above, so a drug recorded against an old gene alias still correctly counts) — not a network-proximity claim.
+
+Run: `.venv/bin/python -m rq2.stage4_therapeutic_coverage` — writes `results/stage4_therapeutic_coverage_audit.json`.
+
+Four drug-target variants are checked separately and never merged: `primary` (single-protein ChEMBL mechanisms only) and `sensitivity_multiprotein` (multi-protein-complex mechanisms, a weaker "targeting" claim — the drug hits one component of a complex, not necessarily that gene's own protein in isolation), each split by approved/investigational. Per the review that set this up, **both denominators are reported for every gene set**: the full NCG set size, and the subset of it resolvable to a BioGRID vertex at all (from the mapping above) — they differ only for the sensitivity set (14 genes absent from BioGRID), but both are shown throughout rather than picking one silently.
+
+**Coverage as a fraction of the full NCG gene-set size:**
+
+| Gene set (n) | Approved, primary | Approved, multiprotein | Investigational, primary | Investigational, multiprotein |
+|---|---|---|---|---|
+| Primary canonical (591) | 54 (9.1%) | 43 (7.3%) | 81 (13.7%) | 50 (8.5%) |
+| Sensitivity — all (3,177) | 70 (2.2%) | 91 (2.9%) | 161 (5.1%) | 141 (4.4%) |
+| Sensitivity — canonical only (421) | 48 (11.4%) | 40 (9.5%) | 71 (16.9%) | 44 (10.5%) |
+| Sensitivity — candidate only (2,756) | 22 (0.8%) | 51 (1.9%) | 90 (3.3%) | 97 (3.5%) |
+| Healthy-comparison (95) | 8 (8.4%) | 8 (8.4%) | 15 (15.8%) | 9 (9.5%) |
+
+**Coverage as a fraction of the BioGRID-represented subset only** (identical to the table above except the sensitivity rows, whose denominator drops by 14/34/14 genes respectively):
+
+| Gene set (n in BioGRID) | Approved, primary | Approved, multiprotein | Investigational, primary | Investigational, multiprotein |
+|---|---|---|---|---|
+| Sensitivity — all (3,163) | 70 (2.2%) | 91 (2.9%) | 161 (5.1%) | 141 (4.5%) |
+| Sensitivity — candidate only (2,742) | 22 (0.8%) | 51 (1.9%) | 90 (3.3%) | 97 (3.5%) |
+
+(Primary canonical, sensitivity-canonical-only, and healthy-comparison are 100% BioGRID-represented, so their fractions are identical to the table above and aren't repeated.)
+
+Two honest observations, stated plainly rather than read as a "gap" finding (that's the proximity-based scan still to come):
+
+- **Canonical drivers are covered at a far higher rate than candidate drivers** (investigational: 16.9% vs 3.3%) — consistent with canonical drivers being the longer-established, better-studied oncogenes/tumor suppressors (TP53, EGFR, KRAS-family genes, etc.) that oncology drug development has historically targeted first. This is closer to a selection-effect restatement of what "canonical" already means than a new discovery, and should not be read as evidence that candidate drivers are being overlooked relative to their biological importance — that would need the proximity/gap analysis, not this count.
+- **Healthy-comparison genes are covered at a rate comparable to or exceeding canonical cancer drivers** (15.8% vs 16.9% investigational) — a useful sanity check that "drug coverage" isn't simply tracking "is this gene in the cancer-driver reference at all," since a sizeable fraction of genes with no cancer-driver annotation are directly drugged too (plausibly via non-oncology indications whose targets happen to overlap, or genes with legitimate non-malignant clonal-expansion relevance). Not a claim that these drugs are being used to treat clonal hematopoiesis or any other non-cancer condition.
+
+Investigational coverage exceeds approved coverage in every gene set and variant — expected given P2's much larger pool of molecules (far more investigational than approved compounds passed the Stage 1 funnel; see the Stage 1 population table), not evidence that investigational drugs cover cancer biology more thoroughly per compound.
+
 ### Known limitations (Stage 4, so far)
 
 - **The NCG reference is a fixed, dated publication snapshot (2022), not the live, continuously-curated NCG database** — see Stage 0 above for why this substitution was made and what it does and doesn't change about the reference's validity.
 - **COSMIC Cancer Gene Census is not yet included** — remains a potential independent sensitivity dataset to add later, pending manual registration.
-- **14 sensitivity-set genes have no BioGRID representation at all** and will necessarily read as "no network position" in any later coverage calculation — not a gap in *drug coverage*, a gap in *interaction-data coverage* for those specific genes.
+- **14 sensitivity-set genes have no BioGRID representation at all** and will necessarily read as "no network position" in the still-pending proximity/gap calculation — not a gap in *drug coverage*, a gap in *interaction-data coverage* for those specific genes. They can and do still appear in the direct-coverage results above, since that check doesn't require BioGRID representation.
 - **The identity-collapse investigation covers BioGRID-side duplicates only** — it does not re-examine whether the NCG tables themselves contain any gene-symbol ambiguity beyond what `audit_gene_set_against_biogrid`'s `identity_collapses` field already reports (zero found in the current mapping audit).
+- **Direct coverage says nothing about network proximity** — a gene with zero directly-targeting drugs could still sit one PPI hop from a heavily-drugged gene, or vice versa. That comparison is the underserved-region scan, not yet implemented; the canonicalized graph from the identity-collapse policy above is intended for it.
+- **Multi-protein "targeting" is a weaker claim than primary-variant targeting** — a drug recorded against a multi-protein complex is counted as targeting every gene in that complex, even though it may bind predominantly to one component. Kept as a separate variant rather than merged into the primary count specifically so this distinction stays visible.
 
 ## Planned next stages
 
-Stage 4's coverage/gap calculation (using the canonicalized graph above), pathway enrichment, and DGIdb provenance-aware cross-validation remain as previously planned and are not implemented yet.
+Stage 4's network-proximity/gap calculation (using the canonicalized graph above, building on the direct-coverage counts now in hand), pathway enrichment, and DGIdb provenance-aware cross-validation remain as previously planned and are not implemented yet.
