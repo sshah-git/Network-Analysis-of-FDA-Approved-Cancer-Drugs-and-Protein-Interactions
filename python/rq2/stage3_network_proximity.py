@@ -75,12 +75,43 @@ not computationally tractable here. Instead:
   mean-of-minimums formula used for the real statistic - not a shortcut
   that only works for 1-gene-vs-1-gene pairs. This is cheap (pure numpy,
   no further graph rewiring) and gives a resolution floor far below what 50,
-  or even thousands of, real network rewirings could ever reach directly,
-  at the cost of one explicit, documented approximation: within a single
+  or even thousands of, real network rewirings could ever reach directly -
+  but that resolution is about how finely the bootstrap can read off a tail
+  probability FROM the pooled reference table, not about how many
+  independent network simulations were run. 200,000 bootstrap samples is
+  NOT equivalent to 200,000 independent rewired networks: it is 200,000
+  cheap resamples of a reference built from N_PPI_NULL_DRAWS=300 actual
+  rewired networks. Three distinct sources of uncertainty are in play here,
+  and should not be conflated:
+    (a) Bootstrap Monte Carlo resolution - how precisely the resampling
+        step can estimate a tail probability GIVEN a fixed pooled reference
+        table; this is what N_BOOTSTRAP_SAMPLES / N_BOOTSTRAP_SAMPLES_MULTI_GENE
+        controls, and what the 1/(n_bootstrap+1) resolution floor reports.
+    (b) Finite-real-draw uncertainty - whether a DIFFERENT batch of
+        N_PPI_NULL_DRAWS=300 real rewiring seeds would have pooled a
+        meaningfully different reference table and produced meaningfully
+        different p-values. Checked directly, not assumed: see
+        rq2/README.md's "Is 300 real draws enough?" section for a
+        batch-split sensitivity comparison.
+    (c) Within-draw dependence - two gene pairs sharing a gene are
+        correlated within any ONE real rewired network, but the bootstrap
+        resamples each needed gene-pair term independently (the
+        approximation documented immediately below). This is a
+        documented, deliberate simplification, not something (a) or (b)
+        above can fix.
+  at the cost of one explicit, documented approximation covering (c): within a single
   bootstrap replicate, each needed gene-pair distance is resampled
   independently from its own bin's pooled distribution, which drops the
   correlation between different gene pairs that would exist WITHIN one real
-  rewired network. This is reported as a limitation, not hidden.
+  rewired network. This is reported as a limitation, not hidden. (A later
+  review found the multi-gene recombination's first implementation did not
+  actually satisfy this "independently resampled" design - it cached and
+  reused the same drawn sample array across distinct gene-pair terms,
+  re-introducing exactly the dependence this paragraph says was being
+  dropped deliberately. Fixed in `_bootstrap_pvalues_for_variant` /
+  `_draw_fresh_sample`: every distinct (ga, gb) term now gets its own
+  fresh, independent draw; only the static per-bin distribution, never a
+  drawn sample, is cached.)
 - The rank-based empirical p-value (p = (1 + #{bootstrap d_c <= real d_c})
   / (n_bootstrap + 1)) from this bootstrap is what Benjamini-Hochberg FDR is
   now applied to, per variant, replacing the old normal-approximation
@@ -162,6 +193,7 @@ import math
 import random
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Callable
 
 import igraph as ig
 import numpy as np
@@ -186,6 +218,12 @@ N_MODULARITY_NULL_DRAWS = 1000
 # enough that resampling from them (not running more real rewirings) is
 # what buys further p-value resolution - see N_BOOTSTRAP_SAMPLES.
 N_PPI_NULL_DRAWS = 300
+# Full edge-set-overlap mixing diagnostics (mixing_diagnostics) rebuild two
+# ~1.1M-edge sets per call - not free like the swap-acceptance-rate fields,
+# which come from graph attributes already set by _seeded_double_edge_swap.
+# Sampled on only the first few draws per run so every production run keeps
+# carrying this evidence forward without paying the cost N_PPI_NULL_DRAWS times.
+MIXING_DIAGNOSTIC_SAMPLE_DRAWS = 5
 # Singleton-vs-singleton pairs (the dominant case, see module docstring)
 # share one bootstrap sample per degree-bin combination, so 200k samples
 # costs the same whether 1 or 700k pairs use it - the resolution floor
@@ -238,6 +276,18 @@ def _seeded_double_edge_swap(graph: ig.Graph, n_trials: int, rng: np.random.Gene
     All randomness is drawn from `rng` up front, in bulk, so the output is
     reproducible for a fixed seed and independent of any global `random`/
     numpy state.
+
+    n_trials is the number of ATTEMPTED swaps, not successful ones - a
+    meaningful fraction of attempts are rejected (self-loop, duplicate
+    edge, or non-distinct endpoints), so the actual number of edges changed
+    is smaller than n_trials. The returned graph carries two diagnostic
+    graph-level attributes for exactly this reason: g2["n_swap_attempts"]
+    (== n_trials) and g2["n_swap_successes"] (how many were actually
+    committed) - see mixing_diagnostics() for turning these, plus edge-set
+    overlap, into a judgment about whether n_trials was actually enough to
+    randomize the graph (not just preserve its degree sequence and be
+    reproducible, which this function already guaranteed before that
+    question was even asked - see rq2/README.md's rewiring-mixing section).
     """
     names = graph.vs["name"] if "name" in graph.vs.attributes() else None
     edge_set = {(min(u, v), max(u, v)) for u, v in graph.get_edgelist()}
@@ -245,9 +295,12 @@ def _seeded_double_edge_swap(graph: ig.Graph, n_trials: int, rng: np.random.Gene
     m = len(edges)
     if m < 2:
         g2 = graph.copy()
+        g2["n_swap_attempts"] = n_trials
+        g2["n_swap_successes"] = 0
         return g2
     idx_pairs = rng.integers(0, m, size=(n_trials, 2))
     flips = rng.integers(0, 2, size=(n_trials, 2)).astype(bool)
+    n_successes = 0
     for trial in range(n_trials):
         i, j = int(idx_pairs[trial, 0]), int(idx_pairs[trial, 1])
         if i == j:
@@ -270,12 +323,64 @@ def _seeded_double_edge_swap(graph: ig.Graph, n_trials: int, rng: np.random.Gene
         edge_set.add(new2)
         edges[i] = new1
         edges[j] = new2
+        n_successes += 1
     g2 = ig.Graph()
     g2.add_vertices(graph.vcount())
     g2.add_edges(edges)
     if names is not None:
         g2.vs["name"] = names
+    g2["n_swap_attempts"] = n_trials
+    g2["n_swap_successes"] = n_successes
     return g2
+
+
+def mixing_diagnostics(original: ig.Graph, rewired: ig.Graph) -> dict:
+    """How well-mixed one rewired draw actually is, beyond "degree sequence
+    preserved and reproducible under a seed" (which _seeded_double_edge_swap
+    already guarantees structurally, and which does NOT by itself establish
+    adequate randomization - see rq2/README.md's rewiring-mixing section,
+    written specifically because that distinction was being assumed rather
+    than checked).
+
+    Reports: attempted vs. successful swaps (and their ratio - the
+    acceptance rate), the fraction of the ORIGINAL edge set no longer
+    present in the rewired graph (0 = unchanged, 1 = completely replaced),
+    and the edge-set Jaccard overlap between original and rewired (the
+    complement of the replaced fraction, reported separately since
+    "fraction replaced" and "1 - Jaccard" are subtly different measures
+    when edge counts can differ - they can't here by construction, but the
+    distinction is kept explicit rather than assumed identical).
+    """
+    orig_edges = {(min(u, v), max(u, v)) for u, v in original.get_edgelist()}
+    rewired_edges = {(min(u, v), max(u, v)) for u, v in rewired.get_edgelist()}
+    intersection = orig_edges & rewired_edges
+    union = orig_edges | rewired_edges
+    n_attempts = rewired["n_swap_attempts"] if "n_swap_attempts" in rewired.attributes() else None
+    n_successes = rewired["n_swap_successes"] if "n_swap_successes" in rewired.attributes() else None
+    return {
+        "n_swap_attempts": n_attempts,
+        "n_swap_successes": n_successes,
+        "swap_acceptance_rate": (n_successes / n_attempts) if n_attempts else None,
+        "n_original_edges": len(orig_edges),
+        "n_edges_retained": len(intersection),
+        "fraction_of_original_edges_replaced": 1 - len(intersection) / len(orig_edges) if orig_edges else None,
+        "edge_set_jaccard_overlap": len(intersection) / len(union) if union else None,
+    }
+
+
+def rewiring_similarity(graph_a: ig.Graph, graph_b: ig.Graph) -> float:
+    """Edge-set Jaccard overlap between two independently rewired draws of
+    the same original graph - a LOW value is the actual evidence that two
+    different seeds explore different parts of the space of degree-
+    preserving rewirings (not just "different by construction because the
+    seeds differ"); a value close to 1 would mean both draws are nearly
+    the same rewiring despite different seeds, i.e. under-mixed."""
+    edges_a = {(min(u, v), max(u, v)) for u, v in graph_a.get_edgelist()}
+    edges_b = {(min(u, v), max(u, v)) for u, v in graph_b.get_edgelist()}
+    union = edges_a | edges_b
+    if not union:
+        return 1.0
+    return len(edges_a & edges_b) / len(union)
 
 
 def _target_sets(drug_gene_pairs: list[tuple[str, str]]) -> dict[str, set[str]]:
@@ -452,10 +557,27 @@ def _build_null_reference(
             "valid_count": np.zeros(shape, dtype=np.int64),
         }
 
+    # Mixing diagnostics (see mixing_diagnostics docstring and the
+    # rq2/README.md rewiring-mixing section): swap acceptance rate is free
+    # (read off graph attributes _seeded_double_edge_swap already sets), so
+    # it's tracked on every draw. The edge-set Jaccard overlap check is not
+    # free (rebuilds two ~1.1M-edge sets per call) - a direct sensitivity
+    # investigation (30 reduced draws at n_trials = 1x/2x/5x ecount())
+    # found degree-bin null distributions and representative drug-pair
+    # bootstrap p-values stable well within sampling noise across that 5x
+    # range, so n_trials = ecount() is kept and this diagnostic is sampled
+    # on only the first MIXING_DIAGNOSTIC_SAMPLE_DRAWS draws, not all
+    # n_draws, to report real evidence without paying its cost every draw.
+    swap_acceptance_rates: list[float] = []
+    sampled_mixing_diagnostics: list[dict] = []
     n_disconnected_draws_union = 0
     for i in range(n_draws):
         draw_rng = np.random.default_rng((seed, i))
         g2 = _seeded_double_edge_swap(ppi_graph, ppi_graph.ecount(), draw_rng)
+        if "n_swap_attempts" in g2.attributes() and g2["n_swap_attempts"]:
+            swap_acceptance_rates.append(g2["n_swap_successes"] / g2["n_swap_attempts"])
+        if i < MIXING_DIAGNOSTIC_SAMPLE_DRAWS:
+            sampled_mixing_diagnostics.append(mixing_diagnostics(ppi_graph, g2))
         D = np.array(g2.distances(source=union_genes, target=union_genes))
 
         d_upper = D[iu]
@@ -498,26 +620,83 @@ def _build_null_reference(
         "n_draws": n_draws,
         "n_draws_with_any_disconnected_gene_pair": n_disconnected_draws_union,
         "n_gene_pairs_in_union_universe": int(iu[0].size),
+        "rewiring_mixing_diagnostics": {
+            "note": (
+                "swap_acceptance_rate is averaged over all n_draws (free to "
+                "compute); the edge-overlap fields are averaged over only "
+                "the first draws (see n_draws_sampled_for_edge_overlap) - "
+                "see rq2/README.md's rewiring-mixing section for the "
+                "n_trials sensitivity check (1x/2x/5x ecount()) that "
+                "justified keeping n_trials = ecount() in production rather "
+                "than assuming it from degree-preservation and seed "
+                "reproducibility alone."
+            ),
+            "mean_swap_acceptance_rate": float(np.mean(swap_acceptance_rates)) if swap_acceptance_rates else None,
+            "n_draws_sampled_for_edge_overlap": len(sampled_mixing_diagnostics),
+            "mean_fraction_of_original_edges_replaced": (
+                float(np.mean([d["fraction_of_original_edges_replaced"] for d in sampled_mixing_diagnostics]))
+                if sampled_mixing_diagnostics else None
+            ),
+            "mean_edge_set_jaccard_overlap_vs_original": (
+                float(np.mean([d["edge_set_jaccard_overlap"] for d in sampled_mixing_diagnostics]))
+                if sampled_mixing_diagnostics else None
+            ),
+        },
     }
     return pooled_bin_freq, accum, gene_bin, meta
+
+
+def _bin_slot_table(pooled_bin_freq: dict[tuple[int, int], Counter], lo: int, hi: int) -> np.ndarray | None:
+    """The pooled empirical distribution for degree-bin pair (lo, hi),
+    expanded into a flat array of raw observed values (one slot per
+    observation, e.g. {1: 3, 2: 5} -> [1,1,1,2,2,2,2,2]). This is
+    DETERMINISTIC data - the same slot table for a given (lo, hi) every
+    time - so, unlike an actual drawn SAMPLE, it is always safe to build
+    once and cache: caching it never introduces the kind of cross-term
+    correlation that caching a drawn sample would (see
+    _bootstrap_pvalues_for_variant's multi-gene path, which depends on this
+    distinction). Disconnected observations (sentinel -1) become np.inf so
+    the Guney min-of-distances formula treats them correctly (a far/
+    unreachable partner, never preferred over a closer one), not discarded
+    or zeroed. Uniform-index sampling from this flat table (via
+    np.random.Generator.integers, see _draw_fresh_sample) is both exactly
+    equivalent to weighted resampling from the empirical distribution AND
+    several times faster than rng.choice(..., p=probs), since it skips the
+    latter's internal cumulative-sum/searchsorted step - the only reason
+    giving every multi-gene gene-pair term its own fresh, independent draw
+    (see the fix below) stays computationally tractable at this scale.
+    """
+    counter = pooled_bin_freq.get((lo, hi))
+    if not counter:
+        return None
+    slots: list[float] = []
+    for d, count in counter.items():
+        slots.extend([np.inf if d == -1 else float(d)] * count)
+    return np.array(slots)
+
+
+def _draw_fresh_sample(slot_table: np.ndarray | None, n_samples: int, rng: np.random.Generator) -> np.ndarray:
+    """ONE fresh, independent resample of n_samples values (with
+    replacement) from slot_table. Every call advances rng's state and
+    returns independent output - callers must call this ONCE PER DISTINCT
+    gene-pair term that needs a draw, never cache and reuse the returned
+    array for a different term (that reuse is exactly the dependence bug
+    this function's call sites were fixed to avoid)."""
+    if slot_table is None or slot_table.size == 0:
+        return np.array([])
+    idx = rng.integers(0, slot_table.size, size=n_samples)
+    return slot_table[idx]
 
 
 def _bootstrap_distribution_for_bin_pair(
     pooled_bin_freq: dict[tuple[int, int], Counter], lo: int, hi: int, n_samples: int, rng: np.random.Generator
 ) -> np.ndarray:
-    """Resample n_samples synthetic gene-pair distances (with replacement)
-    from the pooled empirical distribution for degree-bin pair (lo, hi).
-    Disconnected observations (sentinel -1) are kept as np.inf so the Guney
-    min-of-distances formula treats them correctly (a far/unreachable
-    partner, never preferred over a closer one), not discarded or zeroed.
-    """
-    counter = pooled_bin_freq.get((lo, hi))
-    if not counter:
-        return np.array([])
-    values = np.array([np.inf if d == -1 else float(d) for d in counter.keys()])
-    weights = np.array(list(counter.values()), dtype=float)
-    probs = weights / weights.sum()
-    return rng.choice(values, size=n_samples, p=probs)
+    """One fresh resample of n_samples synthetic gene-pair distances from
+    the pooled empirical distribution for degree-bin pair (lo, hi). Thin
+    wrapper over _bin_slot_table + _draw_fresh_sample for callers (the
+    singleton-pair path) that only ever need one draw per bin and don't
+    need to manage a slot-table cache themselves."""
+    return _draw_fresh_sample(_bin_slot_table(pooled_bin_freq, lo, hi), n_samples, rng)
 
 
 def _bootstrap_pvalues_for_variant(
@@ -542,20 +721,29 @@ def _bootstrap_pvalues_for_variant(
     Singleton-target pairs (|A|=|B|=1) share ONE bootstrap sample array per
     distinct (bin_lo, bin_hi) combination across every drug pair that
     reduces to that bin pair, compared via np.searchsorted against a single
-    sorted sample - O(log n_bootstrap) per pair, not O(n_bootstrap) - this
+    sorted sample - O(log n_bootstrap) per pair, not O(n_bootstrap). This is
+    NOT the same kind of sharing the multi-gene fix below removes: here,
+    each singleton pair's own real d_c is a single number compared against
+    one shared reference null distribution (standard Monte Carlo p-value
+    practice - the same thing as comparing many test statistics against one
+    t-table), never COMBINED with another pair's draw inside a formula. It
     is what makes testing hundreds of thousands of pairs with a 200k-sample
     bootstrap tractable at all.
 
     Multi-gene-target pairs are NOT rare in the multiprotein-sensitivity
     variants (40-48% of drugs there have 2+ targets, confirmed by direct
-    count), so they get the same bin-pair sample CACHE shared across every
-    multi-gene pair in the variant (not regenerated per pair - that was
-    measured to be the dominant cost before this fix), but at a smaller
-    n_bootstrap_multi_gene: each pair's own combination of gene bins still
-    has to be recombined individually through the min-of-distances formula
-    (that part can't be shared across pairs), so this resolution is
-    deliberately traded down from the singleton case's - both floors are
-    reported explicitly per variant, not conflated.
+    count). Unlike the singleton case, a multi-gene pair's bootstrap null
+    COMBINES several gene-pair draws via the Guney min-of-distances formula
+    within one replicate - so every distinct (ga, gb) term needed must get
+    its own fresh, independent draw (see _draw_fresh_sample and the
+    "Shared across EVERY multi-gene pair" comment below for why an earlier
+    version of this function got this wrong by caching the drawn SAMPLE,
+    not just the static per-bin distribution, across terms). Each pair's
+    own combination of gene bins still has to be recombined individually
+    through the min-of-distances formula (that part can't be shared across
+    pairs), at a smaller n_bootstrap_multi_gene - a resolution deliberately
+    traded down from the singleton case's; both floors are reported
+    explicitly per variant, not conflated.
     """
     rng = np.random.default_rng(_stable_seed(seed, "bootstrap"))
     n_pairs = pairs_i.size
@@ -606,51 +794,38 @@ def _bootstrap_pvalues_for_variant(
         at_floor[idxs] = count_le == 0
         resolution_floor[idxs] = 1.0 / (n_bootstrap + 1)
 
-    # Shared across EVERY multi-gene pair in this variant - regenerating a
-    # fresh bootstrap sample per pair (rather than per distinct bin
-    # combination) was measured to make this path intractable at this
-    # scale (see module docstring on why multi-gene pairs aren't rare here).
+    # Only the STATIC slot tables (see _bin_slot_table) are cached and
+    # shared across every multi-gene pair in this variant - that data is
+    # deterministic, so caching it is always safe. What must NEVER be
+    # cached/reused is an actual DRAWN sample: a previous version of this
+    # function cached the drawn array itself per (bin_lo, bin_hi) and
+    # reused it for every (ga, gb) term that happened to land in the same
+    # bin - both within one pair's own min_a/min_b computation and across
+    # every other multi-gene pair in the variant - which silently forced
+    # those distinct, supposedly-independent gene-pair comparisons to take
+    # the IDENTICAL value in every bootstrap replicate. That artificial
+    # perfect correlation narrows the resulting d_c_boot distribution
+    # (min(X, X) = X loses the averaging effect two genuinely independent
+    # draws would have), which inflates apparent significance. Fixed here
+    # via _bootstrap_dc_for_multi_gene_pair: every distinct (ga, gb) term
+    # gets its own fresh, independent draw via _draw_fresh_sample (see
+    # test_bootstrap_distinct_gene_pair_terms_get_independent_draws).
     multi_gene_rng = np.random.default_rng(_stable_seed(seed, "bootstrap", "multigene"))
-    multi_gene_bin_cache: dict[tuple[int, int], np.ndarray] = {}
+    multi_gene_slot_table_cache: dict[tuple[int, int], np.ndarray | None] = {}
 
-    def _multi_gene_sample(lo: int, hi: int) -> np.ndarray:
-        if (lo, hi) not in multi_gene_bin_cache:
-            multi_gene_bin_cache[(lo, hi)] = _bootstrap_distribution_for_bin_pair(
-                pooled_bin_freq, lo, hi, n_bootstrap_multi_gene, multi_gene_rng
-            )
-        return multi_gene_bin_cache[(lo, hi)]
+    def _slot_table(lo: int, hi: int) -> np.ndarray | None:
+        key = (lo, hi)
+        if key not in multi_gene_slot_table_cache:
+            multi_gene_slot_table_cache[key] = _bin_slot_table(pooled_bin_freq, lo, hi)
+        return multi_gene_slot_table_cache[key]
 
     for k in multi_gene_idx:
         a_idx, b_idx = int(pairs_i[k]), int(pairs_j[k])
         genes_a, genes_b = pair_genes[k]
         real_dc = dc_real[a_idx, b_idx]
-        min_a = np.full((len(genes_a), n_bootstrap_multi_gene), np.inf)
-        min_b = np.full((len(genes_b), n_bootstrap_multi_gene), np.inf)
-
-        for ai, ga in enumerate(genes_a):
-            if ga not in gene_bin_lookup:
-                continue
-            for gb in genes_b:
-                if gb not in gene_bin_lookup:
-                    continue
-                bin_a, bin_b = gene_bin_lookup[ga], gene_bin_lookup[gb]
-                sample = _multi_gene_sample(min(bin_a, bin_b), max(bin_a, bin_b))
-                if sample.size == 0:
-                    continue
-                min_a[ai] = np.minimum(min_a[ai], sample)
-        for bi, gb in enumerate(genes_b):
-            if gb not in gene_bin_lookup:
-                continue
-            for ga in genes_a:
-                if ga not in gene_bin_lookup:
-                    continue
-                bin_a, bin_b = gene_bin_lookup[ga], gene_bin_lookup[gb]
-                sample = _multi_gene_sample(min(bin_a, bin_b), max(bin_a, bin_b))
-                if sample.size == 0:
-                    continue
-                min_b[bi] = np.minimum(min_b[bi], sample)
-        with np.errstate(invalid="ignore"):
-            boot_dc = (min_a.sum(axis=0) + min_b.sum(axis=0)) / (len(genes_a) + len(genes_b))
+        boot_dc = _bootstrap_dc_for_multi_gene_pair(
+            genes_a, genes_b, gene_bin_lookup, _slot_table, n_bootstrap_multi_gene, multi_gene_rng
+        )
 
         count_le = int(np.sum(boot_dc <= real_dc))
         p_values[k] = (1 + count_le) / (n_bootstrap_multi_gene + 1)
@@ -658,6 +833,50 @@ def _bootstrap_pvalues_for_variant(
         resolution_floor[k] = 1.0 / (n_bootstrap_multi_gene + 1)
 
     return p_values, at_floor, resolution_floor
+
+
+def _bootstrap_dc_for_multi_gene_pair(
+    genes_a: list[str],
+    genes_b: list[str],
+    gene_bin_lookup: dict[str, int],
+    slot_table_for_bin: Callable[[int, int], np.ndarray | None],
+    n_bootstrap: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """The bootstrap null array (length n_bootstrap) for one multi-gene
+    drug pair's d_c, via the exact Guney mean-of-minimums formula:
+    d_c = (sum_a min_b dist(a,b) + sum_b min_a dist(a,b)) / (|A|+|B|).
+
+    Every distinct (ga, gb) term gets exactly ONE fresh, independent draw
+    from its degree bin's slot table (via slot_table_for_bin + a single
+    shared `rng`) - reused for BOTH its min_a[ai] and min_b[bi]
+    contribution within this one pair's computation, since those refer to
+    the same physical gene-pair distance in one synthetic replicate, not
+    two independent quantities. Pulled out of
+    `_bootstrap_pvalues_for_variant` specifically so this independence
+    property, and the exact recombination arithmetic, are both directly
+    unit-testable (see tests/test_stage3_network_proximity.py) rather than
+    only indirectly observable through a single resulting p-value.
+    """
+    min_a = np.full((len(genes_a), n_bootstrap), np.inf)
+    min_b = np.full((len(genes_b), n_bootstrap), np.inf)
+
+    for ai, ga in enumerate(genes_a):
+        if ga not in gene_bin_lookup:
+            continue
+        for bi, gb in enumerate(genes_b):
+            if gb not in gene_bin_lookup:
+                continue
+            bin_a, bin_b = gene_bin_lookup[ga], gene_bin_lookup[gb]
+            table = slot_table_for_bin(min(bin_a, bin_b), max(bin_a, bin_b))
+            sample = _draw_fresh_sample(table, n_bootstrap, rng)
+            if sample.size == 0:
+                continue
+            min_a[ai] = np.minimum(min_a[ai], sample)
+            min_b[bi] = np.minimum(min_b[bi], sample)
+
+    with np.errstate(invalid="ignore"):
+        return (min_a.sum(axis=0) + min_b.sum(axis=0)) / (len(genes_a) + len(genes_b))
 
 
 def _proximity_analysis(
@@ -755,6 +974,15 @@ def _finalize_proximity_result(
     pair_z_explore = z_explore[rows_i_t, rows_j_t]
     pair_p_explore = p_explore[rows_i_t, rows_j_t]
     pair_inf_count = inf_count[rows_i_t, rows_j_t]
+    # sd_null is 0 (every null draw gave the exact same d_c) whenever the
+    # bootstrap tail is also near-degenerate - np.nanmean/nanmedian silently
+    # include the resulting +-inf z-scores, which is how mean_z_score ended
+    # up literally "Infinity" in earlier runs. Exclude non-finite values from
+    # the aggregate and report how many pairs they affected instead of
+    # letting them leak in silently.
+    finite_z_mask = np.isfinite(pair_z_explore)
+    n_nonfinite_z = int((~finite_z_mask).sum())
+    finite_z = pair_z_explore[finite_z_mask]
 
     order = np.argsort(p_boot_t)
     top_rows = []
@@ -798,10 +1026,15 @@ def _finalize_proximity_result(
                 "Mean/SD now exclude (not zero-fill) null draws where this specific "
                 "pair's d_c was undefined due to a disconnected gene pair in that "
                 "rewired draw; n_null_draws_disconnected (per pair, in the top-pairs "
-                "CSV) reports how often that happened."
+                "CSV) reports how often that happened. mean/median_z_score below "
+                "additionally exclude pairs whose own z-score is +-inf (sd_null == 0, "
+                "i.e. every null draw gave this pair the exact same d_c) or NaN - "
+                "n_pairs_with_nonfinite_z_score reports how many pairs that affected, "
+                "rather than letting an infinite value leak into mean/median silently."
             ),
-            "mean_z_score": float(np.nanmean(pair_z_explore)) if pair_z_explore.size else None,
-            "median_z_score": float(np.nanmedian(pair_z_explore)) if pair_z_explore.size else None,
+            "n_pairs_with_nonfinite_z_score": n_nonfinite_z,
+            "mean_z_score": float(np.mean(finite_z)) if finite_z.size else None,
+            "median_z_score": float(np.median(finite_z)) if finite_z.size else None,
         },
         "top_pairs": top_rows,
     }
@@ -813,6 +1046,23 @@ def _write_csv(rows: list[dict], path: Path, fieldnames: list[str]) -> None:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def _json_safe(obj):
+    """Recursively replace non-finite floats (inf, -inf, NaN) with None so
+    json.dumps emits standards-compliant JSON. Python's json module happily
+    writes the bare tokens Infinity/-Infinity/NaN by default, which many
+    JSON parsers (and the JSON spec itself) reject - this is a belt-and-
+    suspenders pass over the whole audit dict, on top of the aggregate-level
+    fixes in _finalize_proximity_result, in case any other non-finite value
+    ever reaches this function."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    return obj
 
 
 def main() -> None:
@@ -905,7 +1155,7 @@ def main() -> None:
         }
 
     audit_path = RESULTS_DIR / "stage3_audit.json"
-    audit_path.write_text(json.dumps(audit, indent=2))
+    audit_path.write_text(json.dumps(_json_safe(audit), indent=2))
     print(f"\nWrote {audit_path} and stage3_proximity_top_pairs_<variant>.csv files to {RESULTS_DIR}")
 
 

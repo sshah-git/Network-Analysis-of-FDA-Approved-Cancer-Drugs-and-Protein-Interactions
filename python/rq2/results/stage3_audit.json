@@ -8,7 +8,14 @@
   "null_reference_build": {
     "n_draws": 300,
     "n_draws_with_any_disconnected_gene_pair": 0,
-    "n_gene_pairs_in_union_universe": 465130
+    "n_gene_pairs_in_union_universe": 465130,
+    "rewiring_mixing_diagnostics": {
+      "note": "swap_acceptance_rate is averaged over all n_draws (free to compute); the edge-overlap fields are averaged over only the first draws (see n_draws_sampled_for_edge_overlap) - see rq2/README.md's rewiring-mixing section for the n_trials sensitivity check (1x/2x/5x ecount()) that justified keeping n_trials = ecount() in production rather than assuming it from degree-preservation and seed reproducibility alone.",
+      "mean_swap_acceptance_rate": 0.820090000548636,
+      "n_draws_sampled_for_edge_overlap": 5,
+      "mean_fraction_of_original_edges_replaced": 0.7605227621790365,
+      "mean_edge_set_jaccard_overlap_vs_original": 0.1360262427086372
+    }
   },
   "variants": {
     "approved_primary": {
@@ -43,13 +50,14 @@
         "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
         "n_target_disjoint_pairs_tested": 33458,
         "n_target_disjoint_pairs_bootstrap_testable": 33458,
-        "n_pairs_at_bootstrap_resolution_floor": 1,
+        "n_pairs_at_bootstrap_resolution_floor": 13,
         "n_significant_q_lt_0.05": 0,
         "n_significant_q_lt_0.10": 0,
-        "median_bootstrap_p_value": 0.9938851655674226,
+        "median_bootstrap_p_value": 0.9968750156249219,
         "exploratory_normal_approx": {
-          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
-          "mean_z_score": 0.11691713109909371,
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened. mean/median_z_score below additionally exclude pairs whose own z-score is +-inf (sd_null == 0, i.e. every null draw gave this pair the exact same d_c) or NaN - n_pairs_with_nonfinite_z_score reports how many pairs that affected, rather than letting an infinite value leak into mean/median silently.",
+          "n_pairs_with_nonfinite_z_score": 71,
+          "mean_z_score": 0.1169171310990937,
           "median_z_score": 0.14405108854865645
         }
       }
@@ -86,12 +94,13 @@
         "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
         "n_target_disjoint_pairs_tested": 56457,
         "n_target_disjoint_pairs_bootstrap_testable": 56457,
-        "n_pairs_at_bootstrap_resolution_floor": 1690,
-        "n_significant_q_lt_0.05": 1739,
-        "n_significant_q_lt_0.10": 1870,
-        "median_bootstrap_p_value": 0.8984550772461377,
+        "n_pairs_at_bootstrap_resolution_floor": 1885,
+        "n_significant_q_lt_0.05": 2172,
+        "n_significant_q_lt_0.10": 2334,
+        "median_bootstrap_p_value": 0.960401979901005,
         "exploratory_normal_approx": {
-          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened. mean/median_z_score below additionally exclude pairs whose own z-score is +-inf (sd_null == 0, i.e. every null draw gave this pair the exact same d_c) or NaN - n_pairs_with_nonfinite_z_score reports how many pairs that affected, rather than letting an infinite value leak into mean/median silently.",
+          "n_pairs_with_nonfinite_z_score": 69,
           "mean_z_score": 0.12063908939833216,
           "median_z_score": 0.15430861619816205
         }
@@ -129,13 +138,14 @@
         "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
         "n_target_disjoint_pairs_tested": 493915,
         "n_target_disjoint_pairs_bootstrap_testable": 493915,
-        "n_pairs_at_bootstrap_resolution_floor": 64,
+        "n_pairs_at_bootstrap_resolution_floor": 152,
         "n_significant_q_lt_0.05": 0,
         "n_significant_q_lt_0.10": 0,
-        "median_bootstrap_p_value": 0.9816009199540023,
+        "median_bootstrap_p_value": 0.9848150759246204,
         "exploratory_normal_approx": {
-          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
-          "mean_z_score": Infinity,
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened. mean/median_z_score below additionally exclude pairs whose own z-score is +-inf (sd_null == 0, i.e. every null draw gave this pair the exact same d_c) or NaN - n_pairs_with_nonfinite_z_score reports how many pairs that affected, rather than letting an infinite value leak into mean/median silently.",
+          "n_pairs_with_nonfinite_z_score": 1505,
+          "mean_z_score": 0.08468764463477288,
           "median_z_score": 0.1160537309545374
         }
       }
@@ -172,13 +182,14 @@
         "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
         "n_target_disjoint_pairs_tested": 259241,
         "n_target_disjoint_pairs_bootstrap_testable": 259241,
-        "n_pairs_at_bootstrap_resolution_floor": 24,
+        "n_pairs_at_bootstrap_resolution_floor": 113,
         "n_significant_q_lt_0.05": 0,
         "n_significant_q_lt_0.10": 0,
-        "median_bootstrap_p_value": 0.9815009249537523,
+        "median_bootstrap_p_value": 0.9827008649567521,
         "exploratory_normal_approx": {
-          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
-          "mean_z_score": Infinity,
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened. mean/median_z_score below additionally exclude pairs whose own z-score is +-inf (sd_null == 0, i.e. every null draw gave this pair the exact same d_c) or NaN - n_pairs_with_nonfinite_z_score reports how many pairs that affected, rather than letting an infinite value leak into mean/median silently.",
+          "n_pairs_with_nonfinite_z_score": 887,
+          "mean_z_score": 0.0398858574652119,
           "median_z_score": 0.1160537309545374
         }
       }
@@ -215,13 +226,14 @@
         "bootstrap_p_value_resolution_floor_multi_gene_pairs": 4.999750012499375e-05,
         "n_target_disjoint_pairs_tested": 728959,
         "n_target_disjoint_pairs_bootstrap_testable": 728959,
-        "n_pairs_at_bootstrap_resolution_floor": 8635,
-        "n_significant_q_lt_0.05": 9278,
-        "n_significant_q_lt_0.10": 10020,
-        "median_bootstrap_p_value": 0.9151042447877606,
+        "n_pairs_at_bootstrap_resolution_floor": 10502,
+        "n_significant_q_lt_0.05": 14071,
+        "n_significant_q_lt_0.10": 16654,
+        "median_bootstrap_p_value": 0.9621018949052548,
         "exploratory_normal_approx": {
-          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened.",
-          "mean_z_score": Infinity,
+          "note": "Retained per the project's standing instruction not to discard this analysis - NOT used for the significant-pair / FDR headline above. Mean/SD now exclude (not zero-fill) null draws where this specific pair's d_c was undefined due to a disconnected gene pair in that rewired draw; n_null_draws_disconnected (per pair, in the top-pairs CSV) reports how often that happened. mean/median_z_score below additionally exclude pairs whose own z-score is +-inf (sd_null == 0, i.e. every null draw gave this pair the exact same d_c) or NaN - n_pairs_with_nonfinite_z_score reports how many pairs that affected, rather than letting an infinite value leak into mean/median silently.",
+          "n_pairs_with_nonfinite_z_score": 1206,
+          "mean_z_score": 0.09316807140838922,
           "median_z_score": 0.129971748342598
         }
       }

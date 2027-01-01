@@ -23,13 +23,19 @@ import numpy as np
 import igraph as ig
 
 from rq2.stage3_network_proximity import (
+    _bin_slot_table,
+    _bootstrap_dc_for_multi_gene_pair,
     _bootstrap_distribution_for_bin_pair,
     _bootstrap_pvalues_for_variant,
     _closest_distance_all_pairs,
     _degree_bin,
+    _draw_fresh_sample,
+    _json_safe,
     _modularity_null,
     _seeded_double_edge_swap,
     _stable_seed,
+    mixing_diagnostics,
+    rewiring_similarity,
 )
 
 
@@ -272,3 +278,152 @@ def test_bootstrap_pvalues_multi_gene_pair_runs_and_produces_a_valid_pvalue():
 
     assert 0 < p_values[0] <= 1.0
     assert resolution_floor[0] == 1.0 / 5_001
+
+
+def test_draw_fresh_sample_gives_independent_draws_from_the_same_table():
+    """Two consecutive _draw_fresh_sample calls against the SAME slot
+    table, advancing the SAME rng, must not return identical arrays - the
+    direct, lowest-level regression test for the dependence bug this
+    revision fixes (an earlier implementation cached and returned the
+    exact same drawn array for every call against a given bin)."""
+    table = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
+    rng = np.random.default_rng(0)
+    sample_1 = _draw_fresh_sample(table, 500, rng)
+    sample_2 = _draw_fresh_sample(table, 500, rng)
+    assert not np.array_equal(sample_1, sample_2)
+
+
+def test_bin_slot_table_is_deterministic_and_encodes_disconnected_as_inf():
+    pooled = {(0, 0): Counter({2: 3, 3: 1, -1: 1})}
+    table_a = _bin_slot_table(pooled, 0, 0)
+    table_b = _bin_slot_table(pooled, 0, 0)
+    assert sorted(table_a.tolist(), key=lambda x: (x == np.inf, x)) == sorted(
+        table_b.tolist(), key=lambda x: (x == np.inf, x)
+    )
+    assert table_a.size == 5
+    assert np.isinf(table_a).sum() == 1
+    assert (table_a == 2).sum() == 3
+    assert (table_a == 3).sum() == 1
+
+
+def test_bootstrap_dc_for_multi_gene_pair_matches_exact_arithmetic_with_repeated_and_distinct_bins():
+    """DRUG_A targets {Ga1, Ga2, Ga3}, DRUG_B targets {Gb1, Gb2}. Ga1 and Ga2
+    share a degree bin with BOTH Gb1 and Gb2 (bin pair (0,2) used by FOUR
+    distinct gene-pair terms - the "repeated degree-bin combination" case),
+    while Ga3 sits in a different bin (5) paired with both B genes via bin
+    pair (2,5) - a DISTINCT combination. Every bin's pooled distribution is
+    a single-point (deterministic) Counter, so the exact Guney mean-of-
+    minimums result is hand-computable with no sampling tolerance needed:
+
+    min_a[Ga1] = min(3,3) = 3; min_a[Ga2] = min(3,3) = 3; min_a[Ga3] = min(10,10) = 10
+    min_b[Gb1] = min(3,3,10) = 3; min_b[Gb2] = min(3,3,10) = 3
+    d_c = (3+3+10 + 3+3) / (3+2) = 22/5 = 4.4
+    """
+    gene_bin_lookup = {"Ga1": 0, "Ga2": 0, "Ga3": 5, "Gb1": 2, "Gb2": 2}
+    pooled_bin_freq = {
+        (0, 2): Counter({3: 1}),
+        (2, 5): Counter({10: 1}),
+    }
+    slot_cache: dict[tuple[int, int], np.ndarray | None] = {}
+
+    def slot_table_for_bin(lo, hi):
+        if (lo, hi) not in slot_cache:
+            slot_cache[(lo, hi)] = _bin_slot_table(pooled_bin_freq, lo, hi)
+        return slot_cache[(lo, hi)]
+
+    rng = np.random.default_rng(0)
+    boot_dc = _bootstrap_dc_for_multi_gene_pair(
+        ["Ga1", "Ga2", "Ga3"], ["Gb1", "Gb2"], gene_bin_lookup, slot_table_for_bin, 100, rng
+    )
+
+    assert boot_dc.shape == (100,)
+    assert np.allclose(boot_dc, 4.4)
+
+
+def test_bootstrap_dc_for_multi_gene_pair_terms_are_independent_not_reused():
+    """DRUG_A targets {G0, G1}, DRUG_B targets {G2}; G0, G1, and G2 are all
+    in the SAME degree bin, whose pooled distribution is 50/50 between
+    distance 1 and distance 2. Because |B|=1, min_a[G0] and min_a[G1] are
+    exactly the (G0,G2) and (G1,G2) draws, and min_b[G2] = min of those two
+    draws - so d_c = (dist(G0,G2) + dist(G1,G2) + min(dist(G0,G2),
+    dist(G1,G2))) / 3, which takes value 1.0 (both draws=1, p=1/4),
+    2.0 (both draws=2, p=1/4), or 4/3 (draws differ, p=1/2) IF AND ONLY IF
+    the two terms are drawn independently. If a prior buggy implementation
+    instead reused one cached draw for both terms (as if dist(G0,G2) and
+    dist(G1,G2) were forced equal), d_c could ONLY ever be 1.0 or 2.0 - the
+    4/3 outcome would never appear. This test fails under that bug and
+    passes under the fix.
+    """
+    gene_bin_lookup = {"G0": 0, "G1": 0, "G2": 0}
+    pooled_bin_freq = {(0, 0): Counter({1: 1, 2: 1})}
+    slot_cache: dict[tuple[int, int], np.ndarray | None] = {}
+
+    def slot_table_for_bin(lo, hi):
+        if (lo, hi) not in slot_cache:
+            slot_cache[(lo, hi)] = _bin_slot_table(pooled_bin_freq, lo, hi)
+        return slot_cache[(lo, hi)]
+
+    rng = np.random.default_rng(0)
+    n = 400_000
+    boot_dc = _bootstrap_dc_for_multi_gene_pair(["G0", "G1"], ["G2"], gene_bin_lookup, slot_table_for_bin, n, rng)
+
+    frac_1 = np.isclose(boot_dc, 1.0).mean()
+    frac_4_3 = np.isclose(boot_dc, 4 / 3).mean()
+    frac_2 = np.isclose(boot_dc, 2.0).mean()
+
+    assert abs(frac_1 - 0.25) < 0.02
+    assert abs(frac_4_3 - 0.50) < 0.02  # this is exactly 0 under the reuse bug
+    assert abs(frac_2 - 0.25) < 0.02
+    assert np.isclose(frac_1 + frac_4_3 + frac_2, 1.0)
+
+
+def test_json_safe_converts_non_finite_floats_to_none_and_preserves_structure():
+    audit = {
+        "a": float("inf"),
+        "b": float("-inf"),
+        "c": float("nan"),
+        "d": 1.5,
+        "e": None,
+        "nested": {"x": [1.0, float("inf"), {"y": float("nan")}]},
+        "s": "text",
+        "n": 3,
+    }
+    safe = _json_safe(audit)
+    assert safe["a"] is None
+    assert safe["b"] is None
+    assert safe["c"] is None
+    assert safe["d"] == 1.5
+    assert safe["e"] is None
+    assert safe["nested"]["x"] == [1.0, None, {"y": None}]
+    assert safe["s"] == "text"
+    assert safe["n"] == 3
+
+    import json
+    json.dumps(safe)  # must not raise and must not embed bare Infinity/NaN tokens
+    assert "Infinity" not in json.dumps(safe)
+    assert "NaN" not in json.dumps(safe)
+
+
+def test_mixing_diagnostics_reports_swap_counts_and_edge_overlap():
+    g = ig.Graph.Ring(10)
+    rng = np.random.default_rng(1)
+    g2 = _seeded_double_edge_swap(g, g.ecount() * 5, rng)
+    diag = mixing_diagnostics(g, g2)
+    assert diag["n_swap_attempts"] == g.ecount() * 5
+    assert 0 <= diag["swap_acceptance_rate"] <= 1
+    assert diag["n_original_edges"] == g.ecount()
+    assert 0 <= diag["n_edges_retained"] <= g.ecount()
+    assert 0 <= diag["fraction_of_original_edges_replaced"] <= 1
+    assert 0 <= diag["edge_set_jaccard_overlap"] <= 1
+
+
+def test_rewiring_similarity_is_one_for_identical_graphs_and_in_range_for_independent_draws():
+    g = ig.Graph.Ring(12)
+    assert rewiring_similarity(g, g) == 1.0
+
+    rng_a = np.random.default_rng(10)
+    rng_b = np.random.default_rng(20)
+    g_a = _seeded_double_edge_swap(g, g.ecount() * 5, rng_a)
+    g_b = _seeded_double_edge_swap(g, g.ecount() * 5, rng_b)
+    sim = rewiring_similarity(g_a, g_b)
+    assert 0.0 <= sim <= 1.0
