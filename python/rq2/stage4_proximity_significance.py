@@ -66,6 +66,24 @@ test. A gene whose *observed* distance is itself
 test (there is no finite observed value to ask "is this closer than
 chance" about), and reported in its own category rather than silently
 dropped.
+
+**Genes that are themselves already a direct drug target (observed
+distance 0) are also excluded from the per-gene test**, discovered as a
+necessary fix partway through this module's first production run, not
+designed in from the start: for such a gene, "is it closer than chance to
+a target" degenerates into "how often does a degree-matched random draw
+happen to re-pick this exact vertex" - a question about sampling a finite
+vertex pool, not about genuine network proximity. Confirmed empirically
+before this exclusion was added: in the first run, every nominally
+"significant" (p<0.05, pre-FDR) per-gene result in 6 of the 8
+(graph_variant, target_variant) combinations had observed_distance exactly
+0, and the 1-3 exceptions in the remaining 2 combinations did not survive
+FDR correction either - a spurious signal, not a real one. The exclusion
+count is reported explicitly as `n_genes_excluded_already_direct_target` in
+`compute_significance_for_variant`'s returned `meta` dict (alongside
+`n_genes_excluded_unreachable` and `n_genes_tested`), and these distance-0
+genes are excluded from the gene-set-level median statistic too, for the
+same reason.
 """
 from __future__ import annotations
 
