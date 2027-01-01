@@ -20,10 +20,27 @@ reviewed. Nothing in this module should be read as a significance claim:
 closer than chance would predict for a gene with X's degree.
 
 **Graph**: the canonicalized graph from stage4_graph_identity.py (BioGRID's
-43 same-locus duplicate vertex pairs already merged), not the raw,
-uncanonicalized `data/biogrid_human_ppi.tsv` graph Stage 1-3 use - using the
-raw graph here would silently split some genes' true connectivity across
-two vertices, as documented in stage4_graph_identity's module docstring.
+same-locus duplicate vertex pairs already merged), not the raw,
+uncanonicalized graphs Stage 1-3 use - using a raw graph here would
+silently split some genes' true connectivity across two vertices, as
+documented in stage4_graph_identity's module docstring.
+
+**Physical-only as the primary network, all-interaction as a sensitivity
+check** - per review: a question about whether a gene sits close to a
+*physical* drug target should be asked primarily on the physical-only PPI
+(`data/biogrid_human_ppi_physical.tsv`), not the all-interaction network
+that also includes genetic interactions (synthetic lethality and other
+functional relationships that don't imply direct or indirect physical
+contact). Both are canonicalized and run through the identical pipeline
+below - `GRAPH_VARIANTS` lists `physical_only` first, and every result
+record carries its own `graph_variant` field so the two are never
+conflated into one number. The two canonicalized graphs are not identical
+in vertex count or even connectivity: physical-only is smaller (20,867 vs
+21,416 vertices - some genes have only genetic-interaction BioGRID records
+and so have no physical-only vertex at all) and has 2 connected components
+rather than 1 (confirmed directly) - the `unreachable_different_component`
+bucket below is therefore expected to be non-trivial for physical-only in
+a way it isn't for all-interaction.
 
 **Distance computation**: a single BFS per target-variant from a virtual
 "supersource" vertex connected to every target vertex in that variant,
@@ -73,12 +90,25 @@ from pathlib import Path
 import igraph as ig
 
 from cancer_network.hgnc import HgncTables, load_hgnc_tables, resolve_symbols
-from cancer_network.ppi import build_full_ppi_graph, load_human_ppi
+from cancer_network.ppi import (
+    DEFAULT_PHYSICAL_PPI_PATH,
+    DEFAULT_PPI_PATH,
+    build_full_ppi_graph,
+    load_human_ppi,
+)
 from rq2.stage4_gene_mapping import build_biogrid_hgnc_index, build_ncg_gene_sets
 from rq2.stage4_graph_identity import build_canonicalized_graph
 from rq2.stage4_therapeutic_coverage import TARGET_EDGE_FILES, load_target_gene_symbols
 
 RESULTS_DIR = Path(__file__).parent / "results"
+
+# physical_only listed first: the primary analysis per review (a drug-target
+# proximity question should be asked on physical PPI first); all_interaction
+# is the sensitivity check, not a replacement.
+GRAPH_VARIANTS = {
+    "physical_only": DEFAULT_PHYSICAL_PPI_PATH,
+    "all_interaction": DEFAULT_PPI_PATH,
+}
 
 HOP_BUCKET_ORDER = [
     "direct",
@@ -191,6 +221,7 @@ def classify_hop_distance(distance: int | None) -> str:
 @dataclass(frozen=True)
 class ProximityResult:
     gene_set_name: str
+    graph_variant: str  # "physical_only" (primary) or "all_interaction" (sensitivity)
     target_variant: str
     n_genes_total: int
     n_targets_total: int  # distinct raw target gene symbols for this variant
@@ -205,6 +236,7 @@ def compute_proximity(
     gene_set_name: str,
     gene_set: set[str],
     gene_resolution: dict[str, GeneGraphResolution],
+    graph_variant: str,
     target_variant: str,
     n_targets_total: int,
     n_targets_placed_in_graph: int,
@@ -249,6 +281,7 @@ def compute_proximity(
 
     return ProximityResult(
         gene_set_name=gene_set_name,
+        graph_variant=graph_variant,
         target_variant=target_variant,
         n_genes_total=len(gene_set),
         n_targets_total=n_targets_total,
@@ -260,61 +293,83 @@ def compute_proximity(
     )
 
 
-def main() -> None:
-    print("Loading HGNC reference tables and building the canonicalized BioGRID graph...")
-    tables = load_hgnc_tables()
-    ppi_df = load_human_ppi()
+def build_graph_and_gene_resolution(
+    ppi_path: Path, tables: HgncTables, gene_sets: dict[str, set[str]]
+) -> tuple[ig.Graph, dict[str, str], dict[str, GeneGraphResolution]]:
+    """Shared setup reused by both this module's main() and
+    stage4_proximity_significance.py: load, canonicalize, and resolve every
+    NCG gene to a graph vertex for one PPI edge list (physical-only or
+    all-interaction)."""
+    ppi_df = load_human_ppi(ppi_path)
     original_graph = build_full_ppi_graph(ppi_df)
     canonical_graph, _ = build_canonicalized_graph(original_graph, tables)
-    print(f"  canonicalized graph: {canonical_graph.vcount()} vertices, {canonical_graph.ecount()} edges")
-    n_components = len(canonical_graph.connected_components(mode="weak"))
-    print(f"  connected components: {n_components}")
-
     canonical_vertex_by_hgnc_id = build_canonical_vertex_index(canonical_graph, tables)
-
-    print("Loading NCG gene sets and resolving every gene to a graph vertex...")
-    gene_sets = build_ncg_gene_sets()
-    all_genes = set().union(*gene_sets.values())
+    all_genes: set[str] = set().union(*gene_sets.values())
     gene_resolution = resolve_genes_to_graph_vertices(all_genes, tables, canonical_vertex_by_hgnc_id)
-    n_in_graph = sum(1 for r in gene_resolution.values() if r.status == "in_graph")
-    n_absent = sum(1 for r in gene_resolution.values() if r.status == "absent_from_graph")
-    n_undetermined = sum(1 for r in gene_resolution.values() if r.status == "undetermined_identity")
-    print(f"  {len(all_genes)} distinct genes: {n_in_graph} in graph, {n_absent} absent from graph, "
-          f"{n_undetermined} undetermined identity")
+    return canonical_graph, canonical_vertex_by_hgnc_id, gene_resolution
+
+
+def main() -> None:
+    print("Loading HGNC reference tables and NCG gene sets...")
+    tables = load_hgnc_tables()
+    gene_sets = build_ncg_gene_sets()
 
     results: list[ProximityResult] = []
-    for target_variant, path in TARGET_EDGE_FILES.items():
-        print(f"\nVariant: {target_variant}")
-        target_symbols = load_target_gene_symbols(path)
-        target_vertices = resolve_target_symbols_to_graph_vertices(
-            target_symbols, tables, canonical_vertex_by_hgnc_id
+    graph_stats: dict[str, dict] = {}
+
+    for graph_variant, ppi_path in GRAPH_VARIANTS.items():
+        print(f"\n=== Graph variant: {graph_variant} ===")
+        canonical_graph, canonical_vertex_by_hgnc_id, gene_resolution = build_graph_and_gene_resolution(
+            ppi_path, tables, gene_sets
         )
-        print(f"  {len(target_symbols)} distinct target gene symbols, "
-              f"{len(target_vertices)} placed in the canonicalized graph")
+        n_components = len(canonical_graph.connected_components(mode="weak"))
+        print(f"  canonicalized graph: {canonical_graph.vcount()} vertices, "
+              f"{canonical_graph.ecount()} edges, {n_components} connected component(s)")
+        graph_stats[graph_variant] = {
+            "n_vertices": canonical_graph.vcount(),
+            "n_edges": canonical_graph.ecount(),
+            "n_connected_components": n_components,
+        }
 
-        vertex_distance = nearest_target_distance_by_vertex(canonical_graph, target_vertices)
+        n_in_graph = sum(1 for r in gene_resolution.values() if r.status == "in_graph")
+        n_absent = sum(1 for r in gene_resolution.values() if r.status == "absent_from_graph")
+        n_undetermined = sum(1 for r in gene_resolution.values() if r.status == "undetermined_identity")
+        print(f"  NCG genes: {n_in_graph} in graph, {n_absent} absent from graph, "
+              f"{n_undetermined} undetermined identity")
 
-        for gene_set_name, gene_set in gene_sets.items():
-            result = compute_proximity(
-                gene_set_name,
-                gene_set,
-                gene_resolution,
-                target_variant,
-                len(target_symbols),
-                len(target_vertices),
-                vertex_distance,
+        for target_variant, path in TARGET_EDGE_FILES.items():
+            print(f"  Target variant: {target_variant}")
+            target_symbols = load_target_gene_symbols(path)
+            target_vertices = resolve_target_symbols_to_graph_vertices(
+                target_symbols, tables, canonical_vertex_by_hgnc_id
             )
-            results.append(result)
-            counts = result.hop_bucket_counts
-            print(
-                f"  {gene_set_name}: direct={counts['direct']} one_hop={counts['one_hop']} "
-                f"two_hop={counts['two_hop']} three_hop={counts['three_hop']} "
-                f"four_plus_hop={counts['four_plus_hop']} "
-                f"unreachable={counts['unreachable_different_component']} "
-                f"absent_from_graph={counts['absent_from_graph']} "
-                f"undetermined={counts['undetermined_identity']} "
-                f"| median_hop={result.median_hop_distance}"
-            )
+            print(f"    {len(target_symbols)} distinct target gene symbols, "
+                  f"{len(target_vertices)} placed in the canonicalized graph")
+
+            vertex_distance = nearest_target_distance_by_vertex(canonical_graph, target_vertices)
+
+            for gene_set_name, gene_set in gene_sets.items():
+                result = compute_proximity(
+                    gene_set_name,
+                    gene_set,
+                    gene_resolution,
+                    graph_variant,
+                    target_variant,
+                    len(target_symbols),
+                    len(target_vertices),
+                    vertex_distance,
+                )
+                results.append(result)
+                counts = result.hop_bucket_counts
+                print(
+                    f"    {gene_set_name}: direct={counts['direct']} one_hop={counts['one_hop']} "
+                    f"two_hop={counts['two_hop']} three_hop={counts['three_hop']} "
+                    f"four_plus_hop={counts['four_plus_hop']} "
+                    f"unreachable={counts['unreachable_different_component']} "
+                    f"absent_from_graph={counts['absent_from_graph']} "
+                    f"undetermined={counts['undetermined_identity']} "
+                    f"| median_hop={result.median_hop_distance}"
+                )
 
     output = {
         "note": (
@@ -322,15 +377,13 @@ def main() -> None:
             "distances to the nearest directly-targeted gene) - step 6, "
             "testing whether observed proximity is closer than a "
             "degree-aware randomized target set would produce by chance, "
-            "is NOT implemented here. See module docstring for the "
-            "absent_from_graph vs unreachable_different_component "
-            "distinction and why they are never merged."
+            "is in stage4_proximity_significance.py, not here. See module "
+            "docstring for the absent_from_graph vs "
+            "unreachable_different_component distinction, and for why "
+            "physical_only is the primary graph variant and all_interaction "
+            "a sensitivity check."
         ),
-        "canonical_graph_stats": {
-            "n_vertices": canonical_graph.vcount(),
-            "n_edges": canonical_graph.ecount(),
-            "n_connected_components": n_components,
-        },
+        "canonical_graph_stats": graph_stats,
         "gene_set_sizes": {name: len(gs) for name, gs in gene_sets.items()},
         "results": [asdict(r) for r in results],
     }

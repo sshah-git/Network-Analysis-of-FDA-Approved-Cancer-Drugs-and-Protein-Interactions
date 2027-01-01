@@ -125,7 +125,7 @@ def test_compute_proximity_full_pipeline_buckets_every_gene_correctly():
     gene_resolution["Q"] = GeneGraphResolution("undetermined_identity", None)
 
     vertex_distance = nearest_target_distance_by_vertex(g, {"TARGET"})
-    result = compute_proximity("test_set", gene_set, gene_resolution, "v", 1, 1, vertex_distance)
+    result = compute_proximity("test_set", gene_set, gene_resolution, "g", "v", 1, 1, vertex_distance)
 
     assert result.hop_bucket_counts["direct"] == 1  # TARGET itself
     assert result.hop_bucket_counts["one_hop"] == 1  # B
@@ -141,10 +141,12 @@ def test_compute_proximity_full_pipeline_buckets_every_gene_correctly():
     assert result.gene_status["GHOST"] == "absent_from_graph"
     assert result.gene_status["Q"] == "undetermined_identity"
     assert result.median_hop_distance == 1.5  # median of [0, 1, 2, 3]
+    assert result.graph_variant == "g"
+    assert result.target_variant == "v"
 
 
 def test_compute_proximity_median_is_none_when_no_gene_has_a_finite_distance():
     t = _tables()
     gene_resolution = {"X": GeneGraphResolution("absent_from_graph", None)}
-    result = compute_proximity("test_set", {"X"}, gene_resolution, "v", 0, 0, {})
+    result = compute_proximity("test_set", {"X"}, gene_resolution, "g", "v", 0, 0, {})
     assert result.median_hop_distance is None
