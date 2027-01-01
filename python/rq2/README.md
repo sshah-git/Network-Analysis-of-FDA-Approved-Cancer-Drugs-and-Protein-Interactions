@@ -131,16 +131,27 @@ All Stage 1 and Stage 2 results below are from the fixed, parent-level classific
 - **DGIdb (secondary cross-reference)** — not yet used in Stage 1; reserved for Stage 3+ validation, with a provenance-independence check against ChEMBL before being treated as confirmatory (see refinement #3 above — ChEMBL is itself one of DGIdb's top aggregated sources).
 - **Broad Institute Drug Repurposing Hub (supplementary)** — reserved as a tie-breaker for any approved/investigational disagreement between ChEMBL and DGIdb; not used in Stage 1.
 - **BioGRID human PPI network** — `data/biogrid_human_ppi.tsv` (21,459 gene-symbol nodes), unchanged from RQ1/RQ4.
-- **Cancer-gene background (COSMIC CGC + NCG)** — see Stage 0 below.
+- **Cancer-gene background (NCG published reference tables; COSMIC CGC not yet obtained)** — see Stage 0 below.
+- **HGNC complete gene set** — `data/hgnc_complete_set.txt`, CC0, used to resolve gene-symbol identity between the NCG tables and BioGRID (see Stage 4 below).
 
 Not used as a primary source: **CandidateDrug4Cancer** (RQ1/RQ4's dataset). It's a 29-target bioactivity-prediction benchmark, not a general cancer drug-target map, and critically, RQ1/RQ4's existing code does not filter on the active/inactive `label` column — 56% of its rows are *inactive* assay results. Reusing that convention here would build "drug targets protein" edges out of compounds that didn't show activity.
 
 ## Stage 0 — cancer-gene reference background
 
-- **COSMIC Cancer Gene Census** (~723 causally-implicated genes): requires free academic registration at `cancer.sanger.ac.uk/cosmic/register` (confirmed directly — the download endpoint 307-redirects to a login flow). **This is a manual, one-time human action item** — a script cannot complete it unattended. Not yet obtained. Action needed: register, accept the academic/non-commercial terms, download the Cancer Gene Census export, place it at `data/cosmic_cancer_gene_census.tsv`.
-- **Network of Cancer Genes (NCG)**, current version 7.1 (~3,347 cancer driver genes + 95 "healthy driver" genes), freely downloadable with no registration in principle. **Attempted and currently unreachable**: `network-cancer-genes.org` (the only known current host, after `ncg.kcl.ac.uk` was found to redirect there) timed out on every connection attempt from this environment (DNS resolves, TCP connect hangs). Not a licensing or scope problem — a live availability one. Retry later, or fetch from a different network if this persists.
+- **COSMIC Cancer Gene Census** (~723 causally-implicated genes): requires free academic registration at `cancer.sanger.ac.uk/cosmic/register` (confirmed directly — the download endpoint 307-redirects to a login flow). **This is a manual, one-time human action item** — a script cannot complete it unattended. Not yet obtained; remains available as an independent sensitivity dataset to add later once downloaded.
+- **Network of Cancer Genes (NCG)**: the live database (`network-cancer-genes.org`, and its old host `ncg.kcl.ac.uk`, which 301-redirects there) was unreachable from this environment on every attempt (DNS resolves, TCP connect hangs on both port 80 and 443) — retried twice, weeks apart, same result. **Resolved by using the NCG project's own published paper instead of the live database**: Dressler et al., *Genome Biology* 23, 35 (2022), DOI [10.1186/s13059-022-02607-z](https://doi.org/10.1186/s13059-022-02607-z), publishes its own reference gene sets as supplementary tables, CC BY 4.0 licensed. Obtained, license-verified, and committed to git — see `data/README.md` for the full provenance record (source URLs, checksums, retrieval date, and the row-by-row comparison establishing the 2021 preprint and 2022 published versions are byte-identical).
 
-Neither cancer-gene background is in hand yet. This blocks the "underserved region" scan specifically (Stage 4 of the approved plan); it does not block Stages 1-3 (population funnel, shared-target projection, proximity + null model), which don't need a cancer-gene annotation.
+This is not a live NCG database snapshot (version 7.1's ~3,347-gene ongoing curation) — it's the fixed set of driver genes this paper itself analyzed and published, which is an appropriate and citable cancer-gene reference in its own right, just a specific, dated one rather than "whatever NCG currently lists." COSMIC CGC remains a potential independent sensitivity dataset to add later.
+
+Three gene populations are extracted from it and kept separate throughout (see "Stage 4" below for why, and for how each was mapped onto this project's BioGRID gene-symbol universe):
+
+| Set | Source | Size | Used as |
+|---|---|---|---|
+| **Primary** | Table S3, canonical cancer drivers | 591 genes | The primary cancer-gene reference |
+| **Sensitivity** | Table S5, candidate + canonical drivers (canonical/candidate tag kept per-gene) | 3,177 genes (421 canonical, 2,756 candidate) | A broader sensitivity population — candidate drivers have a categorically weaker evidence base than canonical ones and are never described as equally established |
+| **Healthy-comparison** | Table S5, any "healthy driver" (non-malignant clonal expansion) annotation | 95 genes (87 overlapping a cancer-driver set) | A separate comparison group, never classified as a cancer driver |
+
+These are cancer-**driver** gene sets, not a claim that every gene in them is an experimentally validated drug target, and canonical/candidate status is not collapsed into one undifferentiated list — see `python/rq2/stage4_gene_mapping.py`'s module docstring.
 
 ## Stage 1 — approved/investigational drug-target population funnels
 
@@ -379,6 +390,47 @@ Gene-to-PPI mapping coverage was high in every variant (0 genes dropped in 3 of 
 - **Proximity "significant" pairs are not independent tests** of distinct biological hypotheses — many share the same underlying one or two target genes, or the same floor-saturated p-value (see the ME-344/NITROGLYCERIN/BIIB-022 example above). FDR correction controls the false discovery rate across the tests actually run, but does not and cannot fix this non-independence; the raw "N significant pairs" count should not be read as "N independent discoveries."
 - **This stage still says nothing about shared mechanism of action, clinical synergy, or efficacy** — exactly like Stage 2, a small network distance between two drugs' different targets is a topological observation, not a pharmacological or clinical claim.
 
-## Planned next stages (pending review of Stage 3)
+## Stage 4 — cancer-gene reference mapping (data preparation, pending review before coverage/gap calculations)
 
-Cancer-gene-background underserved-region scanning (Stage 4 of the original plan), pathway enrichment, and DGIdb provenance-aware cross-validation all remain as previously planned and are not implemented yet.
+Stage 4 ("underserved-region scanning": where in the PPI network do cancer-driver genes sit relative to existing drug targets) needs a cancer-gene reference annotated onto this project's BioGRID gene universe. This section covers the data-preparation work completed so far — sourcing the reference data (Stage 0 above), mapping its gene symbols onto BioGRID, and resolving a gene-identity issue that surfaced in BioGRID's own data. **The coverage/gap calculation itself is not implemented yet** — deliberately deferred pending review of this mapping work.
+
+### HGNC-mediated gene-symbol mapping
+
+A literal gene-symbol string match between the NCG tables and BioGRID's `from`/`to` columns is not reliable on its own: HGNC renames gene symbols over time (a gene's old symbol moves to a `prev_symbol` field, and some alternative names are recorded only as `alias_symbol`), and the two datasets' symbols were curated at different times. `python/cancer_network/hgnc.py` resolves every symbol on both sides independently against the official HGNC reference (`data/hgnc_complete_set.txt`, CC0) and joins them on the stable HGNC ID, never on the literal string and never via fuzzy matching — every symbol resolves to exactly one of `direct | alias | previous | alias_and_previous | ambiguous | unresolved`, and an ambiguous symbol (an alias/previous name shared by more than one current gene) is always reported, never auto-resolved to either candidate.
+
+Run: `.venv/bin/python -m rq2.stage4_gene_mapping` — writes `results/stage4_gene_mapping_audit.json`.
+
+**Mapping results** (literal string match vs. after HGNC alias/previous-symbol resolution):
+
+| Set | Genes | Direct match | Alias-resolved | Ambiguous | Unresolved in HGNC | Absent from BioGRID | Mapped (total) |
+|---|---|---|---|---|---|---|---|
+| Primary | 591 | 585 | 6 | 0 | 0 | 0 | **591 (100%)** |
+| Sensitivity | 3,177 | 3,036 | 127 | 0 | 0 | 14 | **3,163 (99.6%)** |
+| Healthy-comparison | 95 | 94 | 1 | 0 | 0 | 0 | **95 (100%)** |
+
+Zero ambiguous mappings and zero symbols unresolved in HGNC across all three sets. The 14 sensitivity-set genes genuinely absent from BioGRID (resolved to a valid HGNC ID, but no BioGRID vertex shares it) are `ADIG, AQP12A, C8orf44-SGK3, FRG2B, KRTAP5-5, LYPD8, OR10A7, OR2A42, OR52E8, SPANXN1, TAS2R43, TAS2R46, TMEM210, VCX3B` — mostly olfactory receptors and small testis/skin-specific genes, consistent with BioGRID's interaction-evidence coverage being thinner for genes with little experimental interaction data, not a mapping defect. These are reported, not silently dropped — `stage4_gene_mapping_audit.json`'s `resolved_but_absent_from_biogrid_genes` lists them per set, and nothing downstream should treat a gene's absence from BioGRID as "not a cancer driver."
+
+A true stable-identifier join (via BioGRID's own internal IDs) wasn't used: BioGRID's separate cross-reference file covering all organisms is 271MB zipped / 2.5GB uncompressed, disproportionate to fetch for this. HGNC's own `entrez_id`/`ensembl_gene_id` fields are used as the bridge instead — both NCG's and BioGRID's symbols are resolved independently against HGNC, then joined on the shared HGNC ID.
+
+### BioGRID-side identity collapses: investigated, and a graph-level policy defined
+
+Resolving BioGRID's own ~21,459 gene-symbol vertices against HGNC (not just the NCG genes) surfaces **43 cases where two distinct BioGRID vertex names resolve to the same HGNC ID** — e.g. `RCD1` and `RQCD1` both resolve to HGNC:10445 (current symbol `CNOT9`). BioGRID itself represents one biological gene locus as two separate graph vertices, spelled with two different historical symbols.
+
+**Investigated, not assumed genuine.** For all 43 cases, one of the two BioGRID symbols is HGNC's current approved symbol for that gene, and the other is literally listed in *that same gene's own* `prev_symbol` or `alias_symbol` field in `data/hgnc_complete_set.txt` (confirmed by direct inspection, not inference from the resolver's output alone). This rules out the main failure mode that would make a collapse spurious — a coincidental alias shared between two genuinely different genes — which HGNC's own data would instead flag as `ambiguous` (and which this project's resolver never auto-merges; see `cancer_network/hgnc.py`). All 43 are genuine same-locus duplicates, most likely because BioGRID's interaction records were curated across different time periods using whichever gene symbol was current when each record was added, without the two ever being harmonized into one canonical symbol. On 6 of the 43 (`CNOT9`, `SEM1`, `AFDN-DT`, `CFAP47`, `ZNG1F`, `SEPTIN4`), neither of BioGRID's two raw spellings matches today's current HGNC symbol at all — both of BioGRID's vertices are outdated.
+
+**Why this matters for Stage 4 specifically:** 12 of the 43 collapse groups touch one of the three NCG gene sets (`CNOT9`/`RCD1`/`RQCD1`, `USP6`/`TRE17`, `SLITRK2`/`TMEM257`, `MACF1`/`KIAA0754`, `NEBL`/`C10orf113`, `SYNE3`/`LINC00341`, `A1CF`/`ACF`, `MICAL2`/`MICALCL`, `CFAP47`/`CHDC2`/`CXorf22`, `HNRNPU`/`HNRNPU-AS1`, `KMT2A`/`ALL1`, `ZFHX3`/`C16orf47`). A coverage/gap calculation that measures a gene's network position (shortest-path distance, connectivity) against the *wrong* one of two duplicate vertices — or splits what should be one gene's neighbourhood across both — isn't asking a well-posed question for these genes.
+
+**Policy** (`python/rq2/stage4_graph_identity.py`, run with `.venv/bin/python -m rq2.stage4_graph_identity`, writes `results/stage4_graph_identity_audit.json`): every one of the 43 collapse groups is merged into a single vertex, named after HGNC's current approved symbol (even on the 6 occasions where neither raw BioGRID spelling is that symbol), taking the union of both vertices' edges and then removing the multi-edges/self-loops the merge creates. On the real graph this reduces 21,459 vertices / 1,099,697 edges to 21,416 vertices / 1,099,587 edges (43 vertices merged away, 110 edges collapsed).
+
+**This does not retroactively change Stages 1-3 above, or RQ1/RQ3/RQ4.** The canonicalized graph is a new, additive graph built on request from the unmodified `data/biogrid_human_ppi.tsv` — those earlier, already-reviewed results ran against (and remain reported against) the original, uncanonicalized graph. Only Stage 4's own not-yet-built coverage/gap calculation is intended to consume the canonicalized version.
+
+### Known limitations (Stage 4, so far)
+
+- **The NCG reference is a fixed, dated publication snapshot (2022), not the live, continuously-curated NCG database** — see Stage 0 above for why this substitution was made and what it does and doesn't change about the reference's validity.
+- **COSMIC Cancer Gene Census is not yet included** — remains a potential independent sensitivity dataset to add later, pending manual registration.
+- **14 sensitivity-set genes have no BioGRID representation at all** and will necessarily read as "no network position" in any later coverage calculation — not a gap in *drug coverage*, a gap in *interaction-data coverage* for those specific genes.
+- **The identity-collapse investigation covers BioGRID-side duplicates only** — it does not re-examine whether the NCG tables themselves contain any gene-symbol ambiguity beyond what `audit_gene_set_against_biogrid`'s `identity_collapses` field already reports (zero found in the current mapping audit).
+
+## Planned next stages
+
+Stage 4's coverage/gap calculation (using the canonicalized graph above), pathway enrichment, and DGIdb provenance-aware cross-validation remain as previously planned and are not implemented yet.

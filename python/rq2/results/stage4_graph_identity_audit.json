@@ -1,0 +1,490 @@
+{
+  "canonicalized_graph": {
+    "n_edges": 1099587,
+    "n_vertices": 21416
+  },
+  "collapse_records": [
+    {
+      "biogrid_symbols": [
+        "RCD1",
+        "RQCD1"
+      ],
+      "canonical_symbol": "CNOT9",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:10445"
+    },
+    {
+      "biogrid_symbols": [
+        "C2orf48",
+        "RRM2"
+      ],
+      "canonical_symbol": "RRM2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:10452"
+    },
+    {
+      "biogrid_symbols": [
+        "C7orf76",
+        "SHFM1"
+      ],
+      "canonical_symbol": "SEM1",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:10845"
+    },
+    {
+      "biogrid_symbols": [
+        "TRE17",
+        "USP6"
+      ],
+      "canonical_symbol": "USP6",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:12629"
+    },
+    {
+      "biogrid_symbols": [
+        "SLITRK2",
+        "TMEM257"
+      ],
+      "canonical_symbol": "SLITRK2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:13449"
+    },
+    {
+      "biogrid_symbols": [
+        "KIAA0754",
+        "MACF1"
+      ],
+      "canonical_symbol": "MACF1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:13664"
+    },
+    {
+      "biogrid_symbols": [
+        "NARR",
+        "RAB34"
+      ],
+      "canonical_symbol": "RAB34",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:16519"
+    },
+    {
+      "biogrid_symbols": [
+        "C10orf113",
+        "NEBL"
+      ],
+      "canonical_symbol": "NEBL",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:16932"
+    },
+    {
+      "biogrid_symbols": [
+        "CTAGE5",
+        "MIA2"
+      ],
+      "canonical_symbol": "MIA2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:18432"
+    },
+    {
+      "biogrid_symbols": [
+        "MRT4",
+        "MRTO4"
+      ],
+      "canonical_symbol": "MRTO4",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:18477"
+    },
+    {
+      "biogrid_symbols": [
+        "CSAD",
+        "PCAP"
+      ],
+      "canonical_symbol": "CSAD",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:18966"
+    },
+    {
+      "biogrid_symbols": [
+        "LINC00341",
+        "SYNE3"
+      ],
+      "canonical_symbol": "SYNE3",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:19861"
+    },
+    {
+      "biogrid_symbols": [
+        "DCDC1",
+        "DCDC5"
+      ],
+      "canonical_symbol": "DCDC1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:20625"
+    },
+    {
+      "biogrid_symbols": [
+        "TXNRD3",
+        "TXNRD3NB"
+      ],
+      "canonical_symbol": "TXNRD3",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:20667"
+    },
+    {
+      "biogrid_symbols": [
+        "BTBD8",
+        "KIAA1107"
+      ],
+      "canonical_symbol": "BTBD8",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:21019"
+    },
+    {
+      "biogrid_symbols": [
+        "LINC01558",
+        "MLLT4-AS1"
+      ],
+      "canonical_symbol": "AFDN-DT",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:21236"
+    },
+    {
+      "biogrid_symbols": [
+        "A1CF",
+        "ACF"
+      ],
+      "canonical_symbol": "A1CF",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:24086"
+    },
+    {
+      "biogrid_symbols": [
+        "DDI2",
+        "RSC1A1"
+      ],
+      "canonical_symbol": "DDI2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:24578"
+    },
+    {
+      "biogrid_symbols": [
+        "MICAL2",
+        "MICALCL"
+      ],
+      "canonical_symbol": "MICAL2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:24693"
+    },
+    {
+      "biogrid_symbols": [
+        "CTDP1",
+        "FCP1"
+      ],
+      "canonical_symbol": "CTDP1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:2498"
+    },
+    {
+      "biogrid_symbols": [
+        "XAGE1B",
+        "XAGE1E"
+      ],
+      "canonical_symbol": "XAGE1B",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:25400"
+    },
+    {
+      "biogrid_symbols": [
+        "CHDC2",
+        "CXorf22"
+      ],
+      "canonical_symbol": "CFAP47",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:26708"
+    },
+    {
+      "biogrid_symbols": [
+        "C20orf197",
+        "MIR646HG"
+      ],
+      "canonical_symbol": "MIR646HG",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:27659"
+    },
+    {
+      "biogrid_symbols": [
+        "C10orf67",
+        "LINC01552"
+      ],
+      "canonical_symbol": "C10orf67",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:28716"
+    },
+    {
+      "biogrid_symbols": [
+        "DLGAP2",
+        "ERICH1-AS1"
+      ],
+      "canonical_symbol": "DLGAP2",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:2906"
+    },
+    {
+      "biogrid_symbols": [
+        "C10orf12",
+        "LCOR"
+      ],
+      "canonical_symbol": "LCOR",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:29503"
+    },
+    {
+      "biogrid_symbols": [
+        "MYO18A",
+        "TIAF1"
+      ],
+      "canonical_symbol": "MYO18A",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:31104"
+    },
+    {
+      "biogrid_symbols": [
+        "HCG17",
+        "HCG18"
+      ],
+      "canonical_symbol": "HCG18",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:31337"
+    },
+    {
+      "biogrid_symbols": [
+        "C10orf131",
+        "CC2D2B"
+      ],
+      "canonical_symbol": "CC2D2B",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:31666"
+    },
+    {
+      "biogrid_symbols": [
+        "C9orf47",
+        "S1PR3"
+      ],
+      "canonical_symbol": "S1PR3",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:3167"
+    },
+    {
+      "biogrid_symbols": [
+        "CBWD6",
+        "CBWD7"
+      ],
+      "canonical_symbol": "ZNG1F",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:31978"
+    },
+    {
+      "biogrid_symbols": [
+        "DUXAP9",
+        "LINC01296"
+      ],
+      "canonical_symbol": "DUXAP9",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:32188"
+    },
+    {
+      "biogrid_symbols": [
+        "C12orf74",
+        "PLEKHG7"
+      ],
+      "canonical_symbol": "PLEKHG7",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:33829"
+    },
+    {
+      "biogrid_symbols": [
+        "TRNP",
+        "TRNP1"
+      ],
+      "canonical_symbol": "TRNP1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:34348"
+    },
+    {
+      "biogrid_symbols": [
+        "MIRLET7BHG",
+        "PRR34-AS1"
+      ],
+      "canonical_symbol": "MIRLET7BHG",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:37189"
+    },
+    {
+      "biogrid_symbols": [
+        "IPW",
+        "SNHG14"
+      ],
+      "canonical_symbol": "SNHG14",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:37462"
+    },
+    {
+      "biogrid_symbols": [
+        "DFNB26",
+        "GAB1"
+      ],
+      "canonical_symbol": "GAB1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:4066"
+    },
+    {
+      "biogrid_symbols": [
+        "ALPL",
+        "TNAP"
+      ],
+      "canonical_symbol": "ALPL",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:438"
+    },
+    {
+      "biogrid_symbols": [
+        "HNRNPU",
+        "HNRNPU-AS1"
+      ],
+      "canonical_symbol": "HNRNPU",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:5048"
+    },
+    {
+      "biogrid_symbols": [
+        "ARCN1",
+        "COPD"
+      ],
+      "canonical_symbol": "ARCN1",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:649"
+    },
+    {
+      "biogrid_symbols": [
+        "ALL1",
+        "KMT2A"
+      ],
+      "canonical_symbol": "KMT2A",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:7132"
+    },
+    {
+      "biogrid_symbols": [
+        "C16orf47",
+        "ZFHX3"
+      ],
+      "canonical_symbol": "ZFHX3",
+      "canonical_symbol_already_in_biogrid": true,
+      "hgnc_id": "HGNC:777"
+    },
+    {
+      "biogrid_symbols": [
+        "C17orf47",
+        "SEPT4"
+      ],
+      "canonical_symbol": "SEPTIN4",
+      "canonical_symbol_already_in_biogrid": false,
+      "hgnc_id": "HGNC:9165"
+    }
+  ],
+  "n_collapse_groups": 43,
+  "n_collapse_groups_touching_ncg_gene_sets": 12,
+  "n_collapse_groups_with_canonical_symbol_absent_from_biogrid": 6,
+  "original_graph": {
+    "n_edges": 1099697,
+    "n_vertices": 21459
+  },
+  "rename_map": {
+    "A1CF": "A1CF",
+    "ACF": "A1CF",
+    "ALL1": "KMT2A",
+    "ALPL": "ALPL",
+    "ARCN1": "ARCN1",
+    "BTBD8": "BTBD8",
+    "C10orf113": "NEBL",
+    "C10orf12": "LCOR",
+    "C10orf131": "CC2D2B",
+    "C10orf67": "C10orf67",
+    "C12orf74": "PLEKHG7",
+    "C16orf47": "ZFHX3",
+    "C17orf47": "SEPTIN4",
+    "C20orf197": "MIR646HG",
+    "C2orf48": "RRM2",
+    "C7orf76": "SEM1",
+    "C9orf47": "S1PR3",
+    "CBWD6": "ZNG1F",
+    "CBWD7": "ZNG1F",
+    "CC2D2B": "CC2D2B",
+    "CHDC2": "CFAP47",
+    "COPD": "ARCN1",
+    "CSAD": "CSAD",
+    "CTAGE5": "MIA2",
+    "CTDP1": "CTDP1",
+    "CXorf22": "CFAP47",
+    "DCDC1": "DCDC1",
+    "DCDC5": "DCDC1",
+    "DDI2": "DDI2",
+    "DFNB26": "GAB1",
+    "DLGAP2": "DLGAP2",
+    "DUXAP9": "DUXAP9",
+    "ERICH1-AS1": "DLGAP2",
+    "FCP1": "CTDP1",
+    "GAB1": "GAB1",
+    "HCG17": "HCG18",
+    "HCG18": "HCG18",
+    "HNRNPU": "HNRNPU",
+    "HNRNPU-AS1": "HNRNPU",
+    "IPW": "SNHG14",
+    "KIAA0754": "MACF1",
+    "KIAA1107": "BTBD8",
+    "KMT2A": "KMT2A",
+    "LCOR": "LCOR",
+    "LINC00341": "SYNE3",
+    "LINC01296": "DUXAP9",
+    "LINC01552": "C10orf67",
+    "LINC01558": "AFDN-DT",
+    "MACF1": "MACF1",
+    "MIA2": "MIA2",
+    "MICAL2": "MICAL2",
+    "MICALCL": "MICAL2",
+    "MIR646HG": "MIR646HG",
+    "MIRLET7BHG": "MIRLET7BHG",
+    "MLLT4-AS1": "AFDN-DT",
+    "MRT4": "MRTO4",
+    "MRTO4": "MRTO4",
+    "MYO18A": "MYO18A",
+    "NARR": "RAB34",
+    "NEBL": "NEBL",
+    "PCAP": "CSAD",
+    "PLEKHG7": "PLEKHG7",
+    "PRR34-AS1": "MIRLET7BHG",
+    "RAB34": "RAB34",
+    "RCD1": "CNOT9",
+    "RQCD1": "CNOT9",
+    "RRM2": "RRM2",
+    "RSC1A1": "DDI2",
+    "S1PR3": "S1PR3",
+    "SEPT4": "SEPTIN4",
+    "SHFM1": "SEM1",
+    "SLITRK2": "SLITRK2",
+    "SNHG14": "SNHG14",
+    "SYNE3": "SYNE3",
+    "TIAF1": "MYO18A",
+    "TMEM257": "SLITRK2",
+    "TNAP": "ALPL",
+    "TRE17": "USP6",
+    "TRNP": "TRNP1",
+    "TRNP1": "TRNP1",
+    "TXNRD3": "TXNRD3",
+    "TXNRD3NB": "TXNRD3",
+    "USP6": "USP6",
+    "XAGE1B": "XAGE1B",
+    "XAGE1E": "XAGE1B",
+    "ZFHX3": "ZFHX3"
+  }
+}
