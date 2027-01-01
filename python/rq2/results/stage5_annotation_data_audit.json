@@ -1,0 +1,152 @@
+{
+  "gaf_parse_stats": {
+    "evidence_code_counts_by_namespace": {
+      "biological_process": {
+        "EXP": 80,
+        "HDA": 65,
+        "HEP": 44,
+        "HMP": 123,
+        "IBA": 26012,
+        "IC": 837,
+        "IDA": 37022,
+        "IEA": 52326,
+        "IEP": 912,
+        "IGI": 1795,
+        "IMP": 21729,
+        "IPI": 183,
+        "ISA": 2,
+        "ISM": 1,
+        "ISO": 9,
+        "ISS": 19233,
+        "NAS": 10794,
+        "ND": 94,
+        "TAS": 11664
+      },
+      "cellular_component": {
+        "EXP": 10106,
+        "HDA": 7368,
+        "HTP": 1134,
+        "IBA": 23071,
+        "IC": 488,
+        "IDA": 44715,
+        "IEA": 65795,
+        "IGI": 87,
+        "IMP": 1187,
+        "IPI": 3544,
+        "ISA": 728,
+        "ISM": 2,
+        "ISO": 4,
+        "ISS": 10442,
+        "NAS": 7047,
+        "ND": 77,
+        "RCA": 11,
+        "TAS": 89907
+      },
+      "molecular_function": {
+        "EXP": 5163,
+        "HDA": 2011,
+        "IBA": 18578,
+        "IC": 181,
+        "IDA": 28371,
+        "IEA": 45253,
+        "IGI": 192,
+        "IMP": 3504,
+        "IPI": 288483,
+        "ISA": 710,
+        "ISO": 3,
+        "ISS": 5089,
+        "NAS": 1964,
+        "ND": 100,
+        "RCA": 459,
+        "TAS": 8478
+      }
+    },
+    "n_distinct_symbols_used": 19693,
+    "n_rows_non_protein_type_excluded": 47767,
+    "n_rows_not_qualified_excluded": 1501,
+    "n_rows_total": 906445,
+    "n_rows_used": 857177
+  },
+  "genome_wide_annotation_coverage": {
+    "biological_process": {
+      "fraction_annotated": 0.8727592995544503,
+      "n_protein_coding_genes_annotated": 16846,
+      "n_protein_coding_genes_total": 19302
+    },
+    "cellular_component": {
+      "fraction_annotated": 0.9425966221116983,
+      "n_protein_coding_genes_annotated": 18194,
+      "n_protein_coding_genes_total": 19302
+    },
+    "molecular_function": {
+      "fraction_annotated": 0.9196974406797223,
+      "n_protein_coding_genes_annotated": 17752,
+      "n_protein_coding_genes_total": 19302
+    },
+    "reactome": {
+      "fraction_annotated": 0.5956895658480986,
+      "n_protein_coding_genes_annotated": 11498,
+      "n_protein_coding_genes_total": 19302
+    }
+  },
+  "go_ontology_stats": {
+    "n_terms_by_namespace": {
+      "biological_process": 23758,
+      "cellular_component": 4083,
+      "molecular_function": 10062
+    },
+    "n_terms_non_obsolete": 37903,
+    "n_terms_obsolete": 10552,
+    "n_terms_total": 48455,
+    "propagation_edges_excluded": [
+      "regulates",
+      "positively_regulates",
+      "negatively_regulates"
+    ],
+    "propagation_edges_used": [
+      "is_a",
+      "part_of"
+    ]
+  },
+  "go_resolution_stats": {
+    "n_raw_symbols": 19693,
+    "n_symbols_ambiguous_in_hgnc": 3,
+    "n_symbols_resolved": 19580,
+    "n_symbols_unresolved_in_hgnc": 110,
+    "n_term_refs_total": 291617,
+    "n_term_refs_unknown_or_obsolete": 1059
+  },
+  "note": "Annotation-data preparation audit only - no enrichment test is run in this module. Describes which genes are ANNOTATED to which GO terms / Reactome pathways; this is NOT evidence of functional dependency, essentiality, druggability, or therapeutic opportunity for any gene or pathway. See rq2/stage5_pathway_enrichment.py for the statistical test built on top of this data, and its own note field for the same caveat restated at the point results are reported.",
+  "protein_coding_genome_universe_size": 19302,
+  "provenance": {
+    "go_annotations": {
+      "file_size_bytes": 15041996,
+      "license": "CC BY 4.0 (Gene Ontology Consortium)",
+      "retrieved": "2026-12-31",
+      "source_url": "https://current.geneontology.org/annotations/goa_human.gaf.gz"
+    },
+    "go_ontology": {
+      "data_version": "releases/2026-11-30",
+      "file_size_bytes": 31871845,
+      "license": "CC BY 4.0 (Gene Ontology Consortium)",
+      "retrieved": "2026-12-31",
+      "source_url": "https://current.geneontology.org/ontology/go-basic.obo"
+    },
+    "hgnc": {
+      "license": "CC0",
+      "note": "Same HGNC file already used throughout Stage 4 - see data/README.md.",
+      "source_url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt"
+    },
+    "reactome": {
+      "file_size_bytes": 97796006,
+      "license": "CC0 (Public Domain Dedication) - data and derived files; pathway illustrations/branding are CC BY 4.0 instead, not used here",
+      "retrieved": "2026-12-31",
+      "source_url": "https://reactome.org/download/current/NCBI2Reactome_All_Levels.txt"
+    }
+  },
+  "reactome_resolution_stats": {
+    "n_distinct_entrez_ids": 11952,
+    "n_entrez_matched_to_hgnc": 11513,
+    "n_entrez_unmatched_to_hgnc": 439
+  }
+}

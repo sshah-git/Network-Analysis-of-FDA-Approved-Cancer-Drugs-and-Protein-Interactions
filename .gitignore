@@ -27,3 +27,11 @@ python/data/prepared/compound_target_with_gene_symbols.csv
 # committing; the processed results (edge tables, mapping_audit.json) in
 # python/rq2/results/ are committed instead.
 python/data/chembl_raw/
+
+# Raw GO ontology + GOA human annotation cache (~45MB) and raw Reactome
+# gene-to-pathway cache (~93MB) - fully regenerable via
+# `python -m rq2.stage5_annotation_data` (rq2/stage5_annotation_data.py),
+# not worth committing; the processed audit JSON in python/rq2/results/ is
+# committed instead.
+python/data/go_raw/
+python/data/reactome_raw/
