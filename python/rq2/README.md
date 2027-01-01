@@ -430,7 +430,9 @@ A narrower, more foundational question than the underserved-region (network-prox
 
 Run: `.venv/bin/python -m rq2.stage4_therapeutic_coverage` — writes `results/stage4_therapeutic_coverage_audit.json`.
 
-Four drug-target variants are checked separately and never merged: `primary` (single-protein ChEMBL mechanisms only) and `sensitivity_multiprotein` (multi-protein-complex mechanisms, a weaker "targeting" claim — the drug hits one component of a complex, not necessarily that gene's own protein in isolation), each split by approved/investigational. Per the review that set this up, **both denominators are reported for every gene set**: the full NCG set size, and the subset of it resolvable to a BioGRID vertex at all (from the mapping above) — they differ only for the sensitivity set (14 genes absent from BioGRID), but both are shown throughout rather than picking one silently.
+Four drug-target variants are checked separately and never merged: `primary` (single-protein ChEMBL mechanisms only) and `sensitivity_multiprotein` (multi-protein-complex mechanisms, a weaker "targeting" claim — the drug hits one component of a complex, not necessarily that gene's own protein in isolation), each split by approved/investigational. Per the review that set this up, **both denominators are reported for every gene set, each with its own matching numerator**: `n_genes_directly_targeted / n_genes_total` (full NCG set) and `n_genes_in_biogrid_directly_targeted / n_genes_in_biogrid` (both restricted to the BioGRID-represented subset — never the full-set numerator divided by the restricted denominator, which an earlier version of this code did; see "Known limitations" below for why that specific mismatch mattered even though it happened not to change any number on the current data).
+
+The healthy-driver set is **not** an independent "no cancer-driver annotation" comparison group: of its 95 genes, 87 also carry a primary or sensitivity cancer-driver annotation, and only 8 are healthy-only. Per review, these are reported as two separate gene sets below rather than one combined 95-gene set — `healthy_only` (8 genes) should be read descriptively, not as a statistically robust control, given its size.
 
 **Coverage as a fraction of the full NCG gene-set size:**
 
@@ -440,21 +442,23 @@ Four drug-target variants are checked separately and never merged: `primary` (si
 | Sensitivity — all (3,177) | 70 (2.2%) | 91 (2.9%) | 161 (5.1%) | 141 (4.4%) |
 | Sensitivity — canonical only (421) | 48 (11.4%) | 40 (9.5%) | 71 (16.9%) | 44 (10.5%) |
 | Sensitivity — candidate only (2,756) | 22 (0.8%) | 51 (1.9%) | 90 (3.3%) | 97 (3.5%) |
-| Healthy-comparison (95) | 8 (8.4%) | 8 (8.4%) | 15 (15.8%) | 9 (9.5%) |
+| Healthy-only, no cancer-driver annotation (8) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
+| Healthy-annotated, overlapping a cancer-driver set (87) | 8 (9.2%) | 8 (9.2%) | 15 (17.2%) | 9 (10.3%) |
 
-**Coverage as a fraction of the BioGRID-represented subset only** (identical to the table above except the sensitivity rows, whose denominator drops by 14/34/14 genes respectively):
+**Coverage as a fraction of the BioGRID-represented subset only**, both numerator and denominator restricted (identical to the table above except the two sensitivity rows, whose denominator drops by 14/34/14 genes respectively — every row's restricted numerator happens to equal its full-set numerator on the current data, i.e. no directly-targeted gene in any set is BioGRID-absent):
 
 | Gene set (n in BioGRID) | Approved, primary | Approved, multiprotein | Investigational, primary | Investigational, multiprotein |
 |---|---|---|---|---|
 | Sensitivity — all (3,163) | 70 (2.2%) | 91 (2.9%) | 161 (5.1%) | 141 (4.5%) |
 | Sensitivity — candidate only (2,742) | 22 (0.8%) | 51 (1.9%) | 90 (3.3%) | 97 (3.5%) |
 
-(Primary canonical, sensitivity-canonical-only, and healthy-comparison are 100% BioGRID-represented, so their fractions are identical to the table above and aren't repeated.)
+(Primary canonical, sensitivity-canonical-only, and both healthy rows are 100% BioGRID-represented, so their restricted fractions are identical to the table above and aren't repeated.)
 
-Two honest observations, stated plainly rather than read as a "gap" finding (that's the proximity-based scan still to come):
+Honest observations, stated plainly rather than read as a "gap" finding (that's the proximity-based scan still to come):
 
 - **Canonical drivers are covered at a far higher rate than candidate drivers** (investigational: 16.9% vs 3.3%) — consistent with canonical drivers being the longer-established, better-studied oncogenes/tumor suppressors (TP53, EGFR, KRAS-family genes, etc.) that oncology drug development has historically targeted first. This is closer to a selection-effect restatement of what "canonical" already means than a new discovery, and should not be read as evidence that candidate drivers are being overlooked relative to their biological importance — that would need the proximity/gap analysis, not this count.
-- **Healthy-comparison genes are covered at a rate comparable to or exceeding canonical cancer drivers** (15.8% vs 16.9% investigational) — a useful sanity check that "drug coverage" isn't simply tracking "is this gene in the cancer-driver reference at all," since a sizeable fraction of genes with no cancer-driver annotation are directly drugged too (plausibly via non-oncology indications whose targets happen to overlap, or genes with legitimate non-malignant clonal-expansion relevance). Not a claim that these drugs are being used to treat clonal hematopoiesis or any other non-cancer condition.
+- **The healthy-overlap genes (87) are covered at a rate similar to canonical drivers** (17.2% vs 16.9% investigational) — unsurprising, since the large majority of this group *is* a cancer-driver set by construction (they carry both a healthy-driver and a cancer-driver annotation); this is not an independent finding about non-cancer genes.
+- **The true healthy-only comparison group (8 genes, no cancer-driver annotation at all) has zero directly-targeted genes in every variant checked.** An earlier version of this section reported the combined 95-gene healthy set's coverage (8.4%–15.8%) as if it represented "genes without a cancer-driver annotation" — that conclusion was wrong, since 87 of those 95 genes *do* carry one, and the true 8-gene comparison tells essentially the opposite story. At n=8, though, 0/8 is a descriptive fact about this specific handful of genes (`AUTS2, GCNA, PAPPA2, PAX9, PIGR, PKD1, PPARGC1B, STARD9`), not a statistically robust control — it would take very few exceptions to change the picture, and no inferential claim should be built on it.
 
 Investigational coverage exceeds approved coverage in every gene set and variant — expected given P2's much larger pool of molecules (far more investigational than approved compounds passed the Stage 1 funnel; see the Stage 1 population table), not evidence that investigational drugs cover cancer biology more thoroughly per compound.
 
@@ -466,6 +470,7 @@ Investigational coverage exceeds approved coverage in every gene set and variant
 - **The identity-collapse investigation covers BioGRID-side duplicates only** — it does not re-examine whether the NCG tables themselves contain any gene-symbol ambiguity beyond what `audit_gene_set_against_biogrid`'s `identity_collapses` field already reports (zero found in the current mapping audit).
 - **Direct coverage says nothing about network proximity** — a gene with zero directly-targeting drugs could still sit one PPI hop from a heavily-drugged gene, or vice versa. That comparison is the underserved-region scan, not yet implemented; the canonicalized graph from the identity-collapse policy above is intended for it.
 - **Multi-protein "targeting" is a weaker claim than primary-variant targeting** — a drug recorded against a multi-protein complex is counted as targeting every gene in that complex, even though it may bind predominantly to one component. Kept as a separate variant rather than merged into the primary count specifically so this distinction stays visible.
+- **Fixed, not just noted: an earlier version of `stage4_therapeutic_coverage.py` computed the BioGRID-represented coverage fraction as the full-set numerator divided by the restricted denominator**, rather than restricting both. On the current data every directly-targeted gene happens to already be BioGRID-represented, so the two numerators were numerically identical and this produced no wrong number here — but it was a reproducibility risk, since a future dataset with a BioGRID-absent, directly-targeted gene could have pushed the reported fraction above 100%. `compute_coverage` now computes both in the same per-gene pass so the restricted numerator is always a subset of its own denominator by construction (see `n_genes_in_biogrid_directly_targeted` in the audit JSON, and the regression test in `tests/test_stage4_therapeutic_coverage.py`).
 
 ## Planned next stages
 

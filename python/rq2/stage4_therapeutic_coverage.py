@@ -17,18 +17,43 @@ target is nearby" claim; only an exact identity match counts.
 
 Two denominators are reported side by side for every coverage statistic,
 deliberately, per explicit review: the full NCG gene-set size, and the
-subset of that set resolvable to a BioGRID vertex at all (from
-stage4_gene_mapping's mapping audit). A gene absent from BioGRID cannot
-meaningfully participate in this project's later network-based analyses,
-but it can still be a genuine, directly-targeted drug target - "not in
-BioGRID" and "not covered by a drug" are different facts, and reporting only
-one denominator would blur them.
+subset of that set resolvable to a BioGRID vertex at all. **Both the
+numerator and the denominator are restricted to that BioGRID-represented
+subset for the second statistic** - `n_genes_in_biogrid_directly_targeted /
+n_genes_in_biogrid`, never the full-set numerator divided by the restricted
+denominator. That mismatch was caught in review: on the current data every
+directly-targeted gene happens to already be BioGRID-represented, so the
+two numerators were numerically identical and the bug was invisible, but a
+future dataset where a BioGRID-absent gene is directly targeted (entirely
+possible - target matching here doesn't require BioGRID representation;
+see below) would have silently produced a "BioGRID-represented coverage"
+figure that could exceed 100%. `compute_coverage` now resolves BioGRID
+membership and targeting in the same pass per gene, so the restricted
+statistic's numerator is always a subset of its own denominator by
+construction.
+
+A gene absent from BioGRID cannot meaningfully participate in this
+project's later network-based analyses, but it can still be a genuine,
+directly-targeted drug target - "not in BioGRID" and "not covered by a
+drug" are different facts, and reporting only one denominator would blur
+them.
 
 The three NCG populations, and the canonical/candidate tag within the
 sensitivity set, are kept separate throughout - never pooled into one
 undifferentiated "cancer driver" coverage number, per the project's
 standing rule and the explicit caution that candidate drivers have a
 categorically weaker evidence base than canonical ones.
+
+**The healthy-driver set is not an independent "no cancer-driver
+annotation" comparison group** - of its 95 genes, 87 also carry a
+cancer-driver annotation (primary or sensitivity) and only 8 are
+healthy-only. Treating the combined 95 as evidence about "genes without a
+cancer-driver annotation" would be wrong, since the large majority of them
+do carry one. This module reports `healthy_only` (8 genes) and
+`healthy_overlap_with_cancer_driver` (87 genes) as two separate gene sets
+instead of one combined `healthy_comparison` set - and `healthy_only`'s
+result should be read descriptively, not as a statistically robust control,
+given its size.
 
 Four drug-target variants are checked separately, matching the union of
 distinct target gene symbols recorded in each of the existing
@@ -59,7 +84,6 @@ from pathlib import Path
 from cancer_network.hgnc import HgncTables, load_hgnc_tables, resolve_symbols
 from cancer_network.ppi import build_full_ppi_graph, load_human_ppi
 from rq2.stage4_gene_mapping import (
-    audit_gene_set_against_biogrid,
     build_biogrid_hgnc_index,
     derive_healthy_comparison_set,
     derive_sensitivity_set,
@@ -90,20 +114,23 @@ class CoverageResult:
     gene_set_name: str
     target_variant: str
     n_genes_total: int  # full NCG set size, regardless of BioGRID presence
-    n_genes_in_biogrid: int  # subset resolvable to a BioGRID vertex (stage4_gene_mapping)
-    n_genes_directly_targeted: int
+    n_genes_in_biogrid: int  # subset resolvable to a BioGRID vertex
+    n_genes_directly_targeted: int  # numerator for coverage_fraction_of_total
+    n_genes_in_biogrid_directly_targeted: int  # numerator for coverage_fraction_of_biogrid_represented
     n_genes_undetermined_coverage: int  # ambiguous or unresolved in HGNC - not counted either way
     coverage_fraction_of_total: float
     coverage_fraction_of_biogrid_represented: float | None  # None if n_genes_in_biogrid == 0
     targeted_genes: list[str]
     untargeted_genes: list[str]
     undetermined_coverage_genes: list[str]
+    targeted_genes_in_biogrid: list[str]  # subset of targeted_genes that are also BioGRID-represented
 
 
 def compute_coverage(
     gene_set_name: str,
     gene_set: set[str],
-    n_genes_in_biogrid: int,
+    biogrid_symbols: set[str],
+    biogrid_hgnc_index: dict[str, set[str]],
     target_variant: str,
     target_hgnc_index: dict[str, set[str]],
     tables: HgncTables,
@@ -112,32 +139,45 @@ def compute_coverage(
     targeted: list[str] = []
     untargeted: list[str] = []
     undetermined: list[str] = []
+    targeted_in_biogrid: list[str] = []
+    n_in_biogrid = 0
 
     for gene in sorted(gene_set):
         r = resolved[gene]
         if r.match_type in ("ambiguous", "unresolved"):
             undetermined.append(gene)
-        elif r.hgnc_id in target_hgnc_index:
+            continue
+
+        is_in_biogrid = gene in biogrid_symbols or bool(biogrid_hgnc_index.get(r.hgnc_id))
+        is_targeted = r.hgnc_id in target_hgnc_index
+        if is_in_biogrid:
+            n_in_biogrid += 1
+        if is_targeted:
             targeted.append(gene)
+            if is_in_biogrid:
+                targeted_in_biogrid.append(gene)
         else:
             untargeted.append(gene)
 
     n_total = len(gene_set)
     n_targeted = len(targeted)
+    n_targeted_in_biogrid = len(targeted_in_biogrid)
     return CoverageResult(
         gene_set_name=gene_set_name,
         target_variant=target_variant,
         n_genes_total=n_total,
-        n_genes_in_biogrid=n_genes_in_biogrid,
+        n_genes_in_biogrid=n_in_biogrid,
         n_genes_directly_targeted=n_targeted,
+        n_genes_in_biogrid_directly_targeted=n_targeted_in_biogrid,
         n_genes_undetermined_coverage=len(undetermined),
         coverage_fraction_of_total=n_targeted / n_total if n_total else 0.0,
         coverage_fraction_of_biogrid_represented=(
-            n_targeted / n_genes_in_biogrid if n_genes_in_biogrid else None
+            n_targeted_in_biogrid / n_in_biogrid if n_in_biogrid else None
         ),
         targeted_genes=targeted,
         untargeted_genes=untargeted,
         undetermined_coverage_genes=undetermined,
+        targeted_genes_in_biogrid=targeted_in_biogrid,
     )
 
 
@@ -156,21 +196,22 @@ def main() -> None:
     sensitivity_candidate_genes = {g for g, tag in sensitivity_detail.items() if tag == "candidate"}
     sensitivity_all_genes = set(sensitivity_detail.keys())
     healthy_genes = derive_healthy_comparison_set(s5)
+    cancer_driver_genes = primary_genes | sensitivity_all_genes
+    healthy_only_genes = healthy_genes - cancer_driver_genes
+    healthy_overlap_genes = healthy_genes & cancer_driver_genes
+    print(
+        f"  healthy-driver set: {len(healthy_genes)} total -> "
+        f"{len(healthy_only_genes)} healthy-only, {len(healthy_overlap_genes)} overlapping a cancer-driver set"
+    )
 
     gene_sets = {
         "primary_canonical": primary_genes,
         "sensitivity_all": sensitivity_all_genes,
         "sensitivity_canonical_only": sensitivity_canonical_genes,
         "sensitivity_candidate_only": sensitivity_candidate_genes,
-        "healthy_comparison": healthy_genes,
+        "healthy_only": healthy_only_genes,
+        "healthy_overlap_with_cancer_driver": healthy_overlap_genes,
     }
-
-    print("Computing BioGRID-representation denominator per gene set...")
-    n_in_biogrid_by_set = {}
-    for name, gene_set in gene_sets.items():
-        audit = audit_gene_set_against_biogrid(name, gene_set, tables, biogrid_hgnc_index, biogrid_symbols)
-        n_in_biogrid_by_set[name] = audit.n_mapped_to_biogrid_total
-        print(f"  {name}: {audit.n_mapped_to_biogrid_total}/{len(gene_set)} in BioGRID")
 
     print("Loading drug-target gene symbols and resolving against HGNC...")
     target_hgnc_indices = {}
@@ -182,17 +223,20 @@ def main() -> None:
 
     print("Computing direct therapeutic coverage...")
     results: list[CoverageResult] = []
+    n_in_biogrid_by_set: dict[str, int] = {}
     for gene_set_name, gene_set in gene_sets.items():
         for target_variant, target_hgnc_index in target_hgnc_indices.items():
             result = compute_coverage(
                 gene_set_name,
                 gene_set,
-                n_in_biogrid_by_set[gene_set_name],
+                biogrid_symbols,
+                biogrid_hgnc_index,
                 target_variant,
                 target_hgnc_index,
                 tables,
             )
             results.append(result)
+            n_in_biogrid_by_set[gene_set_name] = result.n_genes_in_biogrid
             frac_total = f"{result.coverage_fraction_of_total:.1%}"
             frac_biogrid = (
                 f"{result.coverage_fraction_of_biogrid_represented:.1%}"
@@ -202,15 +246,21 @@ def main() -> None:
             print(
                 f"  {gene_set_name} x {target_variant}: "
                 f"{result.n_genes_directly_targeted}/{result.n_genes_total} total ({frac_total}) | "
-                f"{result.n_genes_directly_targeted}/{result.n_genes_in_biogrid} of BioGRID-represented ({frac_biogrid})"
+                f"{result.n_genes_in_biogrid_directly_targeted}/{result.n_genes_in_biogrid} "
+                f"of BioGRID-represented ({frac_biogrid})"
             )
 
     output = {
         "note": (
             "Direct gene-identity-match coverage only (same HGNC ID as a "
             "recorded drug target) - not a network-proximity or gap "
-            "analysis. See module docstring for the two-denominator policy "
-            "and the canonical/candidate/healthy population split."
+            "analysis. coverage_fraction_of_biogrid_represented restricts "
+            "both its numerator and denominator to BioGRID-represented "
+            "genes (n_genes_in_biogrid_directly_targeted / "
+            "n_genes_in_biogrid) - it is not n_genes_directly_targeted "
+            "divided by a restricted denominator. See module docstring for "
+            "the two-denominator policy and the canonical/candidate/healthy "
+            "population split."
         ),
         "gene_set_sizes": {name: len(gs) for name, gs in gene_sets.items()},
         "gene_set_sizes_in_biogrid": n_in_biogrid_by_set,
